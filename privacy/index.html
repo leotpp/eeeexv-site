@@ -1,951 +1,206 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-lang="zh">
+<!doctype html>
+<html lang="zh-CN" data-title-zh="隐私政策 · 趁手剪贴板（HandyClip）" data-title-en="Privacy Policy · HandyClip">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="趁手剪贴板（HandyClip）隐私政策 · 杭州熠序科技有限公司（Hangzhou Yixu Technology Co., Ltd.）">
-  <title data-title-zh="隐私政策 · 趁手剪贴板（HandyClip）" data-title-en="Privacy Policy · HandyClip · Hangzhou Yixu Technology">隐私政策 · 趁手剪贴板（HandyClip）</title>
-  <link rel="icon" type="image/svg+xml" href="../assets/yixu-logo-icon.svg">
-  <style>
-    :root {
-      --bg: #070A10;
-      --glass-bg: rgba(18, 23, 34, 0.62);
-      --glass-bg-elevated: rgba(24, 31, 46, 0.72);
-      --glass-bg-header: rgba(9, 13, 21, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-border-strong: rgba(255, 255, 255, 0.22);
-      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-      --glass-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.5);
-
-      --ink: #F4F6FA;
-      --ink-muted: #9CA7BC;
-      --accent: #5EA1FF;
-      --accent-ink: #061124;
-
-      color-scheme: dark;
-      accent-color: var(--accent);
-
-      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
-      --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
-      --text-body: 1rem;
-      --text-sm: 0.875rem;
-
-      --container-max: 72rem;
-      --gutter: clamp(1.25rem, 4vw, 3rem);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @supports not selector(:popover-open) {
-      [popover]:not(.\:popover-open) {
-        display: none;
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html[data-lang="zh"] [data-i18n="en"],
-    html[data-lang="en"] [data-i18n="zh"] {
-      display: none !important;
-    }
-
-    html {
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
-      background-color: var(--bg);
-      color: var(--ink);
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      position: relative;
-      margin: 0;
-      min-block-size: 100dvh;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -6%, rgba(59, 130, 246, 0.17), transparent 68%),
-        radial-gradient(ellipse 55% 40% at 82% 24%, rgba(148, 197, 255, 0.08), transparent 70%);
-      color: var(--ink);
-      font-size: var(--text-body);
-      line-height: 1.65;
-      overflow-x: clip;
-    }
-
-    .ambient-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 75% 58% at 50% 14%, rgba(0, 0, 0, 0.85), transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 14%, rgba(0, 0, 0, 0.85), transparent 80%);
-      opacity: 0.45;
-    }
-
-    .sr-only {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .skip-link {
-      position: absolute;
-      inset-block-start: -100%;
-      inset-inline-start: var(--gutter);
-      z-index: 200;
-      padding: 0.625rem 1rem;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 6px;
-    }
-
-    .skip-link:focus {
-      inset-block-start: 0.75rem;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.24em;
-      transition-property: color, opacity, border-color, background-color;
-      transition-duration: 160ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    a:hover {
-      opacity: 0.86;
-    }
-
-    .site-header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 50;
-      inline-size: 100%;
-      border-block-end: 1px solid transparent;
-      background-color: transparent;
-      transition-property: background-color, border-color;
-      transition-duration: 180ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    .site-header.is-scrolled {
-      background-color: var(--glass-bg-header);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-block-end-color: var(--glass-border);
-    }
-
-    .header-inner {
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-      padding-block: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .header-inner > * {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .site-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      font-size: 1.0625rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: block;
-      flex-shrink: 0;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand-mark--sm {
-      border-radius: 4px;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-    }
-
-    .site-nav {
-      display: flex;
-      align-items: center;
-    }
-
-    .menu-button {
-      anchor-name: --menu-button;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4375rem 0.875rem;
-      font: inherit;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--ink);
-      background-color: var(--glass-bg-elevated);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 8px;
-      box-shadow: var(--glass-specular);
-      cursor: pointer;
-    }
-
-    .site-menu {
-      position: fixed;
-      inset: auto;
-      inset-block-start: 4.5rem;
-      inset-block-start: anchor(--menu-button bottom);
-      inset-inline-end: var(--gutter);
-      inline-size: min(82dvw, 20rem);
-      max-inline-size: calc(100dvw - 2rem);
-      block-size: fit-content;
-      max-block-size: calc(100dvh - 6rem);
-      margin: 0;
-      margin-block-start: 0.5rem;
-      padding: 0.625rem;
-      list-style: none;
-      background-color: rgba(16, 21, 32, 0.92);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      color: var(--ink);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 12px;
-      box-shadow: var(--glass-shadow), var(--glass-specular);
-      overflow: auto;
-    }
-
-    .site-menu[popover]:is(:popover-open, .\:popover-open) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .site-menu a {
-      display: block;
-      padding: 0.5rem 0.75rem;
-      color: var(--ink);
-      font-size: var(--text-body);
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 7px;
-    }
-
-    .site-menu a:hover {
-      opacity: 1;
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .site-menu a[aria-current="page"] {
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.32em;
-    }
-
-    .site-header.is-wide .menu-button {
-      display: none;
-    }
-
-    .site-header.is-wide .site-menu {
-      position: static;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 1.5rem;
-      inline-size: auto;
-      max-inline-size: none;
-      block-size: auto;
-      max-block-size: none;
-      overflow: visible;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: none;
-    }
-
-    .site-header.is-wide .site-menu::backdrop {
-      display: none;
-    }
-
-    .site-header.is-wide .site-menu a {
-      padding: 0.25rem 0;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-      background: transparent;
-    }
-
-    .site-header.is-wide .site-menu a:hover {
-      color: var(--ink);
-      background: transparent;
-    }
-
-    .site-header.is-wide .site-menu a[aria-current="page"] {
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration: underline;
-      text-decoration-color: var(--accent);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.44em;
-    }
-
-    .site-header.is-measuring *,
-    .site-header.is-measuring *::before,
-    .site-header.is-measuring *::after {
-      transition: none !important;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      align-items: center;
-      margin: 0;
-      padding: 3px;
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 9px;
-      background-color: rgba(14, 18, 28, 0.72);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      box-shadow: var(--glass-specular);
-    }
-
-    .lang-switch label {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.25rem 0.6875rem;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--ink-muted);
-      border-radius: 6px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .lang-switch input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      inline-size: 1px;
-      block-size: 1px;
-      margin: 0;
-    }
-
-    .lang-switch label:has(input:checked) {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 650;
-    }
-
-    .lang-switch label:has(input:focus-visible) {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    main {
-      flex: 1;
-    }
-
-    .container {
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-    }
-
-    .page-lead {
-      padding-block-start: clamp(2.5rem, 6vw, 4.25rem);
-      padding-block-end: clamp(1.75rem, 4vw, 2.5rem);
-    }
-
-    .page-lead h1 {
-      margin: 0;
-      font-size: clamp(2rem, 4vw, 3rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
-
-    .page-lead p {
-      margin: 1rem 0 0;
-      max-inline-size: 65ch;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    .reading-sheet {
-      margin-block-end: clamp(3rem, 6vw, 5rem);
-      padding: clamp(1.5rem, 4vw, 3rem);
-      background-color: var(--glass-bg-elevated);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 18px;
-      box-shadow: var(--glass-shadow), var(--glass-specular);
-    }
-
-    .prose-article {
-      max-inline-size: 65ch;
-    }
-
-    .prose-section {
-      padding-block-end: 2.25rem;
-      margin-block-end: 2.25rem;
-      border-block-end: 1px solid var(--glass-border);
-    }
-
-    .prose-section:last-child {
-      border-block-end: 0;
-      margin-block-end: 0;
-      padding-block-end: 0;
-    }
-
-    .prose-section h2 {
-      margin: 0 0 1rem;
-      font-size: var(--text-heading);
-      font-weight: 650;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-    }
-
-    .prose-section p {
-      margin: 0 0 1rem;
-      font-size: var(--text-body);
-      color: var(--ink);
-    }
-
-    .prose-section p:last-child {
-      margin-block-end: 0;
-    }
-
-    .prose-section ul,
-    .prose-section ol {
-      margin: 0.75rem 0 1rem;
-      padding-inline-start: 1.375rem;
-    }
-
-    .prose-section li {
-      margin-block-end: 0.625rem;
-      font-size: var(--text-body);
-      color: var(--ink);
-    }
-
-    .prose-section code {
-      padding: 0.125rem 0.375rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9em;
-      background-color: rgba(255, 255, 255, 0.07);
-      border: 1px solid var(--glass-border);
-      border-radius: 4px;
-    }
-
-    .site-footer {
-      border-block-start: 1px solid var(--glass-border);
-      background-color: var(--glass-bg-header);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      padding-block: 2.25rem;
-    }
-
-    .footer-inner {
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .footer-brand {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 0.625rem;
-      margin: 0;
-    }
-
-    .icp-link {
-      color: var(--ink-muted);
-      text-decoration: none;
-    }
-
-    .icp-link:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    .footer-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
-    @media (forced-colors: active) {
-      .site-header.is-scrolled,
-      .reading-sheet,
-      .prose-section,
-      .site-footer {
-        border-color: CanvasText;
-      }
-
-      .menu-button,
-      .site-menu,
-      .lang-switch {
-        border: 1px solid CanvasText;
-      }
-
-      a {
-        color: LinkText;
-      }
-
-      .site-menu a[aria-current="page"],
-      .site-header.is-wide .site-menu a[aria-current="page"] {
-        color: Highlight;
-        text-decoration-color: Highlight;
-      }
-
-      .lang-switch label:has(input:checked) {
-        background-color: Highlight;
-        color: HighlightText;
-        forced-color-adjust: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>隐私政策 · 趁手剪贴板（HandyClip）</title>
+<meta name="description" content="趁手剪贴板（HandyClip）隐私政策：全部本地离线处理，不收集用户任何文件与个人数据。">
+<link rel="icon" href="../assets/handyclip-icon-256.png">
+<script>try{var l=localStorage.getItem('hc-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');document.documentElement.lang=l==='en'?'en':'zh-CN'}catch(e){}</script>
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
-  <div class="ambient-grid" aria-hidden="true"></div>
+<a class="skip" href="#main"><span data-l="zh">跳至正文</span><span data-l="en">Skip to main content</span></a>
 
-  <a class="skip-link" href="#main-content">
-    <span data-i18n="zh">跳至正文</span>
-    <span data-i18n="en" hidden>Skip to main content</span>
-  </a>
-
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="site-logo" href="../">
-        <img class="brand-mark" src="../assets/yixu-logo-icon.svg" alt="" width="24" height="24">
-        <span data-i18n="zh">杭州熠序</span>
-        <span data-i18n="en" hidden>Yixu Technology</span>
-      </a>
-
-      <div class="header-controls">
-        <nav class="site-nav" aria-label="主导航 / Primary navigation">
-          <button
-            class="menu-button"
-            type="button"
-            popovertarget="site-menu"
-            popovertargetaction="toggle"
-            aria-controls="site-menu"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke-linecap="round"/>
-            </svg>
-            <span data-i18n="zh">菜单</span>
-            <span data-i18n="en" hidden>Menu</span>
-          </button>
-
-          <ul id="site-menu" class="site-menu" popover="auto">
-            <li>
-              <a href="../">
-                <span data-i18n="zh">首页</span>
-                <span data-i18n="en" hidden>Home</span>
-              </a>
-            </li>
-            <li>
-              <a href="../#practice">
-                <span data-i18n="zh">亮点</span>
-                <span data-i18n="en" hidden>Highlights</span>
-              </a>
-            </li>
-            <li>
-              <a href="../#software">
-                <span data-i18n="zh">软件</span>
-                <span data-i18n="en" hidden>Software</span>
-              </a>
-            </li>
-            <li>
-              <a href="../about/">
-                <span data-i18n="zh">关于</span>
-                <span data-i18n="en" hidden>About</span>
-              </a>
-            </li>
-            <li>
-              <a href="./" aria-current="page">
-                <span data-i18n="zh">隐私</span>
-                <span data-i18n="en" hidden>Privacy</span>
-              </a>
-            </li>
-            <li>
-              <a href="../support/">
-                <span data-i18n="zh">支持</span>
-                <span data-i18n="en" hidden>Support</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <fieldset class="lang-switch">
-          <legend class="sr-only">Language / 语言</legend>
-          <label>
-            <input type="radio" name="site-lang" value="zh" checked>
-            <span>中文</span>
-          </label>
-          <label>
-            <input type="radio" name="site-lang" value="en">
-            <span>EN</span>
-          </label>
-        </fieldset>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../assets/handyclip-icon-256.png" alt="">
+      <span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span>
+      <span class="by"><span data-l="zh">杭州熠序科技</span><span data-l="en">Yixu Technology</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="../#features"><span data-l="zh">功能</span><span data-l="en">Features</span></a>
+      <a href="../privacy/" aria-current="page"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></a>
+      <a href="../support/"><span data-l="zh">支持</span><span data-l="en">Support</span></a>
+      <a href="../about/"><span data-l="zh">关于</span><span data-l="en">About</span></a>
+    </nav>
+    <button class="lang" type="button" aria-label="切换语言 / Switch language"><span class="l-zh">中</span><span class="l-en">EN</span></button>
+    <!-- TODO: Replace with live Mac App Store URL upon approval -->
+    <a class="btn btn-primary btn-sm" href="../#how" data-appstore><span data-l="zh">看演示</span><span data-l="en">Demo</span></a>
+    <button class="menu-btn" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-controls="mobile-nav" aria-label="菜单 / Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="mobile-nav" class="mobile-menu" popover="auto" aria-label="移动端导航">
+      <a href="../#features"><span data-l="zh">功能亮点</span><span data-l="en">Features</span></a>
+      <a href="../#how"><span data-l="zh">演示动画</span><span data-l="en">Interactive Demo</span></a>
+      <a href="../privacy/" aria-current="page"><span data-l="zh">隐私政策</span><span data-l="en">Privacy Policy</span></a>
+      <a href="../terms/"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="../support/"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="../about/"><span data-l="zh">关于我们</span><span data-l="en">About Us</span></a>
+      <div class="mobile-menu-org">
+        <span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Technology Co., Ltd</span>
       </div>
-    </div>
-  </header>
+    </nav>
+  </div>
+</header>
 
-  <main id="main-content" class="container">
-    <section class="page-lead" aria-labelledby="privacy-title">
-      <h1 id="privacy-title">
-        <span data-i18n="zh">趁手剪贴板（HandyClip）隐私政策</span>
-        <span data-i18n="en" hidden>HandyClip Privacy Policy</span>
-      </h1>
-      <p>
-        <span data-i18n="zh">开发主体：杭州熠序科技有限公司（Hangzhou Yixu Technology Co., Ltd.）<br>生效日期：2026 年 11 月 28 日</span>
-        <span data-i18n="en" hidden>Developer: Hangzhou Yixu Technology Co., Ltd. (杭州熠序科技有限公司)<br>Effective Date: November 28, 2026</span>
-      </p>
-    </section>
+<main id="main" class="wrap">
+  <div class="page-hero">
+    <img class="icon hero-in" src="../assets/handyclip-icon-256.png" alt="">
+    <h1 class="hero-in"><span data-l="zh">隐私政策</span><span data-l="en">Privacy Policy</span></h1>
+    <p class="hero-in">
+      <span data-l="zh">趁手剪贴板（HandyClip）· 杭州熠序科技有限公司</span>
+      <span data-l="en">HandyClip · Hangzhou Yixu Technology Co., Ltd</span>
+    </p>
+    <p class="meta hero-in">
+      <span data-l="zh">生效日期 2026 年 11 月 28 日 · 最近更新 2026 年 11 月 30 日</span>
+      <span data-l="en">Effective November 28, 2026 · Last updated November 30, 2026</span>
+    </p>
+  </div>
 
-    <div class="reading-sheet">
-      <article class="prose-article">
-        <section class="prose-section" aria-labelledby="sec-zero-collection">
-          <h2 id="sec-zero-collection">
-            <span data-i18n="zh">1. 数据收集声明（零数据收集）</span>
-            <span data-i18n="en" hidden>1. Data Collection ("Data Not Collected")</span>
-          </h2>
-          <p>
-            <span data-i18n="zh">杭州熠序科技有限公司开发并运营的趁手剪贴板（HandyClip）坚持全部本地处理，不会收集、上传、出售、出租或向任何第三方共享您的任何文件、图片、个人数据或剪贴板内容。</span>
-            <span data-i18n="en" hidden>HandyClip, developed by Hangzhou Yixu Technology Co., Ltd., processes everything 100% locally and does not collect, transmit, sell, rent, or share any user files, images, personal data, or clipboard contents with the developer or any third party.</span>
-          </p>
-          <p>
-            <span data-i18n="zh">本应用完全在您的 Mac 设备本地离线运行：</span>
-            <span data-i18n="en" hidden>HandyClip operates 100% offline on your Mac:</span>
-          </p>
-          <ul>
-            <li>
-              <span data-i18n="zh">不含任何远程服务器通信或后台网络请求；</span>
-              <span data-i18n="en" hidden>No network connections or remote servers;</span>
-            </li>
-            <li>
-              <span data-i18n="zh">不含任何用户账号系统或强制登录流程；</span>
-              <span data-i18n="en" hidden>No user accounts or sign-in;</span>
-            </li>
-            <li>
-              <span data-i18n="zh">不含任何第三方统计、崩溃收集、广告或用户追踪 SDK。</span>
-              <span data-i18n="en" hidden>No third-party analytics, crash-reporting, advertising, or tracking SDKs.</span>
-            </li>
-          </ul>
-        </section>
+  <div class="doc">
+    <aside class="toc" aria-label="目录">
+      <b><span data-l="zh">本页目录</span><span data-l="en">On this page</span></b>
+      <a class="on" href="#p1"><span data-l="zh">1. 数据收集</span><span data-l="en">1. Data collection</span></a>
+      <a href="#p2"><span data-l="zh">2. 本地存储与处理</span><span data-l="en">2. Local storage</span></a>
+      <a href="#p3"><span data-l="zh">3. 购买与支付</span><span data-l="en">3. Purchases</span></a>
+      <a href="#p4"><span data-l="zh">4. 你的控制与删除</span><span data-l="en">4. Your controls</span></a>
+      <a href="#p5"><span data-l="zh">5. 儿童隐私</span><span data-l="en">5. Children's privacy</span></a>
+      <a href="#p6"><span data-l="zh">6. 政策更新</span><span data-l="en">6. Changes</span></a>
+      <a href="#p7"><span data-l="zh">7. 联系我们</span><span data-l="en">7. Contact</span></a>
+    </aside>
 
-        <section class="prose-section" aria-labelledby="sec-local-storage">
-          <h2 id="sec-local-storage">
-            <span data-i18n="zh">2. 本地数据存储与处理</span>
-            <span data-i18n="en" hidden>2. Local Storage and On-Device Processing</span>
-          </h2>
-          <ol>
-            <li>
-              <span data-i18n="zh">剪贴板历史与永久收藏：您在本地复制的文本、链接、富文本及图片仅保存在您设备上的 macOS 应用沙盒容器（<code>Application Support/HandyClip</code>）内的 SQLite 数据库和图片目录中，并设置了仅当前用户可读写的文件权限（目录 <code>0700</code> / 文件 <code>0600</code>）。</span>
-              <span data-i18n="en" hidden>Clipboard History and Collections: Copied text, links, rich text, and images are stored exclusively inside your local macOS App Sandbox container (<code>Application Support/HandyClip</code>) with owner-only file permissions (directory <code>0700</code> / files <code>0600</code>).</span>
-            </li>
-            <li>
-              <span data-i18n="zh">图片文字识别（OCR）：对剪贴板图片的文字识别完全调用苹果原生 <code>Vision</code> 框架在端侧离线完成，图片不会离开您的设备。</span>
-              <span data-i18n="en" hidden>On-Device OCR: Text recognition on copied images runs completely offline using Apple's native <code>Vision</code> framework; images never leave your device.</span>
-            </li>
-            <li>
-              <span data-i18n="zh">偏好设置：您的快捷键、外观与窗口尺寸设置仅保存在本地 <code>UserDefaults</code> 中。</span>
-              <span data-i18n="en" hidden>Preferences: Shortcut bindings, appearance, and window layout preferences are stored locally in <code>UserDefaults</code>.</span>
-            </li>
-            <li>
-              <span data-i18n="zh">敏感内容自动跳过：当系统剪贴板包含隐私、瞬态或自动生成标记（如 <code>org.nspasteboard.ConcealedType</code>、<code>org.nspasteboard.TransientType</code>、<code>org.nspasteboard.AutoGeneratedType</code>、<code>com.apple.isConcealed</code>）或来自主流密码管理器（如 Apple 密码、钥匙串访问、1Password、Bitwarden、KeePassXC）时，应用会自动跳过录制。</span>
-              <span data-i18n="en" hidden>Sensitive Content Exclusion: HandyClip automatically ignores pasteboard items marked as concealed, transient, or auto-generated (<code>org.nspasteboard.ConcealedType</code>, <code>org.nspasteboard.TransientType</code>, <code>org.nspasteboard.AutoGeneratedType</code>, <code>com.apple.isConcealed</code>) and skips captures from major password managers (Apple Passwords, Keychain Access, 1Password, Bitwarden, KeePassXC).</span>
-            </li>
-          </ol>
-        </section>
-
-        <section class="prose-section" aria-labelledby="sec-user-controls">
-          <h2 id="sec-user-controls">
-            <span data-i18n="zh">3. 用户控制权与数据删除</span>
-            <span data-i18n="en" hidden>3. Your Controls and Data Deletion</span>
-          </h2>
-          <ul>
-            <li>
-              <span data-i18n="zh">暂停监听：可随时在状态栏右键菜单或「设置 → 通用」中暂停或恢复剪贴板监听。</span>
-              <span data-i18n="en" hidden>Pause Monitoring: Pause or resume clipboard monitoring at any time from the menu bar icon or Settings, General.</span>
-            </li>
-            <li>
-              <span data-i18n="zh">保留周期与自动清理：可在「设置 → 通用」选择历史记录自动保留天数（30 / 60 / 180 天）。</span>
-              <span data-i18n="en" hidden>Retention and Cleanup: Configure automatic history retention (30, 60, or 180 days) in Settings, General.</span>
-            </li>
-            <li>
-              <span data-i18n="zh">手动删除：支持快捷键删除单条记录，或一键清空全部历史记录（保留永久收藏）。卸载应用或删除应用沙盒容器即可彻底清除全部本地数据。</span>
-              <span data-i18n="en" hidden>Manual Deletion: Delete individual clips with Command+Delete, or clear all history with one click while keeping pinned collections. Removing the app and its sandbox container deletes all local data.</span>
-            </li>
-          </ul>
-        </section>
-
-        <section class="prose-section" aria-labelledby="sec-contact">
-          <h2 id="sec-contact">
-            <span data-i18n="zh">4. 联系我们</span>
-            <span data-i18n="en" hidden>4. Contact</span>
-          </h2>
-          <p>
-            <span data-i18n="zh">如对本隐私政策有任何疑问，请通过官方技术支持邮箱联系杭州熠序科技有限公司：<a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>，或访问我们的<a href="../support/">技术支持页面</a>。</span>
-            <span data-i18n="en" hidden>If you have questions about this Privacy Policy, please email Hangzhou Yixu Technology Co., Ltd. at <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a> or visit our <a href="../support/">Technical Support page</a>.</span>
-          </p>
-        </section>
-      </article>
-    </div>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-brand">
-        <img class="brand-mark brand-mark--sm" src="../assets/yixu-logo-icon.svg" alt="" width="18" height="18">
-        <span>&copy; 2026 杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd.</span>
-        <span aria-hidden="true">&middot;</span>
-        <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026034521号-1</a>
-      </p>
-      <div class="footer-links">
-        <a href="../about/">
-          <span data-i18n="zh">关于我们</span>
-          <span data-i18n="en" hidden>About</span>
-        </a>
-        <a href="./" aria-current="page">
-          <span data-i18n="zh">隐私政策</span>
-          <span data-i18n="en" hidden>Privacy Policy</span>
-        </a>
-        <a href="../support/">
-          <span data-i18n="zh">技术支持</span>
-          <span data-i18n="en" hidden>Support</span>
-        </a>
-        <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>
+    <article class="prose">
+      <div class="callout rv">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
+        <p>
+          <span data-l="zh">趁手剪贴板不收集任何个人数据。所有内容只保存在你的 Mac 上。</span>
+          <span data-l="en">HandyClip collects no personal data. Everything stays on your Mac.</span>
+        </p>
       </div>
+
+      <section id="p1" class="rv">
+        <h2><span data-l="zh">1. 数据收集声明（零数据收集）</span><span data-l="en">1. Data collection ("Data Not Collected")</span></h2>
+        <p>
+          <span data-l="zh">杭州熠序科技有限公司开发并运营的趁手剪贴板（HandyClip）坚持全部本地处理，不会收集、上传、出售、出租或向任何第三方共享您的任何文件、图片、个人数据或剪贴板内容。</span>
+          <span data-l="en">HandyClip, developed by Hangzhou Yixu Technology Co., Ltd, processes everything locally on your device and does not collect, upload, sell, rent, or share any user files, images, personal data, or clipboard contents with the developer or any third party.</span>
+        </p>
+        <p>
+          <span data-l="zh">本应用在您的 Mac 设备本地离线运行：</span>
+          <span data-l="en">HandyClip runs locally on your Mac:</span>
+        </p>
+        <ul>
+          <li>
+            <span data-l="zh">除 Mac App Store 内购由 Apple 系统处理外，应用不发起任何网络请求，也不连接开发者服务器；</span>
+            <span data-l="en">Apart from Mac App Store purchases handled by Apple, the app makes no network requests and never connects to developer servers;</span>
+          </li>
+          <li>
+            <span data-l="zh">不含任何用户账号系统或强制登录流程；</span>
+            <span data-l="en">No user accounts or sign-in;</span>
+          </li>
+          <li>
+            <span data-l="zh">不含任何第三方统计、崩溃收集、广告或用户追踪 SDK。</span>
+            <span data-l="en">No third-party analytics, crash-reporting, advertising, or tracking SDKs.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="p2" class="rv">
+        <h2><span data-l="zh">2. 本地数据存储与处理</span><span data-l="en">2. Local storage and on-device processing</span></h2>
+        <ol>
+          <li>
+            <span data-l="zh"><b>剪贴板历史与永久收藏</b>：您在本地复制的文本、链接、富文本及图片仅保存在您设备上的 macOS 应用沙盒容器（<code>Application Support/HandyClip</code>）内的 SQLite 数据库和图片目录中，并设置了仅当前用户可读写的文件权限（目录 <code>0700</code> / 文件 <code>0600</code>）。</span>
+            <span data-l="en"><b>Clipboard History and Collections</b>: Copied text, links, rich text, and images are stored exclusively inside your local macOS App Sandbox container (<code>Application Support/HandyClip</code>) with owner-only file permissions (directory <code>0700</code> / files <code>0600</code>).</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>图片文字识别（OCR）</b>：对剪贴板图片的文字识别完全调用苹果原生 <code>Vision</code> 框架在端侧离线完成，图片不会离开您的设备。</span>
+            <span data-l="en"><b>On-Device OCR</b>: Text recognition on copied images runs completely offline using Apple's native <code>Vision</code> framework; images never leave your device.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>偏好设置</b>：您的快捷键、外观与窗口尺寸设置仅保存在本地 <code>UserDefaults</code> 中。</span>
+            <span data-l="en"><b>Preferences</b>: Shortcut bindings, appearance, and window layout preferences are stored locally in <code>UserDefaults</code>.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>敏感内容自动跳过</b>：当系统剪贴板包含隐私、瞬态或自动生成标记（如 <code>org.nspasteboard.ConcealedType</code>、<code>org.nspasteboard.TransientType</code>、<code>org.nspasteboard.AutoGeneratedType</code>、<code>com.apple.isConcealed</code>）或来自主流密码管理器（如 Apple 密码、钥匙串访问、1Password、Bitwarden、KeePassXC）时，应用会自动跳过录制。</span>
+            <span data-l="en"><b>Sensitive Content Exclusion</b>: HandyClip automatically ignores pasteboard items marked as concealed, transient, or auto-generated (<code>org.nspasteboard.ConcealedType</code>, <code>org.nspasteboard.TransientType</code>, <code>org.nspasteboard.AutoGeneratedType</code>, <code>com.apple.isConcealed</code>) and skips captures from major password managers (Apple Passwords, Keychain Access, 1Password, Bitwarden, KeePassXC).</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="p3" class="rv">
+        <h2><span data-l="zh">3. 购买与支付</span><span data-l="en">3. Purchases and payments</span></h2>
+        <p>
+          <span data-l="zh">趁手剪贴板 Pro 为一次性买断制（非消耗型应用内购买），所有购买与恢复购买流程均通过 Mac App Store 和 Apple StoreKit 在您的设备与 Apple 之间完成。</span>
+          <span data-l="en">HandyClip Pro is a one-time, non-consumable in-app purchase processed by Apple through the Mac App Store and StoreKit.</span>
+        </p>
+        <p>
+          <span data-l="zh">我们不会接触、接收或保存您的银行卡号、Apple ID 或任何账单信息。相关交易记录由 Apple 按其 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a> 处理。更换 Mac 或重装应用时，可在「设置」中点击「恢复购买」同步解锁状态。</span>
+          <span data-l="en">We never receive or store your payment card, Apple ID, or billing details. Transaction records are governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. To unlock Pro on another Mac or after reinstalling, click Restore Purchases in Settings.</span>
+        </p>
+      </section>
+
+      <section id="p4" class="rv">
+        <h2><span data-l="zh">4. 你的控制权与数据删除</span><span data-l="en">4. Your controls and data deletion</span></h2>
+        <ul>
+          <li>
+            <span data-l="zh"><b>暂停监听</b>：可随时在状态栏右键菜单或「设置 → 通用」中暂停或恢复剪贴板监听。</span>
+            <span data-l="en"><b>Pause Monitoring</b>: Pause or resume clipboard monitoring at any time from the menu bar icon or Settings → General.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>保留周期与自动清理</b>：可在「设置 → 通用」选择历史记录自动保留天数（30 / 60 / 180 天）。</span>
+            <span data-l="en"><b>Retention and Cleanup</b>: Configure automatic history retention (30, 60, or 180 days) in Settings → General.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>手动删除</b>：支持快捷键（<code>⌘⌫</code>）删除单条记录，或一键清空全部历史记录（保留永久收藏）。卸载应用或删除应用沙盒容器即可彻底清除全部本地数据。</span>
+            <span data-l="en"><b>Manual Deletion</b>: Delete individual clips with <code>⌘⌫</code>, or clear all history in one click while keeping pinned collections. Uninstalling the app and deleting its sandbox container removes all local data.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="p5" class="rv">
+        <h2><span data-l="zh">5. 儿童隐私</span><span data-l="en">5. Children's privacy</span></h2>
+        <p>
+          <span data-l="zh">我们不向任何用户（包括儿童）收集任何个人数据。</span>
+          <span data-l="en">HandyClip does not collect personal data from anyone, including children.</span>
+        </p>
+      </section>
+
+      <section id="p6" class="rv">
+        <h2><span data-l="zh">6. 政策更新</span><span data-l="en">6. Changes to this policy</span></h2>
+        <p>
+          <span data-l="zh">如果本隐私政策有更新，我们会在此页面公布修改内容，并更新页首的「最近更新」日期。</span>
+          <span data-l="en">If we update this Privacy Policy, we will post the revised version on this page and update the "Last updated" date at the top.</span>
+        </p>
+      </section>
+
+      <section id="p7" class="rv">
+        <h2><span data-l="zh">7. 联系我们</span><span data-l="en">7. Contact</span></h2>
+        <p>
+          <span data-l="zh">如对本隐私政策有任何疑问，请联系开发者杭州熠序科技有限公司：<a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>，或查看<a href="../support/">技术支持页面</a>。</span>
+          <span data-l="en">If you have questions about this Privacy Policy, contact Hangzhou Yixu Technology Co., Ltd at <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>, or visit our <a href="../support/">Support page</a>.</span>
+        </p>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-legal">
+      <span><span data-l="zh">© 2026 杭州熠序科技有限公司</span><span data-l="en">© 2026 Hangzhou Yixu Technology Co., Ltd</span></span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026034521号-1</a>
     </div>
-  </footer>
-
-  <script>
-    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
-    }
-
-    (() => {
-      const STORAGE_KEY = "eeeexv_site_lang";
-      const root = document.documentElement;
-      const header = document.querySelector(".site-header");
-      const headerInner = document.querySelector(".header-inner");
-      const menu = document.getElementById("site-menu");
-      const menuButton = document.querySelector(".menu-button");
-      const langRadios = document.querySelectorAll('input[name="site-lang"]');
-      const zhNodes = document.querySelectorAll('[data-i18n="zh"]');
-      const enNodes = document.querySelectorAll('[data-i18n="en"]');
-
-      function applyLanguage(lang, persist) {
-        const normalized = lang === "en" ? "en" : "zh";
-        root.dataset.lang = normalized;
-        root.lang = normalized === "en" ? "en" : "zh-CN";
-
-        zhNodes.forEach((node) => {
-          node.hidden = normalized !== "zh";
-        });
-        enNodes.forEach((node) => {
-          node.hidden = normalized !== "en";
-        });
-
-        const titleEl = document.querySelector("title");
-        if (titleEl) {
-          const nextTitle = normalized === "en" ? titleEl.dataset.titleEn : titleEl.dataset.titleZh;
-          if (nextTitle) document.title = nextTitle;
-        }
-
-        langRadios.forEach((radio) => {
-          radio.checked = radio.value === normalized;
-        });
-
-        if (persist) {
-          try {
-            window.localStorage.setItem(STORAGE_KEY, normalized);
-          } catch {
-            // Ignore storage restrictions
-          }
-        }
-
-        measureHeader(true);
-      }
-
-      function initLanguage() {
-        let initial = "zh";
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (paramLang === "en" || paramLang === "zh") {
-          initial = paramLang;
-        } else {
-          try {
-            const stored = window.localStorage.getItem(STORAGE_KEY);
-            if (stored === "en" || stored === "zh") {
-              initial = stored;
-            }
-          } catch {
-            // Ignore storage restrictions
-          }
-        }
-
-        applyLanguage(initial, false);
-
-        langRadios.forEach((radio) => {
-          radio.addEventListener("change", (event) => {
-            if (event.target.checked) {
-              applyLanguage(event.target.value, true);
-            }
-          });
-        });
-      }
-
-      let lastHeaderWidth = 0;
-
-      function measureHeader(forceMeasure = false) {
-        if (!header || !headerInner || !menu || !menuButton) return;
-        const currentWidth = header.getBoundingClientRect().width;
-        const isCurrentlyWide = header.classList.contains("is-wide");
-        if (!forceMeasure && !isCurrentlyWide && currentWidth <= lastHeaderWidth) {
-          lastHeaderWidth = currentWidth;
-          return;
-        }
-        lastHeaderWidth = currentWidth;
-        const wasOpen = menu.matches(":popover-open") || menu.classList.contains(":popover-open");
-        header.classList.add("is-measuring", "is-wide");
-        menu.removeAttribute("popover");
-        const fits = headerInner.scrollWidth <= headerInner.clientWidth + 1;
-        if (fits) {
-          header.classList.add("is-wide");
-          menu.removeAttribute("popover");
-        } else {
-          header.classList.remove("is-wide");
-          menu.setAttribute("popover", "auto");
-          if (wasOpen && typeof menu.showPopover === "function") {
-            try {
-              menu.showPopover({ source: menuButton });
-            } catch {
-              // Ignore
-            }
-          }
-        }
-        window.requestAnimationFrame(() => {
-          header.classList.remove("is-measuring");
-        });
-      }
-
-      function initResponsiveNav() {
-        if (!header || !headerInner || !menu) return;
-        measureHeader(true);
-        if (typeof ResizeObserver === "function") {
-          const ro = new ResizeObserver(() => measureHeader(false));
-          ro.observe(header);
-          ro.observe(menu);
-        } else {
-          window.addEventListener("resize", () => measureHeader(true), { passive: true });
-        }
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(() => measureHeader(true));
-        }
-        menu.addEventListener("click", (event) => {
-          if (!header.classList.contains("is-wide") && event.target.closest("a") && typeof menu.hidePopover === "function") {
-            try {
-              menu.hidePopover();
-            } catch {
-              // Ignore
-            }
-          }
-        });
-      }
-
-      function initScrollHeader() {
-        if (!header) return;
-        const update = () => {
-          header.classList.toggle("is-scrolled", window.scrollY > 12);
-        };
-        update();
-        window.addEventListener("scroll", update, { passive: true });
-      }
-
-      initLanguage();
-      initResponsiveNav();
-      initScrollHeader();
-    })();
-  </script>
+    <nav>
+      <a href="../privacy/" aria-current="page"><span data-l="zh">隐私政策</span><span data-l="en">Privacy Policy</span></a>
+      <a href="../terms/"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="../support/"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="../about/"><span data-l="zh">关于我们</span><span data-l="en">About</span></a>
+      <a href="mailto:support@eeeexv.cn"><span data-l="zh">联系我们</span><span data-l="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

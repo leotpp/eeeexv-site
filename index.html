@@ -1,1453 +1,908 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-lang="zh">
+<!doctype html>
+<html lang="zh-CN" data-title-zh="趁手剪贴板（HandyClip）· 杭州熠序科技" data-title-en="HandyClip · Hangzhou Yixu Technology">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="dark">
-  <meta name="description" content="杭州熠序科技有限公司官方网站 · Hangzhou Yixu Technology Co., Ltd. 专注于原生 macOS 效率工具与本地优先软件研发。">
-  <title data-title-zh="杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd." data-title-en="Hangzhou Yixu Technology Co., Ltd. · Native macOS Software">杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd.</title>
-  <link rel="icon" type="image/svg+xml" href="./assets/yixu-logo-icon.svg">
-  <style>
-    :root {
-      --bg: #070A10;
-      --surface-solid: #0E131E;
-      --glass-bg: rgba(18, 23, 34, 0.62);
-      --glass-bg-elevated: rgba(24, 31, 46, 0.72);
-      --glass-bg-header: rgba(9, 13, 21, 0.76);
-      --glass-border: rgba(255, 255, 255, 0.11);
-      --glass-border-strong: rgba(255, 255, 255, 0.22);
-      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-      --glass-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.5);
-
-      --ink: #F4F6FA;
-      --ink-muted: #9CA7BC;
-      --accent: #5EA1FF;
-      --accent-ink: #061124;
-      --accent-glow: rgba(94, 161, 255, 0.18);
-
-      color-scheme: dark;
-      accent-color: var(--accent);
-
-      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
-      --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
-      --text-body: 1rem;
-      --text-sm: 0.875rem;
-
-      --container-max: 72rem;
-      --gutter: clamp(1.25rem, 4vw, 3rem);
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @supports not selector(:popover-open) {
-      [popover]:not(.\:popover-open) {
-        display: none;
-      }
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    [hidden] {
-      display: none !important;
-    }
-
-    html[data-lang="zh"] [data-i18n="en"],
-    html[data-lang="en"] [data-i18n="zh"] {
-      display: none !important;
-    }
-
-    html {
-      font-family: var(--font-sans);
-      font-variant-numeric: tabular-nums;
-      background-color: var(--bg);
-      color: var(--ink);
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      position: relative;
-      margin: 0;
-      min-block-size: 100dvh;
-      display: flex;
-      flex-direction: column;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 50% at 50% -6%, rgba(59, 130, 246, 0.17), transparent 68%),
-        radial-gradient(ellipse 55% 40% at 82% 24%, rgba(148, 197, 255, 0.09), transparent 70%),
-        radial-gradient(ellipse 50% 42% at 18% 30%, rgba(59, 130, 246, 0.08), transparent 72%);
-      color: var(--ink);
-      font-size: var(--text-body);
-      line-height: 1.65;
-      overflow-x: clip;
-    }
-
-    .ambient-grid {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 75% 58% at 50% 14%, rgba(0, 0, 0, 0.85), transparent 80%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 14%, rgba(0, 0, 0, 0.85), transparent 80%);
-      opacity: 0.45;
-    }
-
-    .sr-only {
-      position: absolute;
-      inline-size: 1px;
-      block-size: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-
-    .skip-link {
-      position: absolute;
-      inset-block-start: -100%;
-      inset-inline-start: var(--gutter);
-      z-index: 200;
-      padding: 0.625rem 1rem;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-size: var(--text-sm);
-      font-weight: 600;
-      text-decoration: none;
-      border-radius: 6px;
-    }
-
-    .skip-link:focus {
-      inset-block-start: 0.75rem;
-    }
-
-    :focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.24em;
-      transition-property: color, opacity, border-color, background-color;
-      transition-duration: 160ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    a:hover {
-      opacity: 0.86;
-    }
-
-    /* Sticky Optical Glass Header */
-    .site-header {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 50;
-      inline-size: 100%;
-      border-block-end: 1px solid transparent;
-      background-color: transparent;
-      transition-property: background-color, border-color;
-      transition-duration: 180ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    .site-header.is-scrolled {
-      background-color: var(--glass-bg-header);
-      backdrop-filter: blur(24px) saturate(180%);
-      -webkit-backdrop-filter: blur(24px) saturate(180%);
-      border-block-end-color: var(--glass-border);
-    }
-
-    .header-inner {
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-      padding-block: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem;
-    }
-
-    .header-inner > * {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .site-logo {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      font-size: 1.0625rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .brand-mark {
-      display: block;
-      flex-shrink: 0;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand-mark--sm {
-      border-radius: 4px;
-    }
-
-    .header-controls {
-      display: flex;
-      align-items: center;
-      gap: 0.875rem;
-    }
-
-    .site-nav {
-      display: flex;
-      align-items: center;
-    }
-
-    .menu-button {
-      anchor-name: --menu-button;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.4375rem 0.875rem;
-      font: inherit;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--ink);
-      background-color: var(--glass-bg-elevated);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 8px;
-      box-shadow: var(--glass-specular);
-      cursor: pointer;
-      transition-property: background-color, border-color;
-      transition-duration: 160ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    .menu-button:hover {
-      border-color: rgba(255, 255, 255, 0.34);
-    }
-
-    .site-menu {
-      position: fixed;
-      inset: auto;
-      inset-block-start: 4.5rem;
-      inset-block-start: anchor(--menu-button bottom);
-      inset-inline-end: var(--gutter);
-      inline-size: min(82dvw, 20rem);
-      max-inline-size: calc(100dvw - 2rem);
-      block-size: fit-content;
-      max-block-size: calc(100dvh - 6rem);
-      margin: 0;
-      margin-block-start: 0.5rem;
-      padding: 0.625rem;
-      list-style: none;
-      background-color: rgba(16, 21, 32, 0.92);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      color: var(--ink);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 12px;
-      box-shadow: var(--glass-shadow), var(--glass-specular);
-      overflow: auto;
-    }
-
-    .site-menu[popover]:is(:popover-open, .\:popover-open) {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .site-menu a {
-      display: block;
-      padding: 0.5rem 0.75rem;
-      color: var(--ink);
-      font-size: var(--text-body);
-      font-weight: 500;
-      text-decoration: none;
-      border-radius: 7px;
-    }
-
-    .site-menu a:hover {
-      opacity: 1;
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .site-menu a[aria-current="page"] {
-      font-weight: 700;
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.32em;
-    }
-
-    .site-header.is-wide .menu-button {
-      display: none;
-    }
-
-    .site-header.is-wide .site-menu {
-      position: static;
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 1.5rem;
-      inline-size: auto;
-      max-inline-size: none;
-      block-size: auto;
-      max-block-size: none;
-      overflow: visible;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      box-shadow: none;
-    }
-
-    .site-header.is-wide .site-menu::backdrop {
-      display: none;
-    }
-
-    .site-header.is-wide .site-menu a {
-      padding: 0.25rem 0;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-      background: transparent;
-    }
-
-    .site-header.is-wide .site-menu a:hover {
-      color: var(--ink);
-      background: transparent;
-    }
-
-    .site-header.is-wide .site-menu a[aria-current="page"] {
-      color: var(--ink);
-      font-weight: 700;
-      text-decoration: underline;
-      text-decoration-color: var(--accent);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.44em;
-    }
-
-    .site-header.is-measuring *,
-    .site-header.is-measuring *::before,
-    .site-header.is-measuring *::after {
-      transition: none !important;
-    }
-
-    /* Segmented Glass Switch */
-    .lang-switch,
-    .view-switch {
-      display: inline-flex;
-      align-items: center;
-      margin: 0;
-      padding: 3px;
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 9px;
-      background-color: rgba(14, 18, 28, 0.72);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      box-shadow: var(--glass-specular);
-    }
-
-    .lang-switch label,
-    .view-switch label {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.25rem 0.6875rem;
-      font-size: var(--text-sm);
-      font-weight: 500;
-      color: var(--ink-muted);
-      border-radius: 6px;
-      cursor: pointer;
-      user-select: none;
-      white-space: nowrap;
-      transition-property: background-color, color;
-      transition-duration: 150ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    .lang-switch input[type="radio"],
-    .view-switch input[type="radio"] {
-      position: absolute;
-      opacity: 0;
-      inline-size: 1px;
-      block-size: 1px;
-      margin: 0;
-    }
-
-    .lang-switch label:has(input:checked),
-    .view-switch label:has(input:checked) {
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-weight: 650;
-    }
-
-    .lang-switch label:has(input:focus-visible),
-    .view-switch label:has(input:focus-visible) {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    main {
-      flex: 1;
-    }
-
-    .container {
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-    }
-
-    /* Hero + Liquid Glass Showcase Bezel */
-    .hero-stage {
-      padding-block-start: clamp(2.5rem, 6vw, 4.5rem);
-      padding-block-end: clamp(3rem, 6vw, 5rem);
-      text-align: center;
-    }
-
-    .hero-stage h1 {
-      margin: 0 auto;
-      max-inline-size: 26ch;
-      font-size: clamp(2.25rem, 4.7vw, 3.9rem);
-      font-weight: 700;
-      line-height: 1.12;
-      letter-spacing: -0.032em;
-      text-wrap: balance;
-      color: var(--ink);
-    }
-
-    html[data-lang="en"] .hero-stage h1 {
-      max-inline-size: 18ch;
-    }
-
-    .hero-summary {
-      margin: 1.25rem auto 0;
-      max-inline-size: 56ch;
-      font-size: var(--text-body);
-      text-wrap: balance;
-      color: var(--ink-muted);
-    }
-
-    .hero-action {
-      margin-block-start: 1.75rem;
-    }
-
-    .primary-cta {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.75rem 1.5rem;
-      background-color: var(--accent);
-      color: var(--accent-ink);
-      font-size: var(--text-body);
-      font-weight: 650;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 10px;
-      box-shadow: 0 10px 28px -8px rgba(94, 161, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
-      transition-property: background-color, transform, box-shadow;
-      transition-duration: 160ms;
-      transition-timing-function: var(--ease-out);
-    }
-
-    .primary-cta:hover {
-      opacity: 1;
-      background-color: #7DB4FF;
-      transform: translateY(-1px);
-      box-shadow: 0 14px 34px -8px rgba(94, 161, 255, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.55);
-    }
-
-    .glass-showcase {
-      position: relative;
-      margin-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
-      text-align: left;
-      background-color: var(--glass-bg);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 18px;
-      box-shadow: var(--glass-shadow), var(--glass-specular);
-      overflow: hidden;
-    }
-
-    .showcase-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.875rem 1.25rem;
-      padding: 0.875rem 1.25rem;
-      border-block-end: 1px solid var(--glass-border);
-      background-color: rgba(255, 255, 255, 0.03);
-    }
-
-    .showcase-app-id {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.625rem;
-      font-size: var(--text-sm);
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .showcase-mini-icon {
-      display: block;
-      inline-size: 1.5rem;
-      block-size: 1.5rem;
-      border-radius: 6px;
-    }
-
-    .view-switch {
-      flex-wrap: wrap;
-      max-inline-size: 100%;
-    }
-
-    .showcase-viewport {
-      padding: clamp(1rem, 2.5vw, 1.75rem);
-      background:
-        radial-gradient(ellipse 70% 60% at 50% 45%, rgba(94, 161, 255, 0.14), transparent 72%),
-        rgba(8, 11, 18, 0.45);
-    }
-
-    .showcase-frame {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: clamp(0.5rem, 1.4vw, 0.875rem);
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background-color: rgba(255, 255, 255, 0.03);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    }
-
-    .showcase-image {
-      display: block;
-      inline-size: auto;
-      max-inline-size: 100%;
-      block-size: auto;
-      max-block-size: 36rem;
-      border-radius: 10px;
-      box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.65);
-    }
-
-    .showcase-caption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem 1.5rem;
-      padding: 0.875rem 1.25rem;
-      border-block-start: 1px solid var(--glass-border);
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .showcase-caption p {
-      margin: 0;
-      color: var(--ink-muted);
-    }
-
-    /* Editorial Sections */
-    .editorial-section {
-      border-block-start: 1px solid var(--glass-border);
-      padding-block: clamp(3.25rem, 6.5vw, 5.25rem);
-    }
-
-    .section-header-row {
-      margin-block-end: clamp(2rem, 4vw, 3rem);
-    }
-
-    .section-header-row h2 {
-      margin: 0;
-      font-size: var(--text-heading);
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .section-header-row p {
-      margin: 0.625rem 0 0;
-      max-inline-size: 56ch;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    /* 3-column Frosted Glass Hairline Grid */
-    .practice-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      background-color: var(--glass-bg);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid var(--glass-border);
-      border-radius: 16px;
-      box-shadow: var(--glass-specular);
-      overflow: hidden;
-    }
-
-    @media (min-width: 52rem) {
-      .practice-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-    }
-
-    .practice-cell {
-      padding: 2rem;
-      border-block-end: 1px solid var(--glass-border);
-    }
-
-    .practice-cell:last-child {
-      border-block-end: 0;
-    }
-
-    @media (min-width: 52rem) {
-      .practice-cell {
-        padding: 2.25rem;
-        border-block-end: 0;
-        border-inline-end: 1px solid var(--glass-border);
-      }
-
-      .practice-cell:last-child {
-        border-inline-end: 0;
-      }
-    }
-
-    .practice-cell h3 {
-      margin: 0 0 0.75rem;
-      font-size: var(--text-body);
-      font-weight: 650;
-      color: var(--ink);
-    }
-
-    .practice-cell p {
-      margin: 0;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    /* Frosted Glass Software Panel */
-    .software-panel {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      padding: clamp(1.5rem, 4vw, 2.75rem);
-      background-color: var(--glass-bg-elevated);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 18px;
-      box-shadow: var(--glass-shadow), var(--glass-specular);
-    }
-
-    @media (min-width: 52rem) {
-      .software-panel {
-        grid-template-columns: auto minmax(0, 1fr);
-        gap: 2.5rem;
-        align-items: start;
-      }
-    }
-
-    .app-icon {
-      display: block;
-      inline-size: 6rem;
-      block-size: 6rem;
-      border-radius: 1.375rem;
-      border: 1px solid var(--glass-border-strong);
-      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
-    }
-
-    .software-meta h3 {
-      margin: 0 0 0.75rem;
-      font-size: var(--text-heading);
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .software-meta p {
-      margin: 0 0 1.25rem;
-      max-inline-size: 62ch;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    .feature-list {
-      margin: 0 0 1.75rem;
-      padding-inline-start: 1.25rem;
-      max-inline-size: 62ch;
-    }
-
-    .feature-list li {
-      margin-block-end: 0.5rem;
-      font-size: var(--text-body);
-      color: var(--ink);
-    }
-
-    .software-meta-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      padding-block-start: 1.25rem;
-      border-block-start: 1px solid var(--glass-border);
-    }
-
-    .software-platform {
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .text-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.5rem;
-      font-size: var(--text-body);
-      font-weight: 500;
-    }
-
-    /* Contact Closing Band */
-    .contact-panel {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.5rem 2.5rem;
-      padding: clamp(1.75rem, 4vw, 2.75rem);
-      background-color: var(--glass-bg-elevated);
-      backdrop-filter: blur(28px) saturate(180%);
-      -webkit-backdrop-filter: blur(28px) saturate(180%);
-      border: 1px solid var(--glass-border-strong);
-      border-radius: 18px;
-      box-shadow: var(--glass-shadow), var(--glass-specular);
-    }
-
-    .contact-copy h2 {
-      margin: 0 0 0.625rem;
-      font-size: var(--text-heading);
-      font-weight: 650;
-      letter-spacing: -0.02em;
-    }
-
-    .contact-copy p {
-      margin: 0;
-      max-inline-size: 54ch;
-      font-size: var(--text-body);
-      color: var(--ink-muted);
-    }
-
-    .contact-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1rem 1.5rem;
-    }
-
-    /* Footer */
-    .site-footer {
-      border-block-start: 1px solid var(--glass-border);
-      background-color: var(--glass-bg-header);
-      backdrop-filter: blur(20px) saturate(160%);
-      -webkit-backdrop-filter: blur(20px) saturate(160%);
-      padding-block: 2.25rem;
-    }
-
-    .footer-inner {
-      max-inline-size: var(--container-max);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem 2rem;
-      font-size: var(--text-sm);
-      color: var(--ink-muted);
-    }
-
-    .footer-brand {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.4rem 0.625rem;
-      margin: 0;
-    }
-
-    .icp-link {
-      color: var(--ink-muted);
-      text-decoration: none;
-    }
-
-    .icp-link:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.25rem;
-    }
-
-    .footer-links a {
-      color: var(--ink-muted);
-      text-decoration: none;
-    }
-
-    .footer-links a:hover {
-      color: var(--ink);
-      text-decoration: underline;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-      }
-    }
-
-    @media (forced-colors: active) {
-      .site-header.is-scrolled,
-      .editorial-section,
-      .glass-showcase,
-      .showcase-toolbar,
-      .showcase-frame,
-      .showcase-caption,
-      .practice-grid,
-      .practice-cell,
-      .software-panel,
-      .software-meta-bar,
-      .contact-panel,
-      .site-footer {
-        border-color: CanvasText;
-      }
-
-      .menu-button,
-      .site-menu,
-      .lang-switch,
-      .view-switch,
-      .primary-cta,
-      .app-icon {
-        border: 1px solid CanvasText;
-      }
-
-      a {
-        color: LinkText;
-      }
-
-      .site-menu a[aria-current="page"],
-      .site-header.is-wide .site-menu a[aria-current="page"] {
-        color: Highlight;
-        text-decoration-color: Highlight;
-      }
-
-      .lang-switch label:has(input:checked),
-      .view-switch label:has(input:checked) {
-        background-color: Highlight;
-        color: HighlightText;
-        forced-color-adjust: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>趁手剪贴板（HandyClip）· 杭州熠序科技</title>
+<meta name="description" content="趁手剪贴板（HandyClip）：多选几段图文，排好顺序一键拼装，⌘V 粘贴到位。全部在你的 Mac 本地完成。">
+<link rel="icon" href="assets/handyclip-icon-256.png">
+<script>try{var l=localStorage.getItem('hc-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');document.documentElement.lang=l==='en'?'en':'zh-CN'}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding-top:72px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);
+  transition:border-color .2s,transform .5s var(--spring)}
+.pill:hover{border-color:var(--faint);transform:translateY(-1px)}
+.pill b{background:color-mix(in oklab,var(--accent) 16%,transparent);color:var(--accent);border-radius:999px;padding:1px 9px;font-weight:600}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin-top:24px}
+.hero h1 .hl{background:linear-gradient(100deg,#1a7cff,#5b8cff 40%,#9b6bff 70%,#1a7cff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.lede{color:var(--muted);font-size:19px;line-height:1.55;margin-top:20px}
+.lede .line{display:block}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:32px}
+.meta{color:var(--muted);font-size:13px;margin-top:14px;font-variant-numeric:tabular-nums}
+
+/* hero 文字逐段弹入 */
+.hero .in-seq{opacity:0;transform:translateY(18px) scale(.98);animation:rise 1s var(--spring-soft) forwards}
+.hero .in-seq:nth-child(2){animation-delay:.08s}.hero .in-seq:nth-child(3){animation-delay:.16s}
+.hero .in-seq:nth-child(4){animation-delay:.24s}.hero .in-seq:nth-child(5){animation-delay:.32s}
+
+/* ---------- 跑马灯 ---------- */
+.marquee{margin-top:64px;display:grid;gap:10px;overflow:hidden;mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000);-webkit-mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
+.m-row{display:flex;width:max-content;gap:10px;animation:slide 60s linear infinite}
+.m-row.rev{animation-direction:reverse;animation-duration:70s}
+.marquee:hover .m-row{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 5px))}}
+.m-card{display:flex;align-items:center;gap:12px;width:290px;padding:12px 14px;border-radius:14px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line),0 2px 8px #0000000a;font-size:13px;line-height:1.35;
+  transition:transform .6s var(--spring),box-shadow .3s}
+.m-card:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 .5px var(--p-line),0 10px 24px #00000017}
+.m-card b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-card small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.m-card>div{min-width:0}
+.m-card.feat{background:var(--soft);box-shadow:none}
+.app{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;font:700 13px var(--f)}
+.app svg{width:17px;height:17px}
+.a-mail{background:linear-gradient(#4aa4ff,#1572ff)}.a-xcode{background:linear-gradient(#5ab0ff,#2160e8)}
+.a-figma{background:#1e1e1e}.a-notes{background:linear-gradient(#ffd85e,#f7b500)}
+.a-safari{background:linear-gradient(#5bc8ff,#1a7cff)}.a-wechat{background:linear-gradient(#4fd06b,#07c160)}
+.a-term{background:#2b2b2e}.a-hc{background:var(--accent-soft);color:var(--accent)}
+
+/* ---------- 主演示舞台 ---------- */
+.stage-sec{padding-top:72px}
+.stage-tilt{perspective:1600px}
+.stage-wrap{position:relative;aspect-ratio:1000/600;border-radius:20px;overflow:hidden;box-shadow:0 0 0 .5px var(--p-line),0 30px 80px -20px #0f2a6040,0 12px 30px -12px #00000026;
+  transform-style:preserve-3d;will-change:transform}
+.stage{position:absolute;left:0;top:0;width:1000px;height:600px;transform-origin:0 0;transform:scale(var(--s,1));
+  background:radial-gradient(60% 70% at 15% 20%,var(--wall-a),transparent 70%),radial-gradient(60% 70% at 90% 85%,var(--wall-c),transparent 70%),var(--wall-b);
+  font:13px/1.4 var(--f);color:var(--ink);user-select:none}
+.menubar{position:absolute;inset:0 0 auto;height:26px;display:flex;align-items:center;gap:18px;padding:0 14px;font-size:12.5px;background:color-mix(in oklab,var(--glass) 70%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.menubar b{font-weight:700}
+.menubar .r{margin-left:auto;display:flex;align-items:center;gap:14px}
+.menubar .r img{width:16px;height:16px;border-radius:4px}
+.menubar svg{width:14px;height:14px}
+
+/* 备忘录窗口 */
+.win{position:absolute;background:var(--p-canvas);border-radius:12px;box-shadow:0 0 0 .5px var(--p-line-strong),0 22px 50px -12px #00000040;overflow:hidden}
+.notes{left:36px;top:58px;width:470px;height:500px}
+.titlebar{height:40px;display:flex;align-items:center;gap:8px;padding:0 14px;border-bottom:.5px solid var(--p-line);color:var(--muted);font-size:12px}
+.lights{display:flex;gap:7px;margin-right:10px}.lights i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.lights i+i{background:#febc2e}.lights i+i+i{background:#28c840}
+.notes-body{padding:20px 22px}
+.notes-body h4{margin:0 0 4px;font-size:20px;font-weight:700}
+.notes-body .date{color:var(--faint);font-size:11px;margin-bottom:14px}
+.pasted{display:grid;gap:10px}
+.blk{border-radius:8px;padding:2px 4px;margin:0 -4px;opacity:0;transform:translateY(10px) scale(.97);transition:opacity .35s,transform .8s var(--spring),background 1.6s}
+.blk.on{opacity:1;transform:none}
+.blk.flash{background:var(--accent-soft);transition:opacity .35s,transform .8s var(--spring),background 0s}
+.blk code{display:block;font:12px/1.5 var(--mono);background:var(--p-field);padding:8px 10px;border-radius:6px}
+.blk .imgph{width:200px;height:120px;border-radius:8px;background:linear-gradient(135deg,#eef3ff,#f6f7fb);box-shadow:0 0 0 .5px var(--p-line);padding:10px;display:grid;grid-template-columns:40px 1fr;gap:8px}
+.imgph i{display:block;border-radius:4px;background:#d9e3f7}.imgph .col{display:grid;gap:6px;align-content:start}.imgph .col i{height:8px}.imgph .col i:nth-child(2){width:70%}.imgph .col i:nth-child(3){width:85%}
+.placeholder-line{height:9px;border-radius:5px;background:var(--p-field);margin-top:8px}
+
+/* 趁手面板 */
+.panel{position:absolute;right:30px;top:50px;width:640px;height:516px;border-radius:24px;background:var(--glass);backdrop-filter:blur(30px) saturate(170%);-webkit-backdrop-filter:blur(30px) saturate(170%);
+  box-shadow:0 0 0 .5px var(--p-line-strong),inset 0 1px 0 #ffffff80,0 30px 70px -18px #1a3c8a44;display:grid;grid-template-columns:350px 1fr;overflow:hidden;
+  transition:transform .7s var(--spring),opacity .3s;transform-origin:70% 0}
+.panel.hide{transform:scale(.94) translateY(-8px);opacity:0}
+.col-l{padding:14px 12px 0 14px;border-right:.5px solid var(--p-line);display:flex;flex-direction:column;min-height:0}
+.col-r{padding:14px 14px 0 12px;display:flex;flex-direction:column;min-height:0}
+.search{display:flex;align-items:center;gap:8px;color:var(--faint);height:30px;padding:0 4px;font-size:13px}
+.search svg{width:15px;height:15px}
+.seg{display:inline-flex;padding:2px;border-radius:9px;background:var(--p-field);font-size:12px;font-weight:600}
+.seg>span{padding:3px 10px;border-radius:7px;color:var(--muted)}
+.seg>span.on{background:var(--p-canvas);color:var(--ink);box-shadow:0 1px 2px #0000001a}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.list{display:grid;gap:8px;margin-top:12px;align-content:start}
+.item{position:relative;display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 12px 10px 10px;border-radius:14px;background:color-mix(in oklab,var(--p-canvas) 55%,transparent);box-shadow:0 0 0 .5px var(--p-line);
+  transition:background .3s,box-shadow .3s,transform .6s var(--spring)}
+.item.picked{background:color-mix(in oklab,var(--accent) 9%,var(--p-canvas));box-shadow:0 0 0 1px color-mix(in oklab,var(--accent) 35%,transparent)}
+.item.press{transform:scale(.975)}
+.ring{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--p-line-strong);position:relative;margin-top:1px}
+.ring b{position:absolute;inset:0;border-radius:50%;background:var(--accent);color:#fff;font:700 12px/22px var(--f);text-align:center;transform:scale(0);transition:transform .6s var(--spring)}
+.item.picked .ring b{transform:scale(1)}
+.item .t{font-weight:600;font-size:13px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .t.code{font:500 12px/1.45 var(--mono)}
+.item .m{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11.5px;margin-top:4px}
+.item .m .mini{width:14px;height:14px;border-radius:4px;font-size:8px}
+.item .m .tm{margin-left:auto}
+.thumb{width:56px;height:40px;border-radius:6px;background:linear-gradient(135deg,color-mix(in oklab,var(--accent) 14%,var(--p-canvas)),var(--p-card));box-shadow:0 0 0 .5px var(--p-line);flex:none}
+.q-head{display:flex;align-items:center;justify-content:space-between}
+.icon-btn{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p-field);color:var(--muted)}
+.icon-btn svg{width:13px;height:13px}
+.q-tools{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin:14px 0 10px;padding-bottom:10px;border-bottom:.5px solid var(--p-line)}
+.q-tools .qstat{color:var(--muted);font-variant-numeric:tabular-nums}
+.queue{position:relative;display:grid;gap:8px;align-content:start;flex:1}
+.q-empty{position:absolute;inset:40px 10px auto;text-align:center;color:var(--faint);font-size:12px;transition:opacity .3s}
+.q-row{display:grid;grid-template-columns:10px 22px 1fr;gap:8px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);
+  transition:transform .7s var(--spring),box-shadow .3s,opacity .3s}
+.q-row.enter{opacity:0;transform:translateX(18px) scale(.95)}
+.q-row.lift{box-shadow:0 0 0 1px color-mix(in oklab,var(--accent) 40%,transparent),0 12px 24px -6px #0000002e;z-index:2}
+.q-row .grip{width:10px;height:10px;background:radial-gradient(circle,var(--faint) 1px,transparent 1.4px) 0 0/5px 5px}
+.q-row .n{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font:700 11px/20px var(--f);text-align:center}
+.q-row .t{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-row .s{font-size:11px;color:var(--muted)}
+.q-row>div{min-width:0}
+.q-foot{border-top:.5px solid var(--p-line);padding:12px 2px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.q-foot .opts{display:flex;gap:10px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;min-width:0}
+.paste-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;font-size:12px;white-space:nowrap;flex:none;box-shadow:0 6px 14px -4px color-mix(in oklab,var(--accent) 60%,transparent);
+  transition:transform .5s var(--spring),filter .2s}
+.paste-btn.press{transform:scale(.92);filter:brightness(.9)}
+.paste-btn.dim{opacity:.4}
+
+/* 光标 */
+.cursor{position:absolute;left:0;top:0;width:22px;height:22px;z-index:10;transition:transform .75s var(--ease);pointer-events:none;filter:drop-shadow(0 2px 3px #0000004d)}
+.cursor svg{width:100%;height:100%;transition:transform .25s var(--pop)}
+.cursor.click svg{transform:scale(.8)}
+.cursor .ripple{position:absolute;left:-10px;top:-10px;width:24px;height:24px;border-radius:50%;background:color-mix(in oklab,var(--accent) 35%,transparent);transform:scale(0);opacity:0}
+.cursor.click .ripple{animation:ripple .5s ease-out}
+@keyframes ripple{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.8);opacity:0}}
+.toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,16px) scale(.9);opacity:0;padding:8px 16px;border-radius:999px;background:#1d1d1fe6;color:#fff;font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:center;
+  transition:transform .7s var(--spring),opacity .3s}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast i{width:16px;height:16px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.toast i svg{width:10px;height:10px}
+.caption{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13px}
+.caption>span{display:inline-flex;align-items:center;gap:7px;transition:color .3s}
+.caption>span.on{color:var(--ink)}
+.caption>span i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .5s var(--spring)}
+.caption>span.on i{background:var(--accent);transform:scale(1.5)}
+
+/* ---------- 大卡片 ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+@media (width<860px){.duo{grid-template-columns:1fr}}
+.card{position:relative;border-radius:24px;background:var(--soft);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in oklab,var(--accent) 10%,transparent),transparent 60%)}
+.card:hover::before{opacity:1}
+.card .txt{padding:32px 32px 0}
+.card h3{font-size:26px;letter-spacing:-.02em;line-height:1.2;margin-top:6px}
+.card .txt p{color:var(--muted);margin-top:10px;font-size:15.5px}
+.demo{position:relative;height:300px;margin-top:24px;display:grid;place-items:center;font:13px/1.4 var(--f)}
+.ui{background:var(--p-canvas);border-radius:14px;box-shadow:0 0 0 .5px var(--p-line),0 12px 30px -10px #0000002a}
+
+/* 格式净化 demo */
+.clean{width:340px;padding:16px}
+.clean .lbl{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:10px}
+.clean .stack{position:relative;height:86px}
+.clean .dirty,.clean .pure{position:absolute;inset:0;padding:10px 12px;border-radius:8px}
+.dirty{background:#ececec;font-family:"Songti SC",Georgia,serif;font-size:14.5px;color:#8a1f1f;line-height:1.5}
+.dirty u{color:#1a4fd6}
+.dirty em{background:#fff27a;font-style:italic}
+@media (prefers-color-scheme:dark){.dirty{background:#3a3a3a;color:#ff9b9b}.dirty u{color:#8fb0ff}.dirty em{color:#222}}
+.pure{background:var(--p-canvas);font-size:13.5px;box-shadow:0 0 0 .5px var(--p-line);animation:wipe 6s infinite}
+@keyframes wipe{0%,22%{clip-path:inset(0 100% 0 0)}48%,88%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 0 0);opacity:0}}
+.sweep{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--accent);border-radius:2px;box-shadow:0 0 12px var(--accent);animation:sweep 6s infinite}
+@keyframes sweep{0%,22%{left:0;opacity:0}24%{opacity:1}48%{left:100%;opacity:1}52%,100%{left:100%;opacity:0}}
+.badge{display:inline-flex;align-items:center;gap:6px;margin-top:12px;padding:4px 10px;border-radius:999px;background:color-mix(in oklab,var(--green) 14%,transparent);color:var(--green);font-size:12px;font-weight:600;animation:badge 6s infinite}
+.badge svg{width:12px;height:12px}
+@keyframes badge{0%,48%{transform:scale(.6);opacity:0}50%{animation-timing-function:var(--pop)}58%,88%{transform:none;opacity:1}100%{opacity:0}}
+
+/* 图片搜字 demo */
+.ocr{width:340px;padding:14px}
+.ocr .field{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border-radius:9px;background:var(--p-field);color:var(--ink)}
+.ocr .field svg{width:14px;height:14px;color:var(--muted)}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;width:0;animation:type 6s steps(3,end) infinite;vertical-align:bottom}
+.typed.typed-en{animation:type-en 6s steps(7,end) infinite}
+@keyframes type{0%,8%{width:0}26%,92%{width:3em}100%{width:0}}
+@keyframes type-en{0%,8%{width:0}26%,92%{width:3.8em}100%{width:0}}
+.caret{width:1.5px;height:15px;background:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.receipt{position:relative;margin-top:12px;border-radius:10px;padding:14px;background:linear-gradient(160deg,#fbfaf6,#f1efe8);color:#555;overflow:hidden;box-shadow:0 0 0 .5px var(--p-line)}
+@media (prefers-color-scheme:dark){.receipt{background:linear-gradient(160deg,#2a2a2c,#232325);color:#bbb}}
+.receipt .ln{height:7px;border-radius:4px;background:currentColor;opacity:.18;margin:7px 0}
+.receipt .ln.s{width:60%}.receipt .ln.m{width:80%}
+.receipt .hit{position:relative;display:inline-block;font:600 12px var(--mono);letter-spacing:.02em;padding:1px 3px;margin-left:-3px;isolation:isolate}
+.receipt .hit::before{content:"";position:absolute;inset:0;border-radius:4px;background:var(--mark);z-index:-1;transform:scaleX(0);transform-origin:left;animation:mark 6s infinite}
+@keyframes mark{0%,52%{transform:scaleX(0)}62%,92%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.scan{position:absolute;left:0;right:0;height:36px;background:linear-gradient(transparent,color-mix(in oklab,var(--accent) 22%,transparent));border-bottom:1.5px solid var(--accent);animation:scan 6s infinite;opacity:0}
+@keyframes scan{0%,26%{top:-36px;opacity:0}28%{opacity:1}50%{top:100%;opacity:1}52%,100%{top:100%;opacity:0}}
+.ocr .res{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);animation:badge 6s infinite}
+.ocr .res b{color:var(--ink)}
+
+/* ---------- 小卡片网格 ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+@media (width<900px){.bento{grid-template-columns:1fr 1fr}}
+@media (width<600px){.bento{grid-template-columns:1fr}}
+.tile{position:relative;border-radius:22px;background:var(--soft);padding:22px;overflow:hidden;isolation:isolate;transition:transform .6s var(--spring)}
+.tile:hover{transform:translateY(-4px)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),color-mix(in oklab,var(--accent) 10%,transparent),transparent 60%)}
+.tile:hover::before{opacity:1}
+.tile h4{margin:0;font-size:16px;font-weight:600}
+.tile p{color:var(--muted);font-size:14px;margin-top:4px}
+.tile .demo{height:170px;margin-top:14px}
+
+/* 呼出 */
+.keys{display:flex;gap:8px}
+.key{width:48px;height:48px;border-radius:11px;background:var(--p-canvas);display:grid;place-items:center;font:500 20px var(--f);box-shadow:0 0 0 .5px var(--p-line-strong),0 3px 0 var(--p-line-strong);animation:keyp 5s infinite}
+.key:nth-child(2){animation-delay:.12s}.key:nth-child(3){animation-delay:.24s}
+@keyframes keyp{0%,18%,34%,100%{transform:none;box-shadow:0 0 0 .5px var(--p-line-strong),0 3px 0 var(--p-line-strong)}22%,30%{transform:translateY(3px);box-shadow:0 0 0 .5px var(--p-line-strong),0 0 0 var(--p-line-strong);color:var(--accent)}}
+.minipanel{position:absolute;inset:auto 50% 6px auto;transform:translateX(50%);width:190px;padding:8px;border-radius:14px;background:var(--glass);backdrop-filter:blur(16px);box-shadow:0 0 0 .5px var(--p-line-strong),0 14px 30px -10px #0000003a;animation:mp 5s infinite;display:grid;gap:5px}
+.minipanel i{display:block;height:16px;border-radius:5px;background:var(--p-field)}
+.minipanel i:first-child{background:color-mix(in oklab,var(--accent) 18%,transparent)}
+@keyframes mp{0%,30%{opacity:0;transform:translateX(50%) translateY(14px) scale(.85)}34%{animation-timing-function:var(--spring)}44%,82%{opacity:1;transform:translateX(50%)}90%,100%{opacity:0;transform:translateX(50%) translateY(6px) scale(.95)}}
+.t-call .keys{transform:translateY(-34px)}
+
+/* 数字快贴 */
+.quick{width:230px;padding:6px;display:grid;gap:2px}
+.quick div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border-radius:8px;font-size:12.5px}
+.quick div>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.quick div:nth-child(2){animation:qhl 5s infinite}
+.quick div:nth-child(2) .kbd{animation:qk 5s infinite}
+@keyframes qhl{0%,30%,85%,100%{background:transparent;color:inherit}36%,78%{background:var(--accent);color:#fff}}
+@keyframes qk{0%,30%,85%,100%{transform:none}33%{transform:scale(.8)}38%{transform:scale(1.15)}44%,78%{transform:none}}
+
+/* 拖拽调序 */
+.reorder{width:230px;position:relative;height:126px}
+.reorder div{position:absolute;left:0;right:0;height:36px;display:flex;align-items:center;gap:8px;padding:0 10px;border-radius:10px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font-size:12.5px}
+.reorder .n{width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font:700 10px/18px var(--f);text-align:center}
+.reorder .r1{top:0;animation:r1 5s infinite}.reorder .r2{top:44px;animation:r2 5s infinite}.reorder .r3{top:88px;animation:r3 5s infinite}
+@keyframes r3{0%,20%{transform:none;box-shadow:0 0 0 .5px var(--p-line)}26%{transform:scale(1.04);box-shadow:0 0 0 1px var(--accent),0 12px 22px -6px #0003}
+  30%{animation-timing-function:var(--spring)}48%,62%{transform:translateY(-88px) scale(1.04);box-shadow:0 0 0 1px var(--accent),0 12px 22px -6px #0003}
+  68%,88%{transform:translateY(-88px);box-shadow:0 0 0 .5px var(--p-line)}96%,100%{transform:none}}
+@keyframes r1{0%,30%{transform:none}30%{animation-timing-function:var(--spring)}48%,88%{transform:translateY(44px)}96%,100%{transform:none}}
+@keyframes r2{0%,34%{transform:none}34%{animation-timing-function:var(--spring)}52%,88%{transform:translateY(44px)}96%,100%{transform:none}}
+
+/* 分隔符 */
+.sep{width:240px;padding:12px}
+.seg3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;border-radius:9px;background:var(--p-field);font-size:12px;font-weight:600;text-align:center}
+.seg3>span{position:relative;z-index:1;padding:4px 0;color:var(--muted)}
+.seg3 i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:7px;background:var(--p-canvas);box-shadow:0 1px 3px #0000001f;animation:thumb 6s infinite}
+@keyframes thumb{0%,26%{transform:none}30%{animation-timing-function:var(--pop)}33%,59%{transform:translateX(100%)}63%{animation-timing-function:var(--pop)}66%,92%{transform:translateX(200%)}96%,100%{transform:none}}
+.sep-prev{margin-top:12px;display:flex;flex-direction:column}
+.sep-prev i{display:block;height:8px;border-radius:4px;background:var(--p-line-strong)}
+.sep-prev i.b{width:70%}
+.sep-prev .gap{display:block;animation:gap 6s infinite}
+@keyframes gap{0%,26%{height:6px}30%{animation-timing-function:var(--pop)}33%,59%{height:18px}63%{animation-timing-function:var(--pop)}66%,92%{height:0}96%,100%{height:6px}}
+
+/* 收藏分组 */
+.fav{display:grid;justify-items:center;gap:14px}
+.star{width:44px;height:44px;color:var(--gold);animation:star 5s infinite}
+.star path{fill:transparent;stroke:currentColor;stroke-width:1.6;animation:starfill 5s infinite}
+@keyframes star{0%,20%{transform:none}24%{transform:scale(.7) rotate(-12deg)}30%{animation-timing-function:var(--spring)}40%,100%{transform:none}}
+@keyframes starfill{0%,24%{fill:transparent}28%,90%{fill:currentColor}100%{fill:transparent}}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;max-width:250px}
+.chip{padding:4px 11px;border-radius:999px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font-size:12px;font-weight:600;opacity:0;animation:chip 5s infinite}
+.chip:nth-child(2){animation-delay:.12s}.chip:nth-child(3){animation-delay:.24s}.chip:nth-child(4){animation-delay:.36s}
+@keyframes chip{0%,30%{opacity:0;transform:translateY(8px) scale(.8)}32%{animation-timing-function:var(--spring)}44%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+
+/* 密码管理器 */
+.guard{width:250px;display:grid;gap:8px}
+.ev{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:11px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font-size:12.5px}
+.ev .app{width:24px;height:24px;border-radius:6px}
+.ev .app svg{width:13px;height:13px}
+.ev small{margin-left:auto;font-size:11px;font-weight:600}
+.ev.is-skip small{color:var(--muted)}
+.ev.ok small{color:var(--green)}
+.ev.is-skip{animation:skip 5s infinite}
+.ev.ok{animation:okk 5s infinite}
+.a-1p{background:linear-gradient(#3b82f6,#1d4ed8)}
+@keyframes skip{0%,10%{opacity:0;transform:translateX(-14px)}12%{animation-timing-function:var(--spring)}24%,40%{opacity:1;transform:none}52%,88%{opacity:.4;transform:none}100%{opacity:0}}
+@keyframes okk{0%,46%{opacity:0;transform:translateX(-14px)}48%{animation-timing-function:var(--spring)}60%,88%{opacity:1;transform:none}100%{opacity:0}}
+
+/* 快捷键自定义 */
+.rec{width:240px;padding:10px;display:grid;gap:4px}
+.rec-row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:8px;font-size:12.5px}
+.rec-row:first-child{animation:recfocus 6s infinite}
+.rec-keys{display:inline-grid}
+.rec-keys .kbd{grid-area:1/1;justify-self:end}
+.rec-keys .k1{animation:k1 6s infinite}.rec-keys .k2{animation:k2 6s infinite}
+@keyframes recfocus{0%,20%,90%,100%{background:transparent}25%,85%{background:color-mix(in oklab,var(--accent) 10%,transparent)}}
+@keyframes k1{0%,30%{opacity:1;transform:none}36%,92%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
+@keyframes k2{0%,34%{opacity:0;transform:scale(.6)}38%{animation-timing-function:var(--pop)}44%,90%{opacity:1;transform:none;box-shadow:0 0 0 1.5px var(--accent)}96%,100%{opacity:0}}
+.rec-ok{font-size:11px;font-weight:600;color:var(--green);padding:4px 8px;animation:badge 6s infinite}
+
+/* 三档格式 */
+.fmt{width:240px;padding:12px}
+.fmt-prev{display:grid;margin-top:12px;font-size:13px;min-height:44px;align-items:center}
+.fmt-prev>span{grid-area:1/1;opacity:0;padding:6px 8px;border-radius:6px}
+.fmt-prev u{color:var(--accent)}
+.fmt-prev .f1{animation:f1 6s infinite}.fmt-prev .f2{animation:f2 6s infinite}
+.fmt-prev .f3{animation:f3 6s infinite;background:#ececec;font-family:"Songti SC",Georgia,serif;color:#8a1f1f}
+@media (prefers-color-scheme:dark){.fmt-prev .f3{background:#3a3a3a;color:#ff9b9b}}
+@keyframes f1{0%,28%{opacity:1}31%,94%{opacity:0}98%,100%{opacity:1}}
+@keyframes f2{0%,30%{opacity:0}34%,61%{opacity:1}64%,100%{opacity:0}}
+@keyframes f3{0%,63%{opacity:0}67%,93%{opacity:1}97%,100%{opacity:0}}
+
+/* 保留周期 */
+.ret{width:240px;padding:12px}
+.ret-bar{height:6px;border-radius:999px;background:var(--p-field);margin-top:12px;overflow:hidden}
+.ret-bar i{display:block;height:100%;border-radius:999px;background:var(--accent);transform-origin:left;animation:retbar 6s infinite}
+@keyframes retbar{0%,26%{transform:scaleX(.28)}30%{animation-timing-function:var(--pop)}33%,59%{transform:scaleX(.58)}63%{animation-timing-function:var(--pop)}66%,92%{transform:scaleX(1)}96%,100%{transform:scaleX(.28)}}
+.ret-meta{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-size:11.5px;color:var(--muted)}
+.ret-meta b{color:var(--green);font-weight:600}
+
+/* ---------- 隐私 ---------- */
+.privacy{margin-top:56px;border-radius:28px;background:#0b0d12;color:#f2f2f4;padding:56px 40px;position:relative;overflow:hidden;isolation:isolate}
+.privacy::after{content:"";position:absolute;inset:-40% -10% auto;height:120%;z-index:-1;background:radial-gradient(50% 50% at 30% 30%,#1a7cff38,transparent 70%),radial-gradient(40% 40% at 80% 40%,#9b6bff26,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,6%) scale(1.08)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (width<760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{padding:22px 20px;border-radius:18px;background:#ffffff0a;box-shadow:inset 0 0 0 .5px #ffffff1f;transition:transform .6s var(--spring),background .3s}
+.stat:hover{transform:translateY(-4px);background:#ffffff12}
+.stat .num{font:700 48px/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:24px;margin-left:2px}
+.stat p{color:#a1a1a6;font-size:14px;margin-top:10px}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tech>span{padding:6px 12px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 .5px #ffffff1f;font-size:13px;color:#c7c7cc}
+.policy-link{display:flex;align-items:center;gap:12px;margin-top:20px;padding:16px 20px;border-radius:16px;background:#ffffff0a;box-shadow:inset 0 0 0 .5px #ffffff1f;color:#f2f2f4;font-weight:600;transition:background .3s,transform .6s var(--spring)}
+.policy-link>span{color:#a1a1a6;font-weight:400;font-size:13px}
+.policy-link b{margin-left:auto;transition:transform .5s var(--spring)}
+.policy-link:hover{background:#ffffff14}.policy-link:hover b{transform:translateX(4px)}
+
+/* ---------- 结尾 ---------- */
+.end{text-align:center;padding:140px 0 0;display:grid;justify-items:center}
+.end img{width:112px;height:112px;margin-bottom:20px;filter:drop-shadow(0 16px 24px #1a7cff33);transition:transform .8s var(--spring)}
+.end img:hover{transform:rotate(-6deg) scale(1.08)}
+.end h2{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.end>p{color:var(--muted);font-size:17px;margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .in-seq{opacity:1;transform:none}
+  .m-row{animation:none}
+}
+</style>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-  <div class="ambient-grid" aria-hidden="true"></div>
+<a class="skip" href="#main"><span data-l="zh">跳至正文</span><span data-l="en">Skip to main content</span></a>
 
-  <a class="skip-link" href="#main-content">
-    <span data-i18n="zh">跳至正文</span>
-    <span data-i18n="en" hidden>Skip to main content</span>
-  </a>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/handyclip-icon-256.png" alt="">
+      <span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span>
+      <span class="by"><span data-l="zh">杭州熠序科技</span><span data-l="en">Yixu Technology</span></span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="#features"><span data-l="zh">功能</span><span data-l="en">Features</span></a>
+      <a href="./privacy/"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></a>
+      <a href="./support/"><span data-l="zh">支持</span><span data-l="en">Support</span></a>
+      <a href="./about/"><span data-l="zh">关于</span><span data-l="en">About</span></a>
+    </nav>
+    <button class="lang" type="button" aria-label="切换语言 / Switch language"><span class="l-zh">中</span><span class="l-en">EN</span></button>
+    <!-- TODO: Replace with live Mac App Store URL upon approval -->
+    <a class="btn btn-primary btn-sm" href="#how" data-appstore><span data-l="zh">看演示</span><span data-l="en">Demo</span></a>
+    <button class="menu-btn" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-controls="mobile-nav" aria-label="菜单 / Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="mobile-nav" class="mobile-menu" popover="auto" aria-label="移动端导航">
+      <a href="#features"><span data-l="zh">功能亮点</span><span data-l="en">Features</span></a>
+      <a href="#how"><span data-l="zh">演示动画</span><span data-l="en">Interactive Demo</span></a>
+      <a href="./privacy/"><span data-l="zh">隐私政策</span><span data-l="en">Privacy Policy</span></a>
+      <a href="./terms/"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="./support/"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="./about/"><span data-l="zh">关于我们</span><span data-l="en">About Us</span></a>
+      <div class="mobile-menu-org">
+        <span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Technology Co., Ltd</span>
+      </div>
+    </nav>
+  </div>
+</header>
 
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="site-logo" href="./" aria-current="page">
-        <img class="brand-mark" src="./assets/yixu-logo-icon.svg" alt="" width="24" height="24">
-        <span data-i18n="zh">杭州熠序</span>
-        <span data-i18n="en" hidden>Yixu Technology</span>
+<main id="main">
+  <!-- Hero -->
+  <div class="hero wrap">
+    <a class="pill in-seq" href="#how">
+      <b>1.0</b>
+      <span data-l="zh">即将登陆 Mac App Store，先看演示</span><span data-l="en">Coming soon to the Mac App Store — watch demo</span>
+    </a>
+    <h1 class="in-seq">
+      <span data-l="zh">复制几段，<span class="hl">一次贴好。</span></span>
+      <span data-l="en">Copy a few. <span class="hl">Paste them all at once.</span></span>
+    </h1>
+    <p class="lede in-seq">
+      <span class="line"><span data-l="zh">平时照常复制。要用时多选几条文字和图片，</span><span data-l="en">Copy as usual. When you need them, pick several texts and images,</span></span>
+      <span class="line"><span data-l="zh">排好顺序一键拼装，⌘V 粘贴到位。</span><span data-l="en">put them in order, compose in one click, and paste with ⌘V.</span></span>
+    </p>
+    <div class="cta in-seq" id="download">
+      <!-- TODO: Replace with live Mac App Store URL upon approval -->
+      <a class="btn btn-primary" href="#how" data-appstore>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.12 1.8-3.17-.98-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.44 2.09-1.47 2.55-.38 6.32 1.05 8.39.7 1.01 1.53 2.15 2.62 2.11 1.05-.04 1.45-.68 2.72-.68 1.27 0 1.63.68 2.74.66 1.13-.02 1.85-1.03 2.54-2.05.8-1.17 1.13-2.31 1.15-2.37-.03-.01-2.2-.84-2.22-3.35zM14.3 6.43c.58-.7.97-1.68.86-2.65-.83.03-1.84.55-2.44 1.25-.53.62-1 1.62-.88 2.57.93.07 1.88-.47 2.46-1.17z"/></svg>
+        <span data-l="zh">即将登陆 Mac App Store</span><span data-l="en">Coming soon to the Mac App Store</span>
       </a>
-
-      <div class="header-controls">
-        <nav class="site-nav" aria-label="主导航 / Primary navigation">
-          <button
-            class="menu-button"
-            type="button"
-            popovertarget="site-menu"
-            popovertargetaction="toggle"
-            aria-controls="site-menu"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke-linecap="round"/>
-            </svg>
-            <span data-i18n="zh">菜单</span>
-            <span data-i18n="en" hidden>Menu</span>
-          </button>
-
-          <ul id="site-menu" class="site-menu" popover="auto">
-            <li>
-              <a href="./" aria-current="page">
-                <span data-i18n="zh">首页</span>
-                <span data-i18n="en" hidden>Home</span>
-              </a>
-            </li>
-            <li>
-              <a href="#practice">
-                <span data-i18n="zh">亮点</span>
-                <span data-i18n="en" hidden>Highlights</span>
-              </a>
-            </li>
-            <li>
-              <a href="#software">
-                <span data-i18n="zh">软件</span>
-                <span data-i18n="en" hidden>Software</span>
-              </a>
-            </li>
-            <li>
-              <a href="./about/">
-                <span data-i18n="zh">关于</span>
-                <span data-i18n="en" hidden>About</span>
-              </a>
-            </li>
-            <li>
-              <a href="./privacy/">
-                <span data-i18n="zh">隐私</span>
-                <span data-i18n="en" hidden>Privacy</span>
-              </a>
-            </li>
-            <li>
-              <a href="./support/">
-                <span data-i18n="zh">支持</span>
-                <span data-i18n="en" hidden>Support</span>
-              </a>
-            </li>
-          </ul>
-        </nav>
-
-        <fieldset class="lang-switch">
-          <legend class="sr-only">Language / 语言</legend>
-          <label>
-            <input type="radio" name="site-lang" value="zh" checked>
-            <span>中文</span>
-          </label>
-          <label>
-            <input type="radio" name="site-lang" value="en">
-            <span>EN</span>
-          </label>
-        </fieldset>
-      </div>
+      <a class="btn btn-ghost" href="./support/"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
     </div>
-  </header>
+    <p class="meta in-seq">
+      <span data-l="zh">版本 1.0 · macOS 15 或更高版本 · Apple 芯片与 Intel · 免费体验，Pro 一次性买断无订阅</span>
+      <span data-l="en">Version 1.0 · macOS 15 or later · Apple silicon &amp; Intel · Free to try, one-time Pro unlock</span>
+    </p>
+  </div>
 
-  <main id="main-content">
-    <section class="hero-stage container" aria-labelledby="hero-heading">
-      <h1 id="hero-heading">
-        <span data-i18n="zh">一次性排版，批量粘贴多条图文</span>
-        <span data-i18n="en" hidden>Arrange and batch-paste text and images in one shot</span>
-      </h1>
-      <p class="hero-summary">
-        <span data-i18n="zh">杭州熠序科技有限公司打造「趁手剪贴板（HandyClip）」。支持一次性粘贴多条内容并对文字与图片统一排版，全部本地处理，不收集用户任何文件与数据。</span>
-        <span data-i18n="en" hidden>Built by Hangzhou Yixu Technology Co., Ltd. HandyClip lets you arrange multiple text snippets and images and batch-paste them in one shot, 100% locally with zero file collection.</span>
-      </p>
-      <div class="hero-action">
-        <a class="primary-cta" href="#contact">
-          <span data-i18n="zh">联系我们 · support@eeeexv.cn</span>
-          <span data-i18n="en" hidden>Contact support@eeeexv.cn</span>
-        </a>
-      </div>
+  <!-- 跑马灯 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="m-row" id="row1"></div>
+    <div class="m-row rev" id="row2"></div>
+  </div>
 
-      <div class="glass-showcase" role="region" aria-label="趁手剪贴板真实界面展示 / HandyClip live interface showcase">
-        <div class="showcase-toolbar">
-          <div class="showcase-app-id">
-            <img class="showcase-mini-icon" src="./assets/handyclip-icon-256.png" width="24" height="24" alt="">
-            <span data-i18n="zh">趁手剪贴板 · HandyClip 原生液态玻璃界面</span>
-            <span data-i18n="en" hidden>HandyClip · Native macOS Liquid Glass</span>
+  <!-- 主演示 -->
+  <div class="stage-sec wrap" id="how">
+    <div class="stage-tilt rv">
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage" aria-label="趁手剪贴板批量粘贴演示动画 / HandyClip batch paste demo" role="img">
+          <div class="menubar">
+            <b><span data-l="zh">备忘录</span><span data-l="en">Notes</span></b>
+            <span><span data-l="zh">文件</span><span data-l="en">File</span></span>
+            <span><span data-l="zh">编辑</span><span data-l="en">Edit</span></span>
+            <span><span data-l="zh">格式</span><span data-l="en">Format</span></span>
+            <span><span data-l="zh">显示</span><span data-l="en">View</span></span>
+            <span><span data-l="zh">窗口</span><span data-l="en">Window</span></span>
+            <span><span data-l="zh">帮助</span><span data-l="en">Help</span></span>
+            <div class="r">
+              <img src="assets/handyclip-icon-256.png" alt="">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+              <span><span data-l="zh">周一 21:58</span><span data-l="en">Mon 21:58</span></span>
+            </div>
           </div>
 
-          <fieldset class="view-switch">
-            <legend class="sr-only">Showcase view / 界面视图</legend>
-            <label>
-              <input type="radio" name="showcase-view" value="batch" checked>
-              <span data-i18n="zh">图文批量粘贴</span>
-              <span data-i18n="en" hidden>Batch Paste</span>
-            </label>
-            <label>
-              <input type="radio" name="showcase-view" value="composed">
-              <span data-i18n="zh">完整成稿</span>
-              <span data-i18n="en" hidden>Composed</span>
-            </label>
-            <label>
-              <input type="radio" name="showcase-view" value="ocr">
-              <span data-i18n="zh">图片搜字</span>
-              <span data-i18n="en" hidden>Vision OCR</span>
-            </label>
-            <label>
-              <input type="radio" name="showcase-view" value="collections">
-              <span data-i18n="zh">收藏分组</span>
-              <span data-i18n="en" hidden>Collections</span>
-            </label>
-          </fieldset>
-        </div>
-
-        <div class="showcase-viewport">
-          <div class="showcase-frame">
-            <img
-              id="showcase-img"
-              class="showcase-image"
-              src="./assets/shot-batch-zh.webp"
-              width="1560"
-              height="1168"
-              fetchpriority="high"
-              alt="趁手剪贴板 HandyClip 原生 macOS 液态玻璃图文一次性批量粘贴界面截图"
-            >
+          <div class="win notes">
+            <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div><span data-l="zh">备忘录</span><span data-l="en">Notes</span></div>
+            <div class="notes-body">
+              <h4><span data-l="zh">本周周报</span><span data-l="en">Weekly Update</span></h4>
+              <div class="date"><span data-l="zh">2026 年 11 月 30 日 21:58</span><span data-l="en">November 30, 2026 at 21:58</span></div>
+              <div class="pasted" id="pasted">
+                <div class="blk" data-k="d"><span data-l="zh">本周完成批量粘贴的拖拽排序，下周进入内测。</span><span data-l="en">Finished drag-to-reorder for batch paste; beta next week.</span></div>
+                <div class="blk" data-k="b"><code>let glassView = NSGlassEffectView(frame: bounds)</code></div>
+                <div class="blk" data-k="c"><div class="imgph"><i></i><div class="col"><i></i><i></i><i></i></div></div></div>
+              </div>
+              <div id="ghostLines"><div class="placeholder-line" style="width:82%"></div><div class="placeholder-line" style="width:64%"></div></div>
+            </div>
           </div>
-        </div>
 
-        <div class="showcase-caption">
-          <p id="showcase-caption-text">
-            <span data-i18n="zh">核心亮点：支持一次性选中多条文本与图片，自由排版、拖拽调序并净化样式后一次性按序批量粘贴。</span>
-            <span data-i18n="en" hidden>Core highlight: select multiple text snippets and images, arrange their order and formatting, and batch-paste everything in one shot.</span>
-          </p>
-          <span>
-            <span data-i18n="zh">100% 全部本地处理 · 不收集用户任何文件与数据</span>
-            <span data-i18n="en" hidden>100% local processing · Zero user files or data collected</span>
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <section id="practice" class="editorial-section" aria-labelledby="practice-heading">
-      <div class="container">
-        <div class="section-header-row">
-          <h2 id="practice-heading">
-            <span data-i18n="zh">核心亮点与隐私安全</span>
-            <span data-i18n="en" hidden>Highlights &amp; Privacy</span>
-          </h2>
-          <p>
-            <span data-i18n="zh">围绕「一次性图文排版批量粘贴」打磨核心体验，并坚持全部本地处理、不收集任何用户文件。</span>
-            <span data-i18n="en" hidden>Designed around one-shot text and image batch composition, powered by 100% local processing with zero file collection.</span>
-          </p>
-        </div>
-
-        <div class="practice-grid">
-          <article class="practice-cell">
-            <h3>
-              <span data-i18n="zh">一次性排版，图文皆可批量粘贴</span>
-              <span data-i18n="en" hidden>One-Shot Batch Paste for Text &amp; Images</span>
-            </h3>
-            <p>
-              <span data-i18n="zh">平时只需正常复制，需要时再同时选中多条文本、代码块与图片，在右侧统一排版、拖拽调序、设置分隔符并净化格式，一键一次性按序批量粘贴到位。</span>
-              <span data-i18n="en" hidden>Copy naturally throughout your day, then select multiple text snippets, code blocks, and images together, arrange their sequence, clean formatting, set separators, and batch-paste everything in one go.</span>
-            </p>
-          </article>
-
-          <article class="practice-cell">
-            <h3>
-              <span data-i18n="zh">100% 全部本地处理</span>
-              <span data-i18n="en" hidden>100% Local On-Device Processing</span>
-            </h3>
-            <p>
-              <span data-i18n="zh">剪贴板历史收录、多条目排版拼接、全文检索以及图片文字识别（OCR）均在您的 Mac 本地离线完成，零云端依赖，断网环境下全部核心能力同样丝滑可用。</span>
-              <span data-i18n="en" hidden>Clipboard history indexing, multi-item layout composition, full-text search, and image OCR execute strictly offline on your Mac with zero cloud dependency.</span>
-            </p>
-          </article>
-
-          <article class="practice-cell">
-            <h3>
-              <span data-i18n="zh">不收集用户任何文件，严守隐私安全</span>
-              <span data-i18n="en" hidden>Zero File Collection &amp; Privacy Security</span>
-            </h3>
-            <p>
-              <span data-i18n="zh">不设用户账号、不发起网络请求、不接入任何第三方追踪 SDK，绝不收集或上传您的任何文件、图片与文本；本地沙盒文件严格收紧权限并自动跳过主流密码管理器。</span>
-              <span data-i18n="en" hidden>No user accounts, no network requests, and no tracking SDKs. We never collect or upload any user files, images, or text; sandbox data stays owner-only and skips password managers.</span>
-            </p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="software" class="editorial-section" aria-labelledby="software-heading">
-      <div class="container">
-        <div class="section-header-row">
-          <h2 id="software-heading">
-            <span data-i18n="zh">软件作品</span>
-            <span data-i18n="en" hidden>Software</span>
-          </h2>
-        </div>
-
-        <article class="software-panel">
-          <img
-            class="app-icon"
-            src="./assets/handyclip-icon-256.png"
-            srcset="./assets/handyclip-icon-256.png 1x, ./assets/handyclip-icon-512.png 2x"
-            width="96"
-            height="96"
-            alt="趁手剪贴板 HandyClip 应用图标"
-            loading="lazy"
-          >
-          <div class="software-meta">
-            <h3>
-              <span data-i18n="zh">趁手剪贴板（HandyClip）</span>
-              <span data-i18n="en" hidden>HandyClip (趁手剪贴板)</span>
-            </h3>
-            <p>
-              <span data-i18n="zh">面向 macOS 15 及以上系统的原生液态玻璃剪贴板效率工具。核心解决跨窗口多段图文复制难题：支持一次性粘贴多条内容并对文字与图片统一排版，全部本地处理，零数据上传。</span>
-              <span data-i18n="en" hidden>A native macOS 15+ Liquid Glass clipboard utility built to arrange multiple copied text snippets and images, clean messy formatting, and batch-paste them in one shot with 100% local privacy.</span>
-            </p>
-            <ul class="feature-list">
-              <li>
-                <span data-i18n="zh">一次性粘贴多条图文并统一排版：文字与图片皆可多选入队、拖拽调序、格式净化、分隔符设置，一次性批量粘贴</span>
-                <span data-i18n="en" hidden>One-shot text &amp; image batch pasting: multi-select clips, reorder, sanitize formatting, set separators, and paste in sequence</span>
-              </li>
-              <li>
-                <span data-i18n="zh">全部本地离线处理：本地 SQLite FTS5 检索与苹果 Vision 端侧图片文字识别，无需联网或云端服务器</span>
-                <span data-i18n="en" hidden>100% local offline processing: SQLite FTS5 indexing and on-device Apple Vision OCR run purely on your Mac without servers</span>
-              </li>
-              <li>
-                <span data-i18n="zh">不收集用户任何文件与数据：零账号、零上传、零第三方追踪 SDK，自动跳过主流密码管理器与系统隐私标记</span>
-                <span data-i18n="en" hidden>Zero collection of user files or data: no accounts, no uploads, no tracking SDKs, with automatic password-manager exclusion</span>
-              </li>
-            </ul>
-            <div class="software-meta-bar">
-              <span class="software-platform">
-                <span data-i18n="zh">适用系统：macOS 15.0+ · Apple Silicon 与 Intel · App Sandbox</span>
-                <span data-i18n="en" hidden>Requires macOS 15.0+ · Apple Silicon &amp; Intel · App Sandbox</span>
-              </span>
-              <div class="text-links">
-                <a href="./privacy/">
-                  <span data-i18n="zh">阅读隐私政策</span>
-                  <span data-i18n="en" hidden>Privacy Policy</span>
-                </a>
-                <a href="./support/">
-                  <span data-i18n="zh">查看技术支持与常见问题</span>
-                  <span data-i18n="en" hidden>Support &amp; FAQ</span>
-                </a>
+          <div class="panel" id="panel">
+            <div class="col-l">
+              <div class="row-between">
+                <div class="search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  <span data-l="zh">搜索历史、收藏与图片文字…</span><span data-l="en">Search history, collections &amp; text in images…</span>
+                </div>
+              </div>
+              <div class="row-between" style="margin-top:8px">
+                <div class="seg">
+                  <span>★ <span data-l="zh">收藏</span><span data-l="en">Saved</span></span>
+                  <span class="on"><span data-l="zh">历史</span><span data-l="en">History</span></span>
+                </div>
+                <div class="seg">
+                  <span class="on"><span data-l="zh">全部</span><span data-l="en">All</span></span>
+                  <span><span data-l="zh">文本</span><span data-l="en">Text</span></span>
+                  <span><span data-l="zh">图片</span><span data-l="en">Images</span></span>
+                </div>
+              </div>
+              <div class="list" id="list">
+                <div class="item" data-k="a"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">上海市徐汇区漕河泾开发区 9 号楼 A 座 1204 室</span><span data-l="en">Room 1204, Tower A, Building 9, Caohejing</span></div><div class="m"><span class="app a-mail mini"></span><span data-l="zh">邮件 · 22 字</span><span data-l="en">Mail · 44 chars</span><span class="tm"><span data-l="zh">1 小时前</span><span data-l="en">1h ago</span></span></div></div></div>
+                <div class="item" data-k="b"><div class="ring"><b></b></div><div><div class="t code">let glassView = NSGlassEffectView(frame: bounds)</div><div class="m"><span class="app a-xcode mini"></span><span data-l="zh">Xcode · 48 字</span><span data-l="en">Xcode · 48 chars</span><span class="tm"><span data-l="zh">4 分钟前</span><span data-l="en">4m ago</span></span></div></div></div>
+                <div class="item" data-k="c"><div class="ring"><b></b></div><div style="display:flex;gap:10px;align-items:center"><div class="thumb"></div><div style="min-width:0;flex:1"><div class="t"><span data-l="zh">界面草图 · 玻璃层级.png</span><span data-l="en">UI Draft · Glass Layers.png</span></div><div class="m"><span class="app a-figma mini"></span>Figma · 1440×960<span class="tm"><span data-l="zh">28 秒前</span><span data-l="en">28s ago</span></span></div></div></div></div>
+                <div class="item" data-k="d"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">本周完成批量粘贴的拖拽排序，下周进入内测。</span><span data-l="en">Finished drag-to-reorder for batch paste; beta next week.</span></div><div class="m"><span class="app a-notes mini"></span><span data-l="zh">备忘录 · 21 字</span><span data-l="en">Notes · 55 chars</span><span class="tm"><span data-l="zh">12 秒前</span><span data-l="en">12s ago</span></span></div></div></div>
+                <div class="item" data-k="e"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">会议改到下午 3 点，地点不变。</span><span data-l="en">Meeting moved to 3 PM, same room.</span></div><div class="m"><span class="app a-wechat mini"></span><span data-l="zh">微信 · 14 字</span><span data-l="en">WeChat · 32 chars</span><span class="tm"><span data-l="zh">2 分钟前</span><span data-l="en">2m ago</span></span></div></div></div>
+              </div>
+            </div>
+            <div class="col-r">
+              <div class="q-head">
+                <div class="seg">
+                  <span><span data-l="zh">当前项</span><span data-l="en">Current</span></span>
+                  <span class="on"><span data-l="zh">拼接预览</span><span data-l="en">Compose</span> <b style="color:var(--accent)" id="qCount">0</b></span>
+                </div>
+                <span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+              </div>
+              <div class="q-tools">
+                <b><span data-l="zh">复制正序 ⇅</span><span data-l="en">Copy order ⇅</span></b>
+                <span class="qstat" id="qStat"><span data-l="zh">0 项</span><span data-l="en">0 items</span></span>
+              </div>
+              <div class="queue" id="queue">
+                <div class="q-empty" id="qEmpty">
+                  <span data-l="zh">按空格或点左侧圆圈<br>把条目加入队列</span>
+                  <span data-l="en">Press Space or click a circle<br>to add items to the queue</span>
+                </div>
+              </div>
+              <div class="q-foot">
+                <div class="opts">
+                  <span><span data-l="zh">纯文本</span><span data-l="en">Plain</span></span>
+                  <span><span data-l="zh">换行</span><span data-l="en">Newline</span></span>
+                </div>
+                <span class="paste-btn dim" id="pasteBtn"><span data-l="zh">按序拼装 ⏎</span><span data-l="en">Compose in order ⏎</span></span>
               </div>
             </div>
           </div>
-        </article>
-      </div>
-    </section>
 
-    <section id="contact" class="editorial-section" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-panel">
-          <div class="contact-copy">
-            <h2 id="contact-heading">
-              <span data-i18n="zh">与我们联系</span>
-              <span data-i18n="en" hidden>Get in Touch</span>
-            </h2>
-            <p>
-              <span data-i18n="zh">趁手剪贴板由杭州熠序科技有限公司（Hangzhou Yixu Technology Co., Ltd.）独立研发与维护，坐标中国杭州。产品建议、技术支持或商务合作请直接邮件联系。</span>
-              <span data-i18n="en" hidden>HandyClip is independently designed and maintained by Hangzhou Yixu Technology Co., Ltd. in Hangzhou, China. Reach out by email for product support or inquiries.</span>
-            </p>
-          </div>
-          <div class="contact-actions">
-            <a class="primary-cta" href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>
-            <a href="./about/">
-              <span data-i18n="zh">关于我们</span>
-              <span data-i18n="en" hidden>About Us</span>
-            </a>
-          </div>
+          <div class="toast" id="toast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已按序写入剪贴板 · ⌘V 粘贴</span><span data-l="en">Copied in order · Press ⌘V to paste</span></div>
+          <div class="cursor" id="cursor"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+    <div class="caption" id="caption">
+      <span data-step="0"><i></i><span data-l="zh">多选入队</span><span data-l="en">Pick items</span></span>
+      <span data-step="1"><i></i><span data-l="zh">拖拽调序</span><span data-l="en">Reorder</span></span>
+      <span data-step="2"><i></i><span data-l="zh">一键拼装，⌘V 粘贴</span><span data-l="en">Compose &amp; paste</span></span>
+    </div>
+  </div>
 
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p class="footer-brand">
-        <img class="brand-mark brand-mark--sm" src="./assets/yixu-logo-icon.svg" alt="" width="18" height="18">
-        <span>&copy; 2026 杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd.</span>
-        <span aria-hidden="true">&middot;</span>
-        <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026034521号-1</a>
+  <!-- 核心能力 -->
+  <section class="wrap" id="features">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span data-l="zh">从复制到粘贴</span><span data-l="en">From copy to paste</span></div>
+      <h2>
+        <span data-l="zh">网页、代码、截图，<br>贴进去都干干净净。</span>
+        <span data-l="en">Web text, code, screenshots —<br>pasted clean.</span>
+      </h2>
+      <p>
+        <span data-l="zh">格式净化、图片搜字、收藏分组都在同一个面板里，用一个快捷键叫出来。</span>
+        <span data-l="en">Formatting cleanup, image text search, and collections live in one panel, ready at a shortcut.</span>
       </p>
-      <div class="footer-links">
-        <a href="./about/">
-          <span data-i18n="zh">关于我们</span>
-          <span data-i18n="en" hidden>About</span>
-        </a>
-        <a href="./privacy/">
-          <span data-i18n="zh">隐私政策</span>
-          <span data-i18n="en" hidden>Privacy Policy</span>
-        </a>
-        <a href="./support/">
-          <span data-i18n="zh">技术支持</span>
-          <span data-i18n="en" hidden>Support</span>
-        </a>
-        <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>
+    </div>
+
+    <div class="duo">
+      <article class="card rv">
+        <div class="txt">
+          <div class="eyebrow"><span data-l="zh">格式净化</span><span data-l="en">Clean formatting</span></div>
+          <h3><span data-l="zh">灰底、字体、颜色，粘贴前就去掉。</span><span data-l="en">Strip backgrounds, fonts, and colors before pasting.</span></h3>
+          <p><span data-l="zh">从网页复制的段落会自动剥掉多余样式，贴进文档只剩干净的文字。</span><span data-l="en">Paragraphs copied from the web lose their extra styling so only clean text lands in your doc.</span></p>
+        </div>
+        <div class="demo">
+          <div class="ui clean">
+            <div class="lbl"><span><span data-l="zh">Safari · 170 字</span><span data-l="en">Safari · 170 chars</span></span><span><span data-l="zh">纯文本</span><span data-l="en">Plain text</span></span></div>
+            <div class="stack">
+              <div class="dirty">
+                <span data-l="zh">真正顺手的批量粘贴，<u>随时都能</u>把刚复制的<em>几段一次性</em>放进去。</span>
+                <span data-l="en">A good batch paste lets you <u>grab what you just copied</u> and <em>drop it in</em> cleanly.</span>
+              </div>
+              <div class="pure">
+                <span data-l="zh">真正顺手的批量粘贴，随时都能把刚复制的几段一次性放进去。</span>
+                <span data-l="en">A good batch paste lets you grab what you just copied and drop it in cleanly.</span>
+              </div>
+              <div class="sweep"></div>
+            </div>
+            <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg><span data-l="zh">已净化为纯文本</span><span data-l="en">Cleaned to plain text</span></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv d1">
+        <div class="txt">
+          <div class="eyebrow"><span data-l="zh">图片搜字</span><span data-l="en">Search text in images</span></div>
+          <h3><span data-l="zh">截图里的字，也能搜出来。</span><span data-l="en">Find text inside screenshots too.</span></h3>
+          <p><span data-l="zh">苹果 Vision 在本机识别图片文字。输入几个字，就能找回那张收据或报错截图。一次搜索覆盖历史、全部收藏、别名和来源应用。</span><span data-l="en">Apple Vision recognizes text on-device. Type a few words to pull up that receipt or error screenshot. One search covers history, all collections, aliases, and source apps.</span></p>
+        </div>
+        <div class="demo">
+          <div class="ui ocr">
+            <div class="field">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+              <span class="typed" data-l="zh">发票号</span><span class="typed typed-en" data-l="en">Invoice</span><span class="caret"></span>
+            </div>
+            <div class="receipt">
+              <div class="scan"></div>
+              <div class="ln s"></div><div class="ln m"></div>
+              <span class="hit"><span data-l="zh">发票号 0451 2209 7731</span><span data-l="en">Invoice 0451 2209 7731</span></span>
+              <div class="ln"></div><div class="ln s"></div>
+            </div>
+            <div class="res">
+              <span class="app a-hc" style="width:20px;height:20px;border-radius:5px;font-size:10px"><span data-l="zh">图</span><span data-l="en">IMG</span></span>
+              <span data-l="zh"><b>收据.png</b> 匹配「发票号」</span>
+              <span data-l="en"><b>Receipt.png</b> matched "Invoice"</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="sec-head rv" style="margin-top:140px">
+      <div class="eyebrow"><span data-l="zh">键盘就够</span><span data-l="en">Keyboard first</span></div>
+      <h2>
+        <span data-l="zh">随叫随到，<br>用完就走。</span>
+        <span data-l="en">There when you call.<br>Gone when you're done.</span>
+      </h2>
+      <p><span data-l="zh">常驻菜单栏，不打断手上的活。主要操作的快捷键都能自定义。</span><span data-l="en">Lives quietly in your menu bar. Every main shortcut is yours to change.</span></p>
+    </div>
+
+    <div class="bento">
+      <div class="tile t-call rv">
+        <h4><span data-l="zh">全局呼出</span><span data-l="en">Global shortcut</span></h4>
+        <p><span data-l="zh">默认 ⇧⌘V，也可以改成 ⌥V 等你习惯的组合。</span><span data-l="en">⇧⌘V by default, or any combo you prefer, like ⌥V.</span></p>
+        <div class="demo"><div class="keys"><span class="key">⇧</span><span class="key">⌘</span><span class="key">V</span></div><div class="minipanel"><i></i><i></i><i></i></div></div>
+      </div>
+      <div class="tile rv d1">
+        <h4><span data-l="zh">数字快贴</span><span data-l="en">Quick number paste</span></h4>
+        <p><span data-l="zh">⌘1–⌘9 快速写入剪贴板，修饰键可换成 ⌥ 或 ⌃。</span><span data-l="en">⌘1–⌘9 copies an item right away; switch the modifier to ⌥ or ⌃.</span></p>
+        <div class="demo"><div class="ui quick">
+          <div><span><span data-l="zh">会议改到下午 3 点，地点不变。</span><span data-l="en">Meeting moved to 3 PM.</span></span><span class="kbd">⌘1</span></div>
+          <div><span>support@eeeexv.cn</span><span class="kbd">⌘2</span></div>
+          <div><span>git push origin main</span><span class="kbd">⌘3</span></div>
+          <div><span><span data-l="zh">收据.png</span><span data-l="en">Receipt.png</span></span><span class="kbd">⌘4</span></div>
+        </div></div>
+      </div>
+      <div class="tile rv d2">
+        <h4><span data-l="zh">拖拽调序</span><span data-l="en">Drag to reorder</span></h4>
+        <p><span data-l="zh">拖拽或一键翻转，队列顺序就是粘贴顺序。</span><span data-l="en">Drag or flip in one click; queue order is paste order.</span></p>
+        <div class="demo"><div class="reorder">
+          <div class="r1"><span class="n">1</span><span data-l="zh">本周进展</span><span data-l="en">This week</span></div>
+          <div class="r2"><span class="n">2</span><span data-l="zh">代码片段</span><span data-l="en">Code snippet</span></div>
+          <div class="r3"><span class="n">3</span><span data-l="zh">结论放最前</span><span data-l="en">Summary first</span></div>
+        </div></div>
+      </div>
+      <div class="tile rv">
+        <h4><span data-l="zh">分隔符</span><span data-l="en">Separators</span></h4>
+        <p><span data-l="zh">换行、空行或紧贴，按场景选。</span><span data-l="en">Newline, blank line, or tight join.</span></p>
+        <div class="demo"><div class="ui sep">
+          <div class="seg3"><i></i><span><span data-l="zh">换行</span><span data-l="en">Line</span></span><span><span data-l="zh">空行</span><span data-l="en">Blank</span></span><span><span data-l="zh">紧贴</span><span data-l="en">None</span></span></div>
+          <div class="sep-prev"><i></i><span class="gap"></span><i class="b"></i></div>
+        </div></div>
+      </div>
+      <div class="tile rv d1">
+        <h4><span data-l="zh">收藏分组</span><span data-l="en">Collections</span></h4>
+        <p><span data-l="zh">⌘D 收藏，用分组和别名整理常用内容。</span><span data-l="en">Press ⌘D to save; organize with groups and aliases.</span></p>
+        <div class="demo"><div class="fav">
+          <svg class="star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg>
+          <div class="chips">
+            <span class="chip"><span data-l="zh">常用命令</span><span data-l="en">Commands</span></span>
+            <span class="chip"><span data-l="zh">收货地址</span><span data-l="en">Addresses</span></span>
+            <span class="chip"><span data-l="zh">回复模板</span><span data-l="en">Replies</span></span>
+            <span class="chip"><span data-l="zh">发票信息</span><span data-l="en">Billing</span></span>
+          </div>
+        </div></div>
+      </div>
+      <div class="tile rv d2">
+        <h4><span data-l="zh">自动跳过密码</span><span data-l="en">Skips passwords</span></h4>
+        <p><span data-l="zh">密码管理器里复制的内容不会被记录。</span><span data-l="en">Items copied from password managers are ignored.</span></p>
+        <div class="demo"><div class="guard">
+          <div class="ev is-skip"><span class="app a-1p"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>1Password<small><span data-l="zh">已跳过</span><span data-l="en">Skipped</span></small></div>
+          <div class="ev ok"><span class="app a-safari"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4z" fill="#fff"/></svg></span><span data-l="zh">Safari 段落</span><span data-l="en">Safari clip</span><small><span data-l="zh">已收录</span><span data-l="en">Saved</span></small></div>
+        </div></div>
+      </div>
+      <div class="tile rv">
+        <h4><span data-l="zh">快捷键自定义</span><span data-l="en">Custom shortcuts</span></h4>
+        <p><span data-l="zh">点击键帽重新录制，自动检查应用内与常见系统快捷键冲突。</span><span data-l="en">Click a keycap to record your own; checks app and common macOS conflicts.</span></p>
+        <div class="demo"><div class="ui rec">
+          <div class="rec-row"><span><span data-l="zh">全局呼出</span><span data-l="en">Show panel</span></span><span class="rec-keys"><span class="kbd k1">⇧⌘V</span><span class="kbd k2">⌥V</span></span></div>
+          <div class="rec-row"><span><span data-l="zh">收藏</span><span data-l="en">Save</span></span><span class="kbd">⌘D</span></div>
+          <div class="rec-row"><span><span data-l="zh">置顶</span><span data-l="en">Pin</span></span><span class="kbd">⌘T</span></div>
+          <span class="rec-ok"><span data-l="zh">✓ 无快捷键冲突</span><span data-l="en">✓ No shortcut conflicts</span></span>
+        </div></div>
+      </div>
+      <div class="tile rv d1">
+        <h4><span data-l="zh">三档格式</span><span data-l="en">Three formatting modes</span></h4>
+        <p><span data-l="zh">纯文本、保持原样，以及 Pro 轻量格式（保留加粗与链接）。</span><span data-l="en">Plain text, original, plus Pro light mode (keeps bold and links).</span></p>
+        <div class="demo"><div class="ui fmt">
+          <div class="seg3"><i></i><span><span data-l="zh">纯文本</span><span data-l="en">Plain</span></span><span><span data-l="zh">轻量</span><span data-l="en">Light</span></span><span><span data-l="zh">原样</span><span data-l="en">Original</span></span></div>
+          <div class="fmt-prev">
+            <span class="f1"><span data-l="zh">周报已更新，详见链接。</span><span data-l="en">Weekly update is live, see link.</span></span>
+            <span class="f2"><span data-l="zh"><b>周报</b>已更新，详见<u>链接</u>。</span><span data-l="en"><b>Weekly update</b> is live, see <u>link</u>.</span></span>
+            <span class="f3"><span data-l="zh"><b>周报</b>已更新，详见<u>链接</u>。</span><span data-l="en"><b>Weekly update</b> is live, see <u>link</u>.</span></span>
+          </div>
+        </div></div>
+      </div>
+      <div class="tile rv d2">
+        <h4><span data-l="zh">自动清理周期</span><span data-l="en">History retention</span></h4>
+        <p><span data-l="zh">历史保留 30 / 60 / 180 天可选，清空历史也不影响永久收藏。</span><span data-l="en">Keep history for 30, 60, or 180 days; clearing history keeps saved clips.</span></p>
+        <div class="demo"><div class="ui ret">
+          <div class="seg3"><i></i><span><span data-l="zh">30 天</span><span data-l="en">30d</span></span><span><span data-l="zh">60 天</span><span data-l="en">60d</span></span><span><span data-l="zh">180 天</span><span data-l="en">180d</span></span></div>
+          <div class="ret-bar"><i></i></div>
+          <div class="ret-meta"><span><span data-l="zh">⌘⌫ 单条删除</span><span data-l="en">⌘⌫ Delete</span></span><b><span data-l="zh">收藏永久保留</span><span data-l="en">Saved clips kept</span></b></div>
+        </div></div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script>
-    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+  <!-- 隐私 -->
+  <section class="wrap" id="privacy">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></div>
+      <h2>
+        <span data-l="zh">你复制的东西，<br>只留在你的 Mac 上。</span>
+        <span data-l="en">What you copy<br>stays on your Mac.</span>
+      </h2>
+      <p>
+        <span data-l="zh">收录、检索、排版和图片识别都在本机离线完成，断网也照常可用。</span>
+        <span data-l="en">Capture, search, composing, and OCR all run offline on your Mac.</span>
+      </p>
+    </div>
+    <div class="privacy rv">
+      <div class="stats">
+        <div class="stat"><div class="num" data-to="0">0</div><p><span data-l="zh">用户账号</span><span data-l="en">Accounts</span></p></div>
+        <div class="stat"><div class="num" data-to="0">0</div><p><span data-l="zh">数据上传</span><span data-l="en">Data uploads</span></p></div>
+        <div class="stat"><div class="num" data-to="0">0</div><p><span data-l="zh">第三方追踪 SDK</span><span data-l="en">Tracking SDKs</span></p></div>
+        <div class="stat"><div class="num" data-to="100" data-suffix="%">100<small>%</small></div><p><span data-l="zh">本地处理</span><span data-l="en">On-device</span></p></div>
+      </div>
+      <div class="tech">
+        <span><span data-l="zh">SQLite FTS5 全文检索</span><span data-l="en">SQLite FTS5 search</span></span>
+        <span><span data-l="zh">Apple Vision 端侧识别</span><span data-l="en">On-device Apple Vision OCR</span></span>
+        <span>App Sandbox</span>
+        <span><span data-l="zh">本地文件仅本人可读</span><span data-l="en">Owner-only local storage</span></span>
+      </div>
+      <a class="policy-link" href="./privacy/">
+        <span data-l="zh">阅读完整隐私政策</span><span data-l="en">Read the full Privacy Policy</span>
+        <span><span data-l="zh">生效日期 2026 年 11 月 28 日</span><span data-l="en">Effective Nov 28, 2026</span></span>
+        <b>→</b>
+      </a>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <div class="end wrap rv">
+    <img src="assets/handyclip-icon-512.png" alt="趁手剪贴板图标 / HandyClip icon">
+    <h2><span data-l="zh">让每一次粘贴都趁手。</span><span data-l="en">Make every paste feel right.</span></h2>
+    <p><span data-l="zh">macOS 15 或更高版本 · Apple 芯片与 Intel · 免费体验 · Pro 一次性买断（无订阅）</span><span data-l="en">macOS 15 or later · Apple silicon &amp; Intel · Free to try · One-time Pro purchase</span></p>
+    <div class="cta">
+      <!-- TODO: Replace with live Mac App Store URL upon approval -->
+      <a class="btn btn-primary" href="./about/" data-appstore><span data-l="zh">关于开发者 · 杭州熠序科技</span><span data-l="en">About Yixu Technology</span></a>
+      <a class="btn btn-ghost" href="mailto:support@eeeexv.cn"><span data-l="zh">联系我们</span><span data-l="en">Contact us</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-legal">
+      <span><span data-l="zh">© 2026 杭州熠序科技有限公司</span><span data-l="en">© 2026 Hangzhou Yixu Technology Co., Ltd</span></span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026034521号-1</a>
+    </div>
+    <nav>
+      <a href="./privacy/"><span data-l="zh">隐私政策</span><span data-l="en">Privacy Policy</span></a>
+      <a href="./terms/"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="./support/"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="./about/"><span data-l="zh">关于我们</span><span data-l="en">About</span></a>
+      <a href="mailto:support@eeeexv.cn"><span data-l="zh">联系我们</span><span data-l="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bi = (zh, en) => `<span data-l="zh">${zh}</span><span data-l="en">${en}</span>`;
+
+/* 跑马灯 */
+const icon = {
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  code:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+  img:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+  note:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M7 8h10M7 12h10M7 16h6"/></svg>',
+  web:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><circle cx="12" cy="12" r="8"/><path d="m15 9-2 4-4 2 2-4z" fill="#fff"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M4 11c0-3.9 3.6-7 8-7s8 3.1 8 7-3.6 7-8 7c-.9 0-1.8-.1-2.6-.4L5 19l1-3.2C4.8 14.6 4 12.9 4 11z"/></svg>',
+  term:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="m6 8 4 4-4 4M12 16h6"/></svg>',
+  stack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
+  wand:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m4 20 11-11M14 4v3M19 9h-3M18 5l-2 2"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h.01M15 10h.01M8 14h8"/></svg>'
+};
+const clips = [
+  ['a-mail',icon.mail,['上海市徐汇区漕河泾开发区 9 号楼','Room 1204, Tower A, Caohejing'],['邮件 · 1 小时前','Mail · 1h ago']],
+  ['a-xcode',icon.code,['let glassView = NSGlassEffectView()','let glassView = NSGlassEffectView()'],['Xcode · 4 分钟前','Xcode · 4m ago']],
+  ['a-figma',icon.img,['界面草图 · 玻璃层级.png','UI Draft · Glass Layers.png'],['Figma · 1440×960','Figma · 1440×960']],
+  ['a-notes',icon.note,['本周完成拖拽排序，下周内测','Finished drag-to-reorder; beta next week'],['备忘录 · 12 秒前','Notes · 12s ago']],
+  ['a-wechat',icon.chat,['会议改到下午 3 点，地点不变','Meeting moved to 3 PM, same room'],['微信 · 2 分钟前','WeChat · 2m ago']],
+  ['a-safari',icon.web,['https://eeeexv.cn/support/','https://eeeexv.cn/support/'],['Safari · 刚刚','Safari · Just now']],
+  ['a-term',icon.term,['git push origin main','git push origin main'],['终端 · 6 分钟前','Terminal · 6m ago']],
+];
+const feats = [
+  [icon.stack,['批量粘贴','Batch paste'],['多选图文，按序一次贴好','Pick clips and paste in order']],
+  [icon.search,['图片搜字','Search in images'],['截图里的文字也能搜到','Find text inside screenshots']],
+  [icon.wand,['格式净化','Clean formatting'],['去掉网页灰底和字体','Strip messy web styles']],
+  [icon.star,['收藏分组','Collections'],['常用内容按组存放','Organize reusable clips']],
+  [icon.key,['数字快贴','Quick paste'],['⌘1–⌘9 直接粘贴','Press ⌘1–⌘9 to paste']],
+  [icon.lock,['本地处理','On-device'],['零账号、零上传','No accounts, no uploads']],
+];
+const clipCard = c => `<div class="m-card"><span class="app ${c[0]}">${c[1]}</span><div><b>${bi(c[2][0],c[2][1])}</b><small>${bi(c[3][0],c[3][1])}</small></div></div>`;
+const featCard = f => `<div class="m-card feat"><span class="app a-hc">${f[0]}</span><div><b>${bi(f[1][0],f[1][1])}</b><small>${bi(f[2][0],f[2][1])}</small></div></div>`;
+function mix(a,b,fa,fb){const o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(fa(a[i]));if(b[i])o.push(fb(b[i]));}return o.join('');}
+const r1 = mix(clips,feats,clipCard,featCard);
+const r2 = mix(feats.slice(3).concat(feats.slice(0,3)),clips.slice(3).concat(clips.slice(0,3)),featCard,clipCard);
+document.getElementById('row1').innerHTML = r1 + r1;
+document.getElementById('row2').innerHTML = r2 + r2;
+
+/* 数字滚动 */
+function countUp(el){
+  const to = +el.dataset.to, suf = el.dataset.suffix ? `<small>${el.dataset.suffix}</small>` : '';
+  if (reduce || to === 0) { el.innerHTML = to + suf; return; }
+  const t0 = performance.now(), d = 1400;
+  (function f(t){ const p = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-p,4); el.innerHTML = Math.round(to*e) + suf; if (p<1) requestAnimationFrame(f); })(t0);
+}
+const privBox = document.querySelector('.privacy');
+const runStats = () => privBox.querySelectorAll('.num[data-to]').forEach(countUp);
+privBox.addEventListener('reveal', runStats, {once:true});
+if (privBox.classList.contains('in')) runStats();
+
+/* 舞台缩放 + 指针倾斜（弹簧插值） */
+const wrapEl = document.getElementById('stageWrap'), stage = document.getElementById('stage');
+let S = 1;
+new ResizeObserver(([e]) => { S = e.contentRect.width / 1000; stage.style.setProperty('--s', S); }).observe(wrapEl);
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  let tx=0, ty=0, x=0, y=0, vx=0, vy=0;
+  const tilt = document.querySelector('.stage-tilt');
+  tilt.addEventListener('pointermove', e => { const r = tilt.getBoundingClientRect(); tx = ((e.clientX-r.left)/r.width - .5); ty = ((e.clientY-r.top)/r.height - .5); });
+  tilt.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  (function loop(){
+    vx = (vx + (tx - x) * .06) * .82; vy = (vy + (ty - y) * .06) * .82; x += vx; y += vy;
+    wrapEl.style.transform = `rotateY(${x*5}deg) rotateX(${-y*4}deg)`;
+    requestAnimationFrame(loop);
+  })();
+}
+
+/* 主演示时间线 */
+const $ = id => document.getElementById(id);
+const cursor = $('cursor'), panel = $('panel'), queue = $('queue'), qEmpty = $('qEmpty'), pasteBtn = $('pasteBtn');
+const caption = [...document.querySelectorAll('#caption > span')];
+const data = {
+  b:{t:['let glassView = NSGlassEffectView(…','let glassView = NSGlassEffectView(…'], s:['Xcode · 48 字','Xcode · 48 chars'], len:[48,48]},
+  c:{t:['界面草图 · 玻璃层级.png','UI Draft · Glass Layers.png'], s:['Figma · 1 张图','Figma · 1 image'], img:1},
+  d:{t:['本周完成批量粘贴的拖拽排序…','Finished drag-to-reorder for batch…'], s:['备忘录 · 21 字','Notes · 55 chars'], len:[21,55]},
+};
+let visible = false, gate = null;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && gate) { gate(); gate = null; } }, {threshold:.25}).observe(wrapEl);
+const wait = () => visible ? Promise.resolve() : new Promise(r => gate = r);
+const sleep = ms => new Promise(r => setTimeout(r, ms)).then(wait);
+function pos(el){ let x=0, y=0; for (let n=el; n && n!==stage; n=n.offsetParent){ x+=n.offsetLeft; y+=n.offsetTop; } return {x, y, w:el.offsetWidth, h:el.offsetHeight}; }
+function moveTo(el, ox=.5, oy=.5){ const p = pos(el); cursor.style.transform = `translate(${p.x + p.w*ox}px, ${p.y + p.h*oy}px)`; }
+async function click(){ cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click'); await sleep(180); cursor.classList.remove('click'); }
+const setStep = i => caption.forEach((c,k) => c.classList.toggle('on', k===i));
+const item = k => document.querySelector(`.item[data-k="${k}"]`);
+let order = [];
+function renderStats(){
+  $('qCount').textContent = order.length;
+  const zhLen = order.reduce((s,k) => s + (data[k].len ? data[k].len[0] : 0), 0);
+  const enLen = order.reduce((s,k) => s + (data[k].len ? data[k].len[1] : 0), 0);
+  const img = order.filter(k => data[k].img).length;
+  const zh = order.length ? `${order.length} 项 · ${zhLen} 字${img ? ' · '+img+' 图' : ''}` : '0 项';
+  const en = order.length ? `${order.length} items · ${enLen} chars${img ? ' · '+img+(img>1?' images':' image') : ''}` : '0 items';
+  $('qStat').innerHTML = bi(zh, en);
+  qEmpty.style.opacity = order.length ? 0 : 1;
+  pasteBtn.classList.toggle('dim', order.length < 2);
+  order.forEach((k,i) => { item(k).querySelector('.ring b').textContent = i+1; });
+  [...queue.querySelectorAll('.q-row')].forEach((r,i) => r.querySelector('.n').textContent = i+1);
+}
+function addRow(k){
+  const r = document.createElement('div'); r.className = 'q-row enter'; r.dataset.k = k;
+  r.innerHTML = `<span class="grip"></span><span class="n"></span><div><div class="t">${bi(data[k].t[0],data[k].t[1])}</div><div class="s">${bi(data[k].s[0],data[k].s[1])}</div></div>`;
+  queue.appendChild(r); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('enter')));
+}
+function reset(){
+  order = []; queue.querySelectorAll('.q-row').forEach(r => r.remove());
+  document.querySelectorAll('.item').forEach(i => i.classList.remove('picked'));
+  document.querySelectorAll('.blk').forEach(b => b.classList.remove('on','flash'));
+  $('ghostLines').style.opacity = 1; panel.classList.remove('hide'); $('toast').classList.remove('on');
+  renderStats();
+}
+function finalState(){
+  ['d','b','c'].forEach(k => { order.push(k); item(k).classList.add('picked'); addRow(k); }); renderStats(); setStep(2);
+}
+async function run(){
+  cursor.style.transform = 'translate(980px, 560px)';
+  while (true){
+    reset(); setStep(0);
+    await sleep(900);
+    for (const k of ['d','c','b']){
+      moveTo(item(k).querySelector('.ring')); await sleep(800);
+      item(k).classList.add('press'); await click(); item(k).classList.remove('press');
+      item(k).classList.add('picked'); order.push(k); addRow(k); renderStats();
+      await sleep(450);
     }
-
-    (() => {
-      const STORAGE_KEY = "eeeexv_site_lang";
-      const root = document.documentElement;
-      const header = document.querySelector(".site-header");
-      const headerInner = document.querySelector(".header-inner");
-      const menu = document.getElementById("site-menu");
-      const menuButton = document.querySelector(".menu-button");
-      const langRadios = document.querySelectorAll('input[name="site-lang"]');
-      const viewRadios = document.querySelectorAll('input[name="showcase-view"]');
-      const zhNodes = document.querySelectorAll('[data-i18n="zh"]');
-      const enNodes = document.querySelectorAll('[data-i18n="en"]');
-      const showcaseImg = document.getElementById("showcase-img");
-      const captionEl = document.getElementById("showcase-caption-text");
-
-      const showcaseData = {
-        batch: {
-          width: 1560,
-          height: 1168,
-          zh: {
-            src: "./assets/shot-batch-zh.webp",
-            alt: "趁手剪贴板 HandyClip 原生 macOS 液态玻璃图文一次性批量粘贴界面截图",
-            caption: "核心亮点：支持一次性选中多条文本与图片，自由排版、拖拽调序并净化样式后一次性按序批量粘贴。"
-          },
-          en: {
-            src: "./assets/shot-batch-en.webp",
-            alt: "HandyClip native macOS Liquid Glass one-shot text and image batch paste screenshot",
-            caption: "Core highlight: select multiple text snippets and images, arrange their order and formatting, and batch-paste everything in one shot."
-          }
-        },
-        composed: {
-          width: 1560,
-          height: 1168,
-          zh: {
-            src: "./assets/shot-composed-zh.webp",
-            alt: "趁手剪贴板 HandyClip 完整成稿拼接预览与纯文本净化界面截图",
-            caption: "右侧实时预览完整成稿效果，支持纯文本剥离杂乱样式与自定义分隔符。"
-          },
-          en: {
-            src: "./assets/shot-composed-en.webp",
-            alt: "HandyClip native macOS Liquid Glass composed output preview and format sanitization screenshot",
-            caption: "Inspect the composed output live with plain-text sanitization and custom separators."
-          }
-        },
-        ocr: {
-          width: 1560,
-          height: 1168,
-          zh: {
-            src: "./assets/shot-ocr-zh.webp",
-            alt: "趁手剪贴板 HandyClip 图片预览与苹果 Vision 离线 OCR 文字识别界面截图",
-            caption: "内建苹果 Vision 端侧离线 OCR，图片不离开设备即可识别图内文字并直达检索。"
-          },
-          en: {
-            src: "./assets/shot-ocr-en.webp",
-            alt: "HandyClip image preview with on-device Apple Vision OCR recognition screenshot",
-            caption: "On-device Apple Vision OCR indexes text inside copied images without leaving your Mac."
-          }
-        },
-        collections: {
-          width: 1152,
-          height: 1168,
-          zh: {
-            src: "./assets/shot-collections-zh.webp",
-            alt: "趁手剪贴板 HandyClip 永久收藏分组侧栏界面截图",
-            caption: "将常用命令、固定片段与账号模板归入永久收藏分组，随时快捷键检索取用。"
-          },
-          en: {
-            src: "./assets/shot-collections-en.webp",
-            alt: "HandyClip permanent collections sidebar interface screenshot",
-            caption: "Organize recurring snippets and commands into permanent collections for instant recall."
-          }
-        }
-      };
-
-      let currentView = "batch";
-
-      function getCurrentLang() {
-        return root.dataset.lang === "en" ? "en" : "zh";
-      }
-
-      function renderShowcase() {
-        if (!showcaseImg || !captionEl) return;
-        const lang = getCurrentLang();
-        const spec = showcaseData[currentView] || showcaseData.batch;
-        const localized = spec[lang];
-
-        showcaseImg.src = localized.src;
-        showcaseImg.width = spec.width;
-        showcaseImg.height = spec.height;
-        showcaseImg.alt = localized.alt;
-
-        const capZh = captionEl.querySelector('[data-i18n="zh"]');
-        const capEn = captionEl.querySelector('[data-i18n="en"]');
-        if (capZh) capZh.textContent = spec.zh.caption;
-        if (capEn) capEn.textContent = spec.en.caption;
-      }
-
-      function applyLanguage(lang, persist) {
-        const normalized = lang === "en" ? "en" : "zh";
-        root.dataset.lang = normalized;
-        root.lang = normalized === "en" ? "en" : "zh-CN";
-
-        zhNodes.forEach((node) => {
-          node.hidden = normalized !== "zh";
-        });
-        enNodes.forEach((node) => {
-          node.hidden = normalized !== "en";
-        });
-
-        const titleEl = document.querySelector("title");
-        if (titleEl) {
-          const nextTitle = normalized === "en" ? titleEl.dataset.titleEn : titleEl.dataset.titleZh;
-          if (nextTitle) document.title = nextTitle;
-        }
-
-        langRadios.forEach((radio) => {
-          radio.checked = radio.value === normalized;
-        });
-
-        if (persist) {
-          try {
-            window.localStorage.setItem(STORAGE_KEY, normalized);
-          } catch {
-            // Ignore storage restrictions
-          }
-        }
-
-        renderShowcase();
-        measureHeader(true);
-      }
-
-      function initLanguage() {
-        let initial = "zh";
-        const params = new URLSearchParams(window.location.search);
-        const paramLang = params.get("lang");
-        if (paramLang === "en" || paramLang === "zh") {
-          initial = paramLang;
-        } else {
-          try {
-            const stored = window.localStorage.getItem(STORAGE_KEY);
-            if (stored === "en" || stored === "zh") {
-              initial = stored;
-            }
-          } catch {
-            // Ignore storage restrictions
-          }
-        }
-
-        applyLanguage(initial, false);
-
-        langRadios.forEach((radio) => {
-          radio.addEventListener("change", (event) => {
-            if (event.target.checked) {
-              applyLanguage(event.target.value, true);
-            }
-          });
-        });
-      }
-
-      function initShowcase() {
-        viewRadios.forEach((radio) => {
-          radio.addEventListener("change", (event) => {
-            if (event.target.checked && showcaseData[event.target.value]) {
-              currentView = event.target.value;
-              renderShowcase();
-            }
-          });
-        });
-        renderShowcase();
-      }
-
-      let lastHeaderWidth = 0;
-
-      function measureHeader(forceMeasure = false) {
-        if (!header || !headerInner || !menu || !menuButton) return;
-        const currentWidth = header.getBoundingClientRect().width;
-        const isCurrentlyWide = header.classList.contains("is-wide");
-        if (!forceMeasure && !isCurrentlyWide && currentWidth <= lastHeaderWidth) {
-          lastHeaderWidth = currentWidth;
-          return;
-        }
-        lastHeaderWidth = currentWidth;
-        const wasOpen = menu.matches(":popover-open") || menu.classList.contains(":popover-open");
-        header.classList.add("is-measuring", "is-wide");
-        menu.removeAttribute("popover");
-        const fits = headerInner.scrollWidth <= headerInner.clientWidth + 1;
-        if (fits) {
-          header.classList.add("is-wide");
-          menu.removeAttribute("popover");
-        } else {
-          header.classList.remove("is-wide");
-          menu.setAttribute("popover", "auto");
-          if (wasOpen && typeof menu.showPopover === "function") {
-            try {
-              menu.showPopover({ source: menuButton });
-            } catch {
-              // Ignore
-            }
-          }
-        }
-        window.requestAnimationFrame(() => {
-          header.classList.remove("is-measuring");
-        });
-      }
-
-      function initResponsiveNav() {
-        if (!header || !headerInner || !menu) return;
-        measureHeader(true);
-        if (typeof ResizeObserver === "function") {
-          const ro = new ResizeObserver(() => measureHeader(false));
-          ro.observe(header);
-          ro.observe(menu);
-        } else {
-          window.addEventListener("resize", () => measureHeader(true), { passive: true });
-        }
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(() => measureHeader(true));
-        }
-        menu.addEventListener("click", (event) => {
-          if (!header.classList.contains("is-wide") && event.target.closest("a") && typeof menu.hidePopover === "function") {
-            try {
-              menu.hidePopover();
-            } catch {
-              // Ignore
-            }
-          }
-        });
-      }
-
-      function initScrollHeader() {
-        if (!header) return;
-        const update = () => {
-          header.classList.toggle("is-scrolled", window.scrollY > 12);
-        };
-        update();
-        window.addEventListener("scroll", update, { passive: true });
-      }
-
-      initShowcase();
-      initLanguage();
-      initResponsiveNav();
-      initScrollHeader();
-    })();
-  </script>
+    setStep(1); await sleep(500);
+    const rows = [...queue.querySelectorAll('.q-row')], r2 = rows[1], r3 = rows[2];
+    moveTo(r3.querySelector('.grip')); await sleep(800);
+    await click(); r3.classList.add('lift'); await sleep(250);
+    const h = r3.offsetTop - r2.offsetTop;
+    r3.style.transform = `translateY(${-h}px) scale(1.02)`; r2.style.transform = `translateY(${h}px)`;
+    const gp = pos(r3.querySelector('.grip')); cursor.style.transform = `translate(${gp.x+5}px, ${gp.y+5-h}px)`;
+    await sleep(800);
+    r3.classList.remove('lift');
+    [r2,r3].forEach(r => { r.style.transition = 'none'; r.style.transform = ''; });
+    queue.insertBefore(r3, r2); void queue.offsetWidth;
+    [r2,r3].forEach(r => r.style.transition = '');
+    order = ['d','b','c']; renderStats();
+    await sleep(700);
+    setStep(2);
+    moveTo(pasteBtn, .45, .55); await sleep(850);
+    pasteBtn.classList.add('press'); await click(); await sleep(120); pasteBtn.classList.remove('press');
+    await sleep(200);
+    panel.classList.add('hide'); cursor.style.transform = 'translate(300px, 330px)';
+    await sleep(350); $('ghostLines').style.opacity = 0;
+    for (const b of document.querySelectorAll('.blk')){ b.classList.add('on','flash'); await sleep(260); b.classList.remove('flash'); }
+    $('toast').classList.add('on');
+    await sleep(2600);
+    $('toast').classList.remove('on'); document.querySelectorAll('.blk').forEach(b => b.classList.remove('on'));
+    await sleep(500);
+  }
+}
+reduce ? finalState() : run();
+</script>
 </body>
 </html>

@@ -1,0 +1,45 @@
+<svg width="1600" height="560" viewBox="0 0 1600 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>熠序科技 4A Refined Logo</title>
+  <desc>Premium YX growth mark for Yixu Technology: wood-led green palette, restrained fire accent, data-growth curve, enterprise technology tone.</desc>
+  <defs>
+    <linearGradient id="forestGradient" x1="122" y1="92" x2="429" y2="433" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D3851"/>
+      <stop offset="0.45" stop-color="#11756F"/>
+      <stop offset="1" stop-color="#38C48E"/>
+    </linearGradient>
+    <linearGradient id="leafGradient" x1="159" y1="393" x2="451" y2="164" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E7C68"/>
+      <stop offset="0.5" stop-color="#35C89A"/>
+      <stop offset="1" stop-color="#7DE5BD"/>
+    </linearGradient>
+    <linearGradient id="emberGradient" x1="422" y1="100" x2="476" y2="153" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9C5B"/>
+      <stop offset="1" stop-color="#E8481E"/>
+    </linearGradient>
+    <filter id="softShadow" x="72" y="52" width="430" height="448" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0D3851" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="560" fill="white"/>
+  <g filter="url(#softShadow)">
+    <rect x="96" y="76" width="360" height="360" rx="82" fill="#F8FFFB"/>
+    <path d="M154 132L265 300V405H315V300L426 132H362L291 244L219 132H154Z" fill="url(#forestGradient)"/>
+    <path d="M145 405C242 391 320 342 378 259C402 224 425 196 458 178C447 218 424 255 390 288C338 340 280 381 213 411C190 421 165 421 145 405Z" fill="url(#leafGradient)"/>
+    <path d="M164 390C245 373 313 330 366 257C391 223 415 197 450 181" stroke="#F3FFF8" stroke-width="9" stroke-linecap="round"/>
+    <path d="M209 372C277 347 327 307 369 252" stroke="#D3FFEF" stroke-width="5" stroke-linecap="round" opacity="0.95"/>
+    <circle cx="255" cy="348" r="10" fill="#F3FFF8"/>
+    <circle cx="336" cy="288" r="8" fill="#F3FFF8"/>
+    <circle cx="407" cy="211" r="7" fill="#F3FFF8"/>
+    <path d="M438 96L450 126L481 138L450 150L438 181L426 150L395 138L426 126L438 96Z" fill="url(#emberGradient)"/>
+    <path d="M152 132L265 300" stroke="#0D3851" stroke-width="8" stroke-linecap="round" opacity="0.18"/>
+  </g>
+  <g transform="translate(560 142)">
+    <text x="0" y="86" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="84" font-weight="800" letter-spacing="4" fill="#172633">熠序科技</text>
+    <text x="4" y="158" font-family="Avenir Next, Inter, Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="13" fill="#2E746B">YIXU TECH</text>
+    <g transform="translate(4 196)">
+      <rect x="0" y="0" width="360" height="4" rx="2" fill="#1F8A70"/>
+      <rect x="374" y="0" width="72" height="4" rx="2" fill="#E85D2A"/>
+    </g>
+    <text x="4" y="260" font-family="PingFang SC, Microsoft YaHei, Noto Sans CJK SC, Arial, sans-serif" font-size="30" font-weight="500" letter-spacing="1" fill="#52666A">企业数据与软件服务</text>
+  </g>
+</svg>
