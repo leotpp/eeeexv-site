@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="杭州熠序科技有限公司官方网站 · Hangzhou Yixu Technology Co., Ltd. 专注于原生 macOS 效率工具与本地优先软件研发。">
+  <title data-title-zh="杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd." data-title-en="Hangzhou Yixu Technology Co., Ltd. · Native macOS Software">杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd.</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/yixu-logo-icon.svg">
+  <style>
+    :root {
+      --bg: #070A10;
+      --surface-solid: #0E131E;
+      --glass-bg: rgba(18, 23, 34, 0.62);
+      --glass-bg-elevated: rgba(24, 31, 46, 0.72);
+      --glass-bg-header: rgba(9, 13, 21, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.11);
+      --glass-border-strong: rgba(255, 255, 255, 0.22);
+      --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 28px 70px -24px rgba(0, 0, 0, 0.75), 0 1px 2px rgba(0, 0, 0, 0.5);
+
+      --ink: #F4F6FA;
+      --ink-muted: #9CA7BC;
+      --accent: #5EA1FF;
+      --accent-ink: #061124;
+      --accent-glow: rgba(94, 161, 255, 0.18);
+
+      color-scheme: dark;
+      accent-color: var(--accent);
+
+      --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans CJK SC", sans-serif;
+      --text-heading: clamp(1.375rem, 2.2vw, 1.75rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --container-max: 72rem;
+      --gutter: clamp(1.25rem, 4vw, 3rem);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    html[data-lang="zh"] [data-i18n="en"],
+    html[data-lang="en"] [data-i18n="zh"] {
+      display: none !important;
+    }
+
+    html {
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg);
+      color: var(--ink);
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      position: relative;
+      margin: 0;
+      min-block-size: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -6%, rgba(59, 130, 246, 0.17), transparent 68%),
+        radial-gradient(ellipse 55% 40% at 82% 24%, rgba(148, 197, 255, 0.09), transparent 70%),
+        radial-gradient(ellipse 50% 42% at 18% 30%, rgba(59, 130, 246, 0.08), transparent 72%);
+      color: var(--ink);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    .ambient-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 75% 58% at 50% 14%, rgba(0, 0, 0, 0.85), transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 58% at 50% 14%, rgba(0, 0, 0, 0.85), transparent 80%);
+      opacity: 0.45;
+    }
+
+    .sr-only {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-block-start: -100%;
+      inset-inline-start: var(--gutter);
+      z-index: 200;
+      padding: 0.625rem 1rem;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.24em;
+      transition-property: color, opacity, border-color, background-color;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    a:hover {
+      opacity: 0.86;
+    }
+
+    /* Sticky Optical Glass Header */
+    .site-header {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 50;
+      inline-size: 100%;
+      border-block-end: 1px solid transparent;
+      background-color: transparent;
+      transition-property: background-color, border-color;
+      transition-duration: 180ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--glass-bg-header);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-block-end-color: var(--glass-border);
+    }
+
+    .header-inner {
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      padding-block: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: block;
+      flex-shrink: 0;
+      border-radius: 6px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-mark--sm {
+      border-radius: 4px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+    }
+
+    .menu-button {
+      anchor-name: --menu-button;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4375rem 0.875rem;
+      font: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--glass-bg-elevated);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 8px;
+      box-shadow: var(--glass-specular);
+      cursor: pointer;
+      transition-property: background-color, border-color;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .menu-button:hover {
+      border-color: rgba(255, 255, 255, 0.34);
+    }
+
+    .site-menu {
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.5rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: var(--gutter);
+      inline-size: min(82dvw, 20rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin: 0;
+      margin-block-start: 0.5rem;
+      padding: 0.625rem;
+      list-style: none;
+      background-color: rgba(16, 21, 32, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      color: var(--ink);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 12px;
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      overflow: auto;
+    }
+
+    .site-menu[popover]:is(:popover-open, .\:popover-open) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .site-menu a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: 7px;
+    }
+
+    .site-menu a:hover {
+      opacity: 1;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .site-menu a[aria-current="page"] {
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.32em;
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      box-shadow: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu a {
+      padding: 0.25rem 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      background: transparent;
+    }
+
+    .site-header.is-wide .site-menu a:hover {
+      color: var(--ink);
+      background: transparent;
+    }
+
+    .site-header.is-wide .site-menu a[aria-current="page"] {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.44em;
+    }
+
+    .site-header.is-measuring *,
+    .site-header.is-measuring *::before,
+    .site-header.is-measuring *::after {
+      transition: none !important;
+    }
+
+    /* Segmented Glass Switch */
+    .lang-switch,
+    .view-switch {
+      display: inline-flex;
+      align-items: center;
+      margin: 0;
+      padding: 3px;
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 9px;
+      background-color: rgba(14, 18, 28, 0.72);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: var(--glass-specular);
+    }
+
+    .lang-switch label,
+    .view-switch label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.25rem 0.6875rem;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      transition-property: background-color, color;
+      transition-duration: 150ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .lang-switch input[type="radio"],
+    .view-switch input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: 0;
+    }
+
+    .lang-switch label:has(input:checked),
+    .view-switch label:has(input:checked) {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 650;
+    }
+
+    .lang-switch label:has(input:focus-visible),
+    .view-switch label:has(input:focus-visible) {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .container {
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* Hero + Liquid Glass Showcase Bezel */
+    .hero-stage {
+      padding-block-start: clamp(2.5rem, 6vw, 4.5rem);
+      padding-block-end: clamp(3rem, 6vw, 5rem);
+      text-align: center;
+    }
+
+    .hero-stage h1 {
+      margin: 0 auto;
+      max-inline-size: 26ch;
+      font-size: clamp(2.25rem, 4.7vw, 3.9rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    html[data-lang="en"] .hero-stage h1 {
+      max-inline-size: 18ch;
+    }
+
+    .hero-summary {
+      margin: 1.25rem auto 0;
+      max-inline-size: 56ch;
+      font-size: var(--text-body);
+      text-wrap: balance;
+      color: var(--ink-muted);
+    }
+
+    .hero-action {
+      margin-block-start: 1.75rem;
+    }
+
+    .primary-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--text-body);
+      font-weight: 650;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 10px;
+      box-shadow: 0 10px 28px -8px rgba(94, 161, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      transition-property: background-color, transform, box-shadow;
+      transition-duration: 160ms;
+      transition-timing-function: var(--ease-out);
+    }
+
+    .primary-cta:hover {
+      opacity: 1;
+      background-color: #7DB4FF;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 34px -8px rgba(94, 161, 255, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .glass-showcase {
+      position: relative;
+      margin-block-start: clamp(2.25rem, 4.5vw, 3.25rem);
+      text-align: left;
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 18px;
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+      overflow: hidden;
+    }
+
+    .showcase-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.875rem 1.25rem;
+      padding: 0.875rem 1.25rem;
+      border-block-end: 1px solid var(--glass-border);
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .showcase-app-id {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .showcase-mini-icon {
+      display: block;
+      inline-size: 1.5rem;
+      block-size: 1.5rem;
+      border-radius: 6px;
+    }
+
+    .view-switch {
+      flex-wrap: wrap;
+      max-inline-size: 100%;
+    }
+
+    .showcase-viewport {
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 45%, rgba(94, 161, 255, 0.14), transparent 72%),
+        rgba(8, 11, 18, 0.45);
+    }
+
+    .showcase-frame {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: clamp(0.5rem, 1.4vw, 0.875rem);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background-color: rgba(255, 255, 255, 0.03);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .showcase-image {
+      display: block;
+      inline-size: auto;
+      max-inline-size: 100%;
+      block-size: auto;
+      max-block-size: 36rem;
+      border-radius: 10px;
+      box-shadow: 0 22px 48px -16px rgba(0, 0, 0, 0.65);
+    }
+
+    .showcase-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding: 0.875rem 1.25rem;
+      border-block-start: 1px solid var(--glass-border);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .showcase-caption p {
+      margin: 0;
+      color: var(--ink-muted);
+    }
+
+    /* Editorial Sections */
+    .editorial-section {
+      border-block-start: 1px solid var(--glass-border);
+      padding-block: clamp(3.25rem, 6.5vw, 5.25rem);
+    }
+
+    .section-header-row {
+      margin-block-end: clamp(2rem, 4vw, 3rem);
+    }
+
+    .section-header-row h2 {
+      margin: 0;
+      font-size: var(--text-heading);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header-row p {
+      margin: 0.625rem 0 0;
+      max-inline-size: 56ch;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    /* 3-column Frosted Glass Hairline Grid */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      background-color: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow: var(--glass-specular);
+      overflow: hidden;
+    }
+
+    @media (min-width: 52rem) {
+      .practice-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .practice-cell {
+      padding: 2rem;
+      border-block-end: 1px solid var(--glass-border);
+    }
+
+    .practice-cell:last-child {
+      border-block-end: 0;
+    }
+
+    @media (min-width: 52rem) {
+      .practice-cell {
+        padding: 2.25rem;
+        border-block-end: 0;
+        border-inline-end: 1px solid var(--glass-border);
+      }
+
+      .practice-cell:last-child {
+        border-inline-end: 0;
+      }
+    }
+
+    .practice-cell h3 {
+      margin: 0 0 0.75rem;
+      font-size: var(--text-body);
+      font-weight: 650;
+      color: var(--ink);
+    }
+
+    .practice-cell p {
+      margin: 0;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    /* Frosted Glass Software Panel */
+    .software-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: clamp(1.5rem, 4vw, 2.75rem);
+      background-color: var(--glass-bg-elevated);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 18px;
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+
+    @media (min-width: 52rem) {
+      .software-panel {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 2.5rem;
+        align-items: start;
+      }
+    }
+
+    .app-icon {
+      display: block;
+      inline-size: 6rem;
+      block-size: 6rem;
+      border-radius: 1.375rem;
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.65);
+    }
+
+    .software-meta h3 {
+      margin: 0 0 0.75rem;
+      font-size: var(--text-heading);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .software-meta p {
+      margin: 0 0 1.25rem;
+      max-inline-size: 62ch;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .feature-list {
+      margin: 0 0 1.75rem;
+      padding-inline-start: 1.25rem;
+      max-inline-size: 62ch;
+    }
+
+    .feature-list li {
+      margin-block-end: 0.5rem;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .software-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      padding-block-start: 1.25rem;
+      border-block-start: 1px solid var(--glass-border);
+    }
+
+    .software-platform {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .text-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-size: var(--text-body);
+      font-weight: 500;
+    }
+
+    /* Contact Closing Band */
+    .contact-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem 2.5rem;
+      padding: clamp(1.75rem, 4vw, 2.75rem);
+      background-color: var(--glass-bg-elevated);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid var(--glass-border-strong);
+      border-radius: 18px;
+      box-shadow: var(--glass-shadow), var(--glass-specular);
+    }
+
+    .contact-copy h2 {
+      margin: 0 0 0.625rem;
+      font-size: var(--text-heading);
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .contact-copy p {
+      margin: 0;
+      max-inline-size: 54ch;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-block-start: 1px solid var(--glass-border);
+      background-color: var(--glass-bg-header);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      padding-block: 2.25rem;
+    }
+
+    .footer-inner {
+      max-inline-size: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 2rem;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem 0.625rem;
+      margin: 0;
+    }
+
+    .icp-link {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .icp-link:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .footer-links a {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    @media (forced-colors: active) {
+      .site-header.is-scrolled,
+      .editorial-section,
+      .glass-showcase,
+      .showcase-toolbar,
+      .showcase-frame,
+      .showcase-caption,
+      .practice-grid,
+      .practice-cell,
+      .software-panel,
+      .software-meta-bar,
+      .contact-panel,
+      .site-footer {
+        border-color: CanvasText;
+      }
+
+      .menu-button,
+      .site-menu,
+      .lang-switch,
+      .view-switch,
+      .primary-cta,
+      .app-icon {
+        border: 1px solid CanvasText;
+      }
+
+      a {
+        color: LinkText;
+      }
+
+      .site-menu a[aria-current="page"],
+      .site-header.is-wide .site-menu a[aria-current="page"] {
+        color: Highlight;
+        text-decoration-color: Highlight;
+      }
+
+      .lang-switch label:has(input:checked),
+      .view-switch label:has(input:checked) {
+        background-color: Highlight;
+        color: HighlightText;
+        forced-color-adjust: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-grid" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main-content">
+    <span data-i18n="zh">跳至正文</span>
+    <span data-i18n="en" hidden>Skip to main content</span>
+  </a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./" aria-current="page">
+        <img class="brand-mark" src="./assets/yixu-logo-icon.svg" alt="" width="24" height="24">
+        <span data-i18n="zh">杭州熠序</span>
+        <span data-i18n="en" hidden>Yixu Technology</span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="site-nav" aria-label="主导航 / Primary navigation">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+          >
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="zh">菜单</span>
+            <span data-i18n="en" hidden>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li>
+              <a href="./" aria-current="page">
+                <span data-i18n="zh">首页</span>
+                <span data-i18n="en" hidden>Home</span>
+              </a>
+            </li>
+            <li>
+              <a href="#practice">
+                <span data-i18n="zh">亮点</span>
+                <span data-i18n="en" hidden>Highlights</span>
+              </a>
+            </li>
+            <li>
+              <a href="#software">
+                <span data-i18n="zh">软件</span>
+                <span data-i18n="en" hidden>Software</span>
+              </a>
+            </li>
+            <li>
+              <a href="./about/">
+                <span data-i18n="zh">关于</span>
+                <span data-i18n="en" hidden>About</span>
+              </a>
+            </li>
+            <li>
+              <a href="./privacy/">
+                <span data-i18n="zh">隐私</span>
+                <span data-i18n="en" hidden>Privacy</span>
+              </a>
+            </li>
+            <li>
+              <a href="./support/">
+                <span data-i18n="zh">支持</span>
+                <span data-i18n="en" hidden>Support</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+
+        <fieldset class="lang-switch">
+          <legend class="sr-only">Language / 语言</legend>
+          <label>
+            <input type="radio" name="site-lang" value="zh" checked>
+            <span>中文</span>
+          </label>
+          <label>
+            <input type="radio" name="site-lang" value="en">
+            <span>EN</span>
+          </label>
+        </fieldset>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero-stage container" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">
+        <span data-i18n="zh">一次性排版，批量粘贴多条图文</span>
+        <span data-i18n="en" hidden>Arrange and batch-paste text and images in one shot</span>
+      </h1>
+      <p class="hero-summary">
+        <span data-i18n="zh">杭州熠序科技有限公司打造「趁手剪贴板（HandyClip）」。支持一次性粘贴多条内容并对文字与图片统一排版，全部本地处理，不收集用户任何文件与数据。</span>
+        <span data-i18n="en" hidden>Built by Hangzhou Yixu Technology Co., Ltd. HandyClip lets you arrange multiple text snippets and images and batch-paste them in one shot, 100% locally with zero file collection.</span>
+      </p>
+      <div class="hero-action">
+        <a class="primary-cta" href="#contact">
+          <span data-i18n="zh">联系我们 · support@eeeexv.cn</span>
+          <span data-i18n="en" hidden>Contact support@eeeexv.cn</span>
+        </a>
+      </div>
+
+      <div class="glass-showcase" role="region" aria-label="趁手剪贴板真实界面展示 / HandyClip live interface showcase">
+        <div class="showcase-toolbar">
+          <div class="showcase-app-id">
+            <img class="showcase-mini-icon" src="./assets/handyclip-icon-256.png" width="24" height="24" alt="">
+            <span data-i18n="zh">趁手剪贴板 · HandyClip 原生液态玻璃界面</span>
+            <span data-i18n="en" hidden>HandyClip · Native macOS Liquid Glass</span>
+          </div>
+
+          <fieldset class="view-switch">
+            <legend class="sr-only">Showcase view / 界面视图</legend>
+            <label>
+              <input type="radio" name="showcase-view" value="batch" checked>
+              <span data-i18n="zh">图文批量粘贴</span>
+              <span data-i18n="en" hidden>Batch Paste</span>
+            </label>
+            <label>
+              <input type="radio" name="showcase-view" value="composed">
+              <span data-i18n="zh">完整成稿</span>
+              <span data-i18n="en" hidden>Composed</span>
+            </label>
+            <label>
+              <input type="radio" name="showcase-view" value="ocr">
+              <span data-i18n="zh">图片搜字</span>
+              <span data-i18n="en" hidden>Vision OCR</span>
+            </label>
+            <label>
+              <input type="radio" name="showcase-view" value="collections">
+              <span data-i18n="zh">收藏分组</span>
+              <span data-i18n="en" hidden>Collections</span>
+            </label>
+          </fieldset>
+        </div>
+
+        <div class="showcase-viewport">
+          <div class="showcase-frame">
+            <img
+              id="showcase-img"
+              class="showcase-image"
+              src="./assets/shot-batch-zh.webp"
+              width="1560"
+              height="1168"
+              fetchpriority="high"
+              alt="趁手剪贴板 HandyClip 原生 macOS 液态玻璃图文一次性批量粘贴界面截图"
+            >
+          </div>
+        </div>
+
+        <div class="showcase-caption">
+          <p id="showcase-caption-text">
+            <span data-i18n="zh">核心亮点：支持一次性选中多条文本与图片，自由排版、拖拽调序并净化样式后一次性按序批量粘贴。</span>
+            <span data-i18n="en" hidden>Core highlight: select multiple text snippets and images, arrange their order and formatting, and batch-paste everything in one shot.</span>
+          </p>
+          <span>
+            <span data-i18n="zh">100% 全部本地处理 · 不收集用户任何文件与数据</span>
+            <span data-i18n="en" hidden>100% local processing · Zero user files or data collected</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice" class="editorial-section" aria-labelledby="practice-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 id="practice-heading">
+            <span data-i18n="zh">核心亮点与隐私安全</span>
+            <span data-i18n="en" hidden>Highlights &amp; Privacy</span>
+          </h2>
+          <p>
+            <span data-i18n="zh">围绕「一次性图文排版批量粘贴」打磨核心体验，并坚持全部本地处理、不收集任何用户文件。</span>
+            <span data-i18n="en" hidden>Designed around one-shot text and image batch composition, powered by 100% local processing with zero file collection.</span>
+          </p>
+        </div>
+
+        <div class="practice-grid">
+          <article class="practice-cell">
+            <h3>
+              <span data-i18n="zh">一次性排版，图文皆可批量粘贴</span>
+              <span data-i18n="en" hidden>One-Shot Batch Paste for Text &amp; Images</span>
+            </h3>
+            <p>
+              <span data-i18n="zh">平时只需正常复制，需要时再同时选中多条文本、代码块与图片，在右侧统一排版、拖拽调序、设置分隔符并净化格式，一键一次性按序批量粘贴到位。</span>
+              <span data-i18n="en" hidden>Copy naturally throughout your day, then select multiple text snippets, code blocks, and images together, arrange their sequence, clean formatting, set separators, and batch-paste everything in one go.</span>
+            </p>
+          </article>
+
+          <article class="practice-cell">
+            <h3>
+              <span data-i18n="zh">100% 全部本地处理</span>
+              <span data-i18n="en" hidden>100% Local On-Device Processing</span>
+            </h3>
+            <p>
+              <span data-i18n="zh">剪贴板历史收录、多条目排版拼接、全文检索以及图片文字识别（OCR）均在您的 Mac 本地离线完成，零云端依赖，断网环境下全部核心能力同样丝滑可用。</span>
+              <span data-i18n="en" hidden>Clipboard history indexing, multi-item layout composition, full-text search, and image OCR execute strictly offline on your Mac with zero cloud dependency.</span>
+            </p>
+          </article>
+
+          <article class="practice-cell">
+            <h3>
+              <span data-i18n="zh">不收集用户任何文件，严守隐私安全</span>
+              <span data-i18n="en" hidden>Zero File Collection &amp; Privacy Security</span>
+            </h3>
+            <p>
+              <span data-i18n="zh">不设用户账号、不发起网络请求、不接入任何第三方追踪 SDK，绝不收集或上传您的任何文件、图片与文本；本地沙盒文件严格收紧权限并自动跳过主流密码管理器。</span>
+              <span data-i18n="en" hidden>No user accounts, no network requests, and no tracking SDKs. We never collect or upload any user files, images, or text; sandbox data stays owner-only and skips password managers.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="software" class="editorial-section" aria-labelledby="software-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <h2 id="software-heading">
+            <span data-i18n="zh">软件作品</span>
+            <span data-i18n="en" hidden>Software</span>
+          </h2>
+        </div>
+
+        <article class="software-panel">
+          <img
+            class="app-icon"
+            src="./assets/handyclip-icon-256.png"
+            srcset="./assets/handyclip-icon-256.png 1x, ./assets/handyclip-icon-512.png 2x"
+            width="96"
+            height="96"
+            alt="趁手剪贴板 HandyClip 应用图标"
+            loading="lazy"
+          >
+          <div class="software-meta">
+            <h3>
+              <span data-i18n="zh">趁手剪贴板（HandyClip）</span>
+              <span data-i18n="en" hidden>HandyClip (趁手剪贴板)</span>
+            </h3>
+            <p>
+              <span data-i18n="zh">面向 macOS 15 及以上系统的原生液态玻璃剪贴板效率工具。核心解决跨窗口多段图文复制难题：支持一次性粘贴多条内容并对文字与图片统一排版，全部本地处理，零数据上传。</span>
+              <span data-i18n="en" hidden>A native macOS 15+ Liquid Glass clipboard utility built to arrange multiple copied text snippets and images, clean messy formatting, and batch-paste them in one shot with 100% local privacy.</span>
+            </p>
+            <ul class="feature-list">
+              <li>
+                <span data-i18n="zh">一次性粘贴多条图文并统一排版：文字与图片皆可多选入队、拖拽调序、格式净化、分隔符设置，一次性批量粘贴</span>
+                <span data-i18n="en" hidden>One-shot text &amp; image batch pasting: multi-select clips, reorder, sanitize formatting, set separators, and paste in sequence</span>
+              </li>
+              <li>
+                <span data-i18n="zh">全部本地离线处理：本地 SQLite FTS5 检索与苹果 Vision 端侧图片文字识别，无需联网或云端服务器</span>
+                <span data-i18n="en" hidden>100% local offline processing: SQLite FTS5 indexing and on-device Apple Vision OCR run purely on your Mac without servers</span>
+              </li>
+              <li>
+                <span data-i18n="zh">不收集用户任何文件与数据：零账号、零上传、零第三方追踪 SDK，自动跳过主流密码管理器与系统隐私标记</span>
+                <span data-i18n="en" hidden>Zero collection of user files or data: no accounts, no uploads, no tracking SDKs, with automatic password-manager exclusion</span>
+              </li>
+            </ul>
+            <div class="software-meta-bar">
+              <span class="software-platform">
+                <span data-i18n="zh">适用系统：macOS 15.0+ · Apple Silicon 与 Intel · App Sandbox</span>
+                <span data-i18n="en" hidden>Requires macOS 15.0+ · Apple Silicon &amp; Intel · App Sandbox</span>
+              </span>
+              <div class="text-links">
+                <a href="./privacy/">
+                  <span data-i18n="zh">阅读隐私政策</span>
+                  <span data-i18n="en" hidden>Privacy Policy</span>
+                </a>
+                <a href="./support/">
+                  <span data-i18n="zh">查看技术支持与常见问题</span>
+                  <span data-i18n="en" hidden>Support &amp; FAQ</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="editorial-section" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <h2 id="contact-heading">
+              <span data-i18n="zh">与我们联系</span>
+              <span data-i18n="en" hidden>Get in Touch</span>
+            </h2>
+            <p>
+              <span data-i18n="zh">趁手剪贴板由杭州熠序科技有限公司（Hangzhou Yixu Technology Co., Ltd.）独立研发与维护，坐标中国杭州。产品建议、技术支持或商务合作请直接邮件联系。</span>
+              <span data-i18n="en" hidden>HandyClip is independently designed and maintained by Hangzhou Yixu Technology Co., Ltd. in Hangzhou, China. Reach out by email for product support or inquiries.</span>
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="primary-cta" href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>
+            <a href="./about/">
+              <span data-i18n="zh">关于我们</span>
+              <span data-i18n="en" hidden>About Us</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-brand">
+        <img class="brand-mark brand-mark--sm" src="./assets/yixu-logo-icon.svg" alt="" width="18" height="18">
+        <span>&copy; 2026 杭州熠序科技有限公司 · Hangzhou Yixu Technology Co., Ltd.</span>
+        <span aria-hidden="true">&middot;</span>
+        <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">浙ICP备2026034521号-1</a>
+      </p>
+      <div class="footer-links">
+        <a href="./about/">
+          <span data-i18n="zh">关于我们</span>
+          <span data-i18n="en" hidden>About</span>
+        </a>
+        <a href="./privacy/">
+          <span data-i18n="zh">隐私政策</span>
+          <span data-i18n="en" hidden>Privacy Policy</span>
+        </a>
+        <a href="./support/">
+          <span data-i18n="zh">技术支持</span>
+          <span data-i18n="en" hidden>Support</span>
+        </a>
+        <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+      import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+    }
+
+    (() => {
+      const STORAGE_KEY = "eeeexv_site_lang";
+      const root = document.documentElement;
+      const header = document.querySelector(".site-header");
+      const headerInner = document.querySelector(".header-inner");
+      const menu = document.getElementById("site-menu");
+      const menuButton = document.querySelector(".menu-button");
+      const langRadios = document.querySelectorAll('input[name="site-lang"]');
+      const viewRadios = document.querySelectorAll('input[name="showcase-view"]');
+      const zhNodes = document.querySelectorAll('[data-i18n="zh"]');
+      const enNodes = document.querySelectorAll('[data-i18n="en"]');
+      const showcaseImg = document.getElementById("showcase-img");
+      const captionEl = document.getElementById("showcase-caption-text");
+
+      const showcaseData = {
+        batch: {
+          width: 1560,
+          height: 1168,
+          zh: {
+            src: "./assets/shot-batch-zh.webp",
+            alt: "趁手剪贴板 HandyClip 原生 macOS 液态玻璃图文一次性批量粘贴界面截图",
+            caption: "核心亮点：支持一次性选中多条文本与图片，自由排版、拖拽调序并净化样式后一次性按序批量粘贴。"
+          },
+          en: {
+            src: "./assets/shot-batch-en.webp",
+            alt: "HandyClip native macOS Liquid Glass one-shot text and image batch paste screenshot",
+            caption: "Core highlight: select multiple text snippets and images, arrange their order and formatting, and batch-paste everything in one shot."
+          }
+        },
+        composed: {
+          width: 1560,
+          height: 1168,
+          zh: {
+            src: "./assets/shot-composed-zh.webp",
+            alt: "趁手剪贴板 HandyClip 完整成稿拼接预览与纯文本净化界面截图",
+            caption: "右侧实时预览完整成稿效果，支持纯文本剥离杂乱样式与自定义分隔符。"
+          },
+          en: {
+            src: "./assets/shot-composed-en.webp",
+            alt: "HandyClip native macOS Liquid Glass composed output preview and format sanitization screenshot",
+            caption: "Inspect the composed output live with plain-text sanitization and custom separators."
+          }
+        },
+        ocr: {
+          width: 1560,
+          height: 1168,
+          zh: {
+            src: "./assets/shot-ocr-zh.webp",
+            alt: "趁手剪贴板 HandyClip 图片预览与苹果 Vision 离线 OCR 文字识别界面截图",
+            caption: "内建苹果 Vision 端侧离线 OCR，图片不离开设备即可识别图内文字并直达检索。"
+          },
+          en: {
+            src: "./assets/shot-ocr-en.webp",
+            alt: "HandyClip image preview with on-device Apple Vision OCR recognition screenshot",
+            caption: "On-device Apple Vision OCR indexes text inside copied images without leaving your Mac."
+          }
+        },
+        collections: {
+          width: 1152,
+          height: 1168,
+          zh: {
+            src: "./assets/shot-collections-zh.webp",
+            alt: "趁手剪贴板 HandyClip 永久收藏分组侧栏界面截图",
+            caption: "将常用命令、固定片段与账号模板归入永久收藏分组，随时快捷键检索取用。"
+          },
+          en: {
+            src: "./assets/shot-collections-en.webp",
+            alt: "HandyClip permanent collections sidebar interface screenshot",
+            caption: "Organize recurring snippets and commands into permanent collections for instant recall."
+          }
+        }
+      };
+
+      let currentView = "batch";
+
+      function getCurrentLang() {
+        return root.dataset.lang === "en" ? "en" : "zh";
+      }
+
+      function renderShowcase() {
+        if (!showcaseImg || !captionEl) return;
+        const lang = getCurrentLang();
+        const spec = showcaseData[currentView] || showcaseData.batch;
+        const localized = spec[lang];
+
+        showcaseImg.src = localized.src;
+        showcaseImg.width = spec.width;
+        showcaseImg.height = spec.height;
+        showcaseImg.alt = localized.alt;
+
+        const capZh = captionEl.querySelector('[data-i18n="zh"]');
+        const capEn = captionEl.querySelector('[data-i18n="en"]');
+        if (capZh) capZh.textContent = spec.zh.caption;
+        if (capEn) capEn.textContent = spec.en.caption;
+      }
+
+      function applyLanguage(lang, persist) {
+        const normalized = lang === "en" ? "en" : "zh";
+        root.dataset.lang = normalized;
+        root.lang = normalized === "en" ? "en" : "zh-CN";
+
+        zhNodes.forEach((node) => {
+          node.hidden = normalized !== "zh";
+        });
+        enNodes.forEach((node) => {
+          node.hidden = normalized !== "en";
+        });
+
+        const titleEl = document.querySelector("title");
+        if (titleEl) {
+          const nextTitle = normalized === "en" ? titleEl.dataset.titleEn : titleEl.dataset.titleZh;
+          if (nextTitle) document.title = nextTitle;
+        }
+
+        langRadios.forEach((radio) => {
+          radio.checked = radio.value === normalized;
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, normalized);
+          } catch {
+            // Ignore storage restrictions
+          }
+        }
+
+        renderShowcase();
+        measureHeader(true);
+      }
+
+      function initLanguage() {
+        let initial = "zh";
+        const params = new URLSearchParams(window.location.search);
+        const paramLang = params.get("lang");
+        if (paramLang === "en" || paramLang === "zh") {
+          initial = paramLang;
+        } else {
+          try {
+            const stored = window.localStorage.getItem(STORAGE_KEY);
+            if (stored === "en" || stored === "zh") {
+              initial = stored;
+            }
+          } catch {
+            // Ignore storage restrictions
+          }
+        }
+
+        applyLanguage(initial, false);
+
+        langRadios.forEach((radio) => {
+          radio.addEventListener("change", (event) => {
+            if (event.target.checked) {
+              applyLanguage(event.target.value, true);
+            }
+          });
+        });
+      }
+
+      function initShowcase() {
+        viewRadios.forEach((radio) => {
+          radio.addEventListener("change", (event) => {
+            if (event.target.checked && showcaseData[event.target.value]) {
+              currentView = event.target.value;
+              renderShowcase();
+            }
+          });
+        });
+        renderShowcase();
+      }
+
+      let lastHeaderWidth = 0;
+
+      function measureHeader(forceMeasure = false) {
+        if (!header || !headerInner || !menu || !menuButton) return;
+        const currentWidth = header.getBoundingClientRect().width;
+        const isCurrentlyWide = header.classList.contains("is-wide");
+        if (!forceMeasure && !isCurrentlyWide && currentWidth <= lastHeaderWidth) {
+          lastHeaderWidth = currentWidth;
+          return;
+        }
+        lastHeaderWidth = currentWidth;
+        const wasOpen = menu.matches(":popover-open") || menu.classList.contains(":popover-open");
+        header.classList.add("is-measuring", "is-wide");
+        menu.removeAttribute("popover");
+        const fits = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+        if (fits) {
+          header.classList.add("is-wide");
+          menu.removeAttribute("popover");
+        } else {
+          header.classList.remove("is-wide");
+          menu.setAttribute("popover", "auto");
+          if (wasOpen && typeof menu.showPopover === "function") {
+            try {
+              menu.showPopover({ source: menuButton });
+            } catch {
+              // Ignore
+            }
+          }
+        }
+        window.requestAnimationFrame(() => {
+          header.classList.remove("is-measuring");
+        });
+      }
+
+      function initResponsiveNav() {
+        if (!header || !headerInner || !menu) return;
+        measureHeader(true);
+        if (typeof ResizeObserver === "function") {
+          const ro = new ResizeObserver(() => measureHeader(false));
+          ro.observe(header);
+          ro.observe(menu);
+        } else {
+          window.addEventListener("resize", () => measureHeader(true), { passive: true });
+        }
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => measureHeader(true));
+        }
+        menu.addEventListener("click", (event) => {
+          if (!header.classList.contains("is-wide") && event.target.closest("a") && typeof menu.hidePopover === "function") {
+            try {
+              menu.hidePopover();
+            } catch {
+              // Ignore
+            }
+          }
+        });
+      }
+
+      function initScrollHeader() {
+        if (!header) return;
+        const update = () => {
+          header.classList.toggle("is-scrolled", window.scrollY > 12);
+        };
+        update();
+        window.addEventListener("scroll", update, { passive: true });
+      }
+
+      initShowcase();
+      initLanguage();
+      initResponsiveNav();
+      initScrollHeader();
+    })();
+  </script>
+</body>
+</html>

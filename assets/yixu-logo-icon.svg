@@ -1,0 +1,28 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <title>熠序科技 4A Refined Icon</title>
+  <defs>
+    <linearGradient id="forestGradient" x1="222" y1="168" x2="789" y2="798" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0D3851"/>
+      <stop offset="0.45" stop-color="#11756F"/>
+      <stop offset="1" stop-color="#38C48E"/>
+    </linearGradient>
+    <linearGradient id="leafGradient" x1="267" y1="740" x2="834" y2="296" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E7C68"/>
+      <stop offset="0.5" stop-color="#35C89A"/>
+      <stop offset="1" stop-color="#7DE5BD"/>
+    </linearGradient>
+    <linearGradient id="emberGradient" x1="770" y1="178" x2="880" y2="288" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9C5B"/>
+      <stop offset="1" stop-color="#E8481E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="#F8FFFB"/>
+  <path d="M188 244L481 690V864H586V690L879 244H744L534 562L323 244H188Z" fill="url(#forestGradient)"/>
+  <path d="M168 862C390 830 570 718 704 527C760 447 814 383 890 340C864 432 812 516 734 591C616 709 482 804 329 874C276 898 217 899 168 862Z" fill="url(#leafGradient)"/>
+  <path d="M210 826C397 787 554 688 677 519C735 440 790 380 871 343" stroke="#F3FFF8" stroke-width="22" stroke-linecap="round"/>
+  <path d="M316 785C474 727 590 633 686 507" stroke="#D3FFEF" stroke-width="12" stroke-linecap="round" opacity="0.95"/>
+  <circle cx="421" cy="727" r="23" fill="#F3FFF8"/>
+  <circle cx="608" cy="590" r="19" fill="#F3FFF8"/>
+  <circle cx="771" cy="413" r="16" fill="#F3FFF8"/>
+  <path d="M799 174L828 244L900 273L828 302L799 374L770 302L698 273L770 244L799 174Z" fill="url(#emberGradient)"/>
+</svg>
