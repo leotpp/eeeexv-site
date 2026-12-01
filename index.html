@@ -200,6 +200,28 @@
 .ocr .res{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--muted);animation:badge 6s infinite}
 .ocr .res b{color:var(--ink)}
 
+/* AI 图片兼容 Pro 亮点大卡 */
+.card-wide{margin-top:16px;display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center}
+@media (width<860px){.card-wide{grid-template-columns:1fr}}
+.card-wide .txt{padding:32px}
+@media (width<860px){.card-wide .txt{padding:32px 32px 0}}
+.pro-tag{display:inline-flex;align-items:center;padding:1px 8px;margin-right:6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;vertical-align:1px}
+.card-wide .demo{margin-top:0;height:auto;padding:24px 32px 24px 0}
+@media (width<860px){.card-wide .demo{padding:20px 24px 28px}}
+.imgcompat{width:100%;max-width:420px;padding:16px;display:grid;gap:12px}
+.ic-lane{padding:11px 12px;border-radius:11px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);display:grid;gap:9px}
+.ic-flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ic-chips{display:flex;gap:4px;flex-wrap:wrap}
+.ic-chip{padding:3px 7px;border-radius:6px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font:600 11px var(--mono);color:var(--ink)}
+.ic-chip.out{background:var(--accent);color:#fff;box-shadow:none}
+.ic-chip.pass{color:var(--green)}
+.ic-arrow{margin-left:auto;margin-right:auto;display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:600;animation:pulsecompat 5s infinite}
+@keyframes pulsecompat{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.ic-targets{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.ic-targets span:not(:first-child){padding:2px 7px;border-radius:999px;background:var(--p-field);color:var(--ink);font-weight:500}
+.ic-direct{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;background:color-mix(in oklab,var(--green) 10%,transparent);font-size:12px}
+.ic-direct b{color:var(--green);font-weight:600}
+
 /* ---------- 小卡片网格 ---------- */
 .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
 @media (width<900px){.bento{grid-template-columns:1fr 1fr}}
@@ -584,6 +606,49 @@
       </article>
     </div>
 
+    <article class="card card-wide rv">
+      <div class="txt">
+        <div class="eyebrow"><span class="pro-tag">Pro</span><span data-l="zh">专为大模型与 Agent 打造</span><span data-l="en">Built for LLMs &amp; Agents</span></div>
+        <h3><span data-l="zh">HEIC、TIFF、WebP，<br>贴进大模型不再报错。</span><span data-l="en">HEIC, TIFF, WebP —<br>pasted into any LLM cleanly.</span></h3>
+        <p><span data-l="zh">粘贴瞬间在本地流式转为通用的 JPG / PNG，直连 ChatGPT、Claude、Gemini、Cursor 与各类 Agent；原本的 PNG 与 JPG 原样直出，零二次压缩。免费版保持原格式粘贴，升级 Pro 立即对历史旧图生效。</span><span data-l="en">Converts HEIC, TIFF, WebP, BMP, and GIF to universal JPG or PNG locally on paste for ChatGPT, Claude, Gemini, Cursor, and Agents. Existing PNG and JPG clips stay untouched with zero recompression. Free keeps original formats; Pro applies retroactively to saved history too.</span></p>
+      </div>
+      <div class="demo">
+        <div class="ui imgcompat">
+          <div class="ic-lane">
+            <div class="ic-flow">
+              <div class="ic-chips">
+                <span class="ic-chip">HEIC</span>
+                <span class="ic-chip">TIFF</span>
+                <span class="ic-chip">WebP</span>
+                <span class="ic-chip">BMP</span>
+                <span class="ic-chip">GIF</span>
+              </div>
+              <span class="ic-arrow">ImageIO · 15ms →</span>
+              <div class="ic-chips">
+                <span class="ic-chip out">JPG</span>
+                <span class="ic-chip out">PNG</span>
+              </div>
+            </div>
+            <div class="ic-targets">
+              <span><span data-l="zh">直连兼容：</span><span data-l="en">Ready for:</span></span>
+              <span>ChatGPT</span>
+              <span>Claude</span>
+              <span>Gemini</span>
+              <span>Cursor</span>
+              <span>Agent</span>
+            </div>
+          </div>
+          <div class="ic-direct">
+            <div class="ic-chips">
+              <span class="ic-chip pass">PNG</span>
+              <span class="ic-chip pass">JPG</span>
+            </div>
+            <b><span data-l="zh">✓ 原样无损直出 · 0ms</span><span data-l="en">✓ Lossless pass-through · 0ms</span></b>
+          </div>
+        </div>
+      </div>
+    </article>
+
     <div class="sec-head rv" style="margin-top:140px">
       <div class="eyebrow"><span data-l="zh">键盘就够</span><span data-l="en">Keyboard first</span></div>
       <h2>
@@ -777,6 +842,7 @@ const feats = [
   [icon.stack,['批量粘贴','Batch paste'],['多选图文，按序一次贴好','Pick clips and paste in order']],
   [icon.search,['图片搜字','Search in images'],['截图里的文字也能搜到','Find text inside screenshots']],
   [icon.wand,['格式净化','Clean formatting'],['去掉网页灰底和字体','Strip messy web styles']],
+  [icon.img,['AI 图片兼容','AI image compat'],['HEIC / TIFF 自动转 JPG/PNG，直贴大模型','Auto-convert HEIC & TIFF for LLMs']],
   [icon.star,['收藏分组','Collections'],['常用内容按组存放','Organize reusable clips']],
   [icon.key,['数字快贴','Quick paste'],['⌘1–⌘9 直接粘贴','Press ⌘1–⌘9 to paste']],
   [icon.lock,['本地处理','On-device'],['零账号、零上传','No accounts, no uploads']],
