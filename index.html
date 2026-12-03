@@ -490,7 +490,7 @@
 .fav-pasted-txt span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 
 .fav-panel{right:26px;top:50px;width:640px;height:516px;display:grid;grid-template-columns:0px 350px 1fr;transition:transform .7s var(--spring),opacity .3s,width .42s var(--ease),grid-template-columns .42s var(--ease)}
-.fav-panel.with-sidebar{width:716px;grid-template-columns:152px 302px 1fr}
+.fav-panel.with-sidebar{width:724px;grid-template-columns:160px 302px 1fr}
 .fav-panel .col-l,.fav-panel .col-r{min-width:0}
 
 .fav-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;opacity:0;border-right:.5px solid var(--p-line);background:color-mix(in oklab,var(--ink) 2%,transparent);transition:opacity .25s ease}
@@ -507,10 +507,11 @@
 .sb-row.is-hidden{display:none}
 .sb-row.sb-enter{animation:ocrrise .45s var(--spring)}
 .sb-foot{padding:7px 9px 10px;border-top:.5px solid var(--p-line);flex:none}
-.sb-new-btn{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;background:var(--p-field);font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+.sb-new-btn{display:flex;align-items:center;gap:4px;padding:6px 7px;border-radius:9px;background:var(--p-field);font-size:10.5px;font-weight:600;color:var(--ink);white-space:nowrap}
 .sb-new-btn .kbd-mini{margin-left:auto;font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 4px;border-radius:4px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong)}
 
 .fav-item{transition:opacity .22s ease,transform .45s var(--spring),background .3s,box-shadow .3s}
+.fav-item .m{gap:5px;font-size:11px;flex-wrap:nowrap;overflow:hidden}
 .fav-item.is-hidden{display:none}
 .fav-card-alias{display:none;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fav-card-alias.on{display:block;animation:ocrrise .35s var(--spring)}
@@ -536,25 +537,33 @@
 .fav-pv-card .mono{font:500 11.5px/1.4 var(--mono);color:var(--ink)}
 .fav-pv-card small{font-size:11px;color:var(--muted)}
 
-.fav-popover{position:absolute;right:14px;bottom:84px;width:238px;padding:10px;border-radius:15px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong),0 18px 40px -12px #00000038;display:grid;gap:7px;z-index:8;
+.fav-popover{position:absolute;right:12px;bottom:88px;width:258px;max-width:calc(100% - 20px);padding:10px;border-radius:15px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong),0 18px 40px -12px #00000038;display:grid;grid-template-columns:minmax(0,1fr);gap:7px;z-index:8;overflow:hidden;
   opacity:0;transform:translateY(8px) scale(.96);transform-origin:75% 100%;pointer-events:none;transition:opacity .2s ease,transform .45s var(--spring)}
 .fav-popover.open{opacity:1;transform:none;pointer-events:auto}
 .fav-pop-hd{font-size:11.5px;font-weight:700;color:var(--ink)}
-.fav-pop-field{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;background:var(--p-canvas);box-shadow:0 0 0 1.5px var(--accent);font-size:11.5px;min-height:28px}
+.fav-pop-field{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;background:var(--p-canvas);box-shadow:0 0 0 1.5px var(--accent);font-size:11.5px;min-height:28px;min-width:0;overflow:hidden}
 .fav-pop-field svg{width:13px;height:13px;flex:none;color:var(--muted)}
 .fav-pop-field.creating svg{color:var(--accent)}
-.fav-pop-ph{color:var(--faint)}
+.fav-pop-ph{color:var(--faint);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fav-pop-ph.hide{display:none}
-.fav-pop-list{display:grid;gap:2px}
-.fav-pop-row{display:flex;align-items:center;gap:6px;height:26px;padding:0 6px;border-radius:7px;font-size:11.5px;color:var(--ink);white-space:nowrap}
+.fav-pop-list{display:grid;gap:2px;min-width:0}
+.fav-pop-row{display:flex;align-items:center;gap:6px;height:26px;padding:0 6px;border-radius:7px;font-size:11.5px;color:var(--ink);white-space:nowrap;min-width:0;overflow:hidden}
+.fav-pop-row>span:not(.cnt):not(.fav-pop-ret){min-width:0;overflow:hidden;text-overflow:ellipsis}
 .fav-pop-row svg{width:13px;height:13px;flex:none;color:var(--muted)}
-.fav-pop-row .cnt{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fav-pop-row .cnt{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
 .fav-pop-row.is-hidden{display:none}
 .fav-pop-row.create{background:color-mix(in oklab,var(--accent) 14%,transparent);font-weight:600}
 .fav-pop-row.create svg{color:var(--accent)}
 .fav-pop-row.create.press{transform:scale(.97)}
-.fav-pop-ret{margin-left:auto;font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 5px;border-radius:999px;background:color-mix(in oklab,var(--ink) 8%,transparent)}
-.fav-pop-ft{padding-top:6px;border-top:.5px solid var(--p-line);font-size:9.5px;color:var(--faint);text-align:center;white-space:nowrap}
+.fav-pop-ret{margin-left:auto;flex:none;font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 5px;border-radius:999px;background:color-mix(in oklab,var(--ink) 8%,transparent)}
+.fav-pop-ft{padding-top:6px;border-top:.5px solid var(--p-line);font-size:9px;line-height:1.35;color:var(--faint);text-align:center;white-space:normal;min-width:0}
+
+.fav-key-hud{position:absolute;right:205px;top:86px;z-index:9;padding:7px 12px;border-radius:14px;background:color-mix(in oklab,var(--p-canvas) 94%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 .5px var(--p-line-strong),0 12px 28px -8px #00000033;display:inline-flex;align-items:center;gap:8px;opacity:0;transform:translateY(6px) scale(.94);transition:opacity .22s ease,transform .45s var(--spring);pointer-events:none}
+.fav-key-hud.on{opacity:1;transform:none}
+.fav-key-hud .keys-pair{display:inline-flex;align-items:center;gap:3px}
+.fav-key-hud .hud-txt{display:grid;gap:1px;line-height:1.25}
+.fav-key-hud .hud-txt b{font-size:11.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.fav-key-hud .hud-txt small{font-size:10px;color:var(--muted);white-space:nowrap}
 </style>
 <script src="assets/site.js" defer></script>
 </head>
@@ -1073,7 +1082,7 @@
                         <div class="fav-card-alias" id="favCardAlias"><span data-l="zh">公司开票税号</span><span data-l="en">Company Tax ID</span></div>
                         <div class="t"><span data-l="zh">杭州熠序科技有限公司 · 税号 91330100MA000088X</span><span data-l="en">Hangzhou Yixu Tech · Tax ID 91330100MA000088X</span></div>
                         <div class="m">
-                          <span class="app a-notes mini"></span><span data-l="zh">备忘录 · 36 字</span><span data-l="en">Notes · 52 chars</span>
+                          <span class="app a-notes mini"></span><span data-l="zh">备忘录 · 36 字</span><span data-l="en">Notes</span>
                           <span class="fav-grp-pill" id="favCardGroupBadge"><i>★</i> <span data-l="zh">开票信息</span><span data-l="en">Billing</span></span>
                           <span class="tm" id="favCardTime"><span data-l="zh">刚刚</span><span data-l="en">Just now</span></span>
                         </div>
@@ -1086,7 +1095,7 @@
                         <div class="fav-card-alias on"><span data-l="zh">华东生产库配号</span><span data-l="en">East Prod DB Code</span></div>
                         <div class="t code">PROD-EAST-8842-XK9</div>
                         <div class="m">
-                          <span class="app a-safari mini"></span><span data-l="zh">运维平台 · 18 字</span><span data-l="en">Ops Console · 18 chars</span>
+                          <span class="app a-safari mini"></span><span data-l="zh">运维平台 · 18 字</span><span data-l="en">Ops</span>
                           <span class="fav-grp-pill"><i>★</i> <span data-l="zh">工作编码</span><span data-l="en">Work Codes</span></span>
                           <span class="tm"><span data-l="zh">永久收藏</span><span data-l="en">Saved</span></span>
                         </div>
@@ -1099,7 +1108,7 @@
                         <div class="fav-card-alias on"><span data-l="zh">生产网关实时日志检索</span><span data-l="en">Prod Gateway Log Tail</span></div>
                         <div class="t code">kubectl logs -n prod -l app=api-gateway</div>
                         <div class="m">
-                          <span class="app a-term mini"></span><span data-l="zh">终端 · 40 字</span><span data-l="en">Terminal · 40 chars</span>
+                          <span class="app a-term mini"></span><span data-l="zh">终端 · 40 字</span><span data-l="en">Term</span>
                           <span class="fav-grp-pill"><i>★</i> <span data-l="zh">常用命令</span><span data-l="en">Commands</span></span>
                           <span class="tm"><span data-l="zh">永久收藏</span><span data-l="en">Saved</span></span>
                         </div>
@@ -1202,20 +1211,28 @@
                         <span class="fav-pop-ret">⏎</span>
                       </div>
                     </div>
-                    <div class="fav-pop-ft"><span data-l="zh">↑↓ 选择 · 输入筛选或新建 · ⏎ 确认 · ⎋ 取消</span><span data-l="en">↑↓ Select · Type to filter/new · ⏎ Confirm · ⎋ Esc</span></div>
+                    <div class="fav-pop-ft"><span data-l="zh">↑↓ 选择 · 输入筛选或新建 · ⏎ 确认 · ⎋ 取消</span><span data-l="en">↑↓ Select · Type to add · ⏎ Save · ⎋ Esc</span></div>
                   </div>
                 </div>
               </div>
 
-              <div class="toast" id="favToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已从「开票信息」粘贴 · 永久收藏不随历史清理</span><span data-l="en">Pasted from "Billing" · Saved clips never expire</span></div>
+              <div class="fav-key-hud" id="favKeyHud">
+                <span class="keys-pair"><span class="kbd">⌘</span><span class="kbd">E</span></span>
+                <span class="hud-txt">
+                  <b><span data-l="zh">直达收藏分组</span><span data-l="en">Jump to Collections</span></b>
+                  <small><span data-l="zh">快捷键可自定义</span><span data-l="en">Customizable shortcut</span></small>
+                </span>
+              </div>
+
+              <div class="toast" id="favToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已从「开票信息」写入剪贴板 · ⌘V 直接粘贴</span><span data-l="en">Copied from "Billing" · Press ⌘V to paste</span></div>
               <div class="cursor" id="favCursor"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
             </div>
           </div>
         </div>
         <div class="caption" id="captionFav">
-          <span data-step="0"><i></i><span data-l="zh">复制后一键建组收藏</span><span data-l="en">Save &amp; create group</span></span>
-          <span data-step="1"><i></i><span data-l="zh">加备注名，进侧栏分组</span><span data-l="en">Add alias &amp; browse group</span></span>
-          <span data-step="2"><i></i><span data-l="zh">下次开票直接粘贴</span><span data-l="en">Paste anytime, kept forever</span></span>
+          <span data-step="0"><i></i><span data-l="zh">一次收藏并建组</span><span data-l="en">Save &amp; create group once</span></span>
+          <span data-step="1"><i></i><span data-l="zh">下次 ⌘E 直达分组（快捷键可自定义）</span><span data-l="en">Press ⌘E for groups (customizable)</span></span>
+          <span data-step="2"><i></i><span data-l="zh">选中直接复制粘贴</span><span data-l="en">Pick &amp; paste right away</span></span>
         </div>
       </div>
     </div>
@@ -1848,7 +1865,7 @@ const favTabSaved = $("favTabSaved"), favTabHistory = $("favTabHistory");
 const favTargetItem = $("favTargetItem"), favCardAlias = $("favCardAlias"), favCardGroupBadge = $("favCardGroupBadge"), favCardTime = $("favCardTime");
 const favHistItems = [...stageFav.querySelectorAll('.fav-item[data-fav="hist-only"]')];
 const favSavedOtherItems = [...stageFav.querySelectorAll('.fav-item[data-fav="saved-other"]')];
-const favAllCount = $("favAllCount"), favNewGroupRow = $("favNewGroupRow");
+const favAllCount = $("favAllCount"), favNewGroupRow = $("favNewGroupRow"), favKeyHud = $("favKeyHud");
 const favSbRows = [...stageFav.querySelectorAll(".sb-row")];
 const favPasteBtn = $("favPasteBtn"), favFormPlaceholder = $("favFormPlaceholder"), favPastedBlk = $("favPastedBlk"), favFilledBadge = $("favFilledBadge"), favToast = $("favToast");
 const captionFav = [...document.querySelectorAll("#captionFav > span")];
@@ -1895,6 +1912,7 @@ function resetFav(){
   favFormPlaceholder.classList.remove("hide");
   favPastedBlk.classList.remove("on","flash");
   favFilledBadge.classList.remove("on");
+  favKeyHud.classList.remove("on");
   favToast.classList.remove("on");
 }
 function favFinalState(){
@@ -1955,7 +1973,7 @@ async function runFav(token){
     favNewGroupRow.classList.remove("is-hidden");
     if (!await sleep(420, token)) return;
 
-    // Step 1: 添加搜索别名「公司开票税号」，切换「★ 收藏」展开侧栏并选中「开票信息」分组
+    // Step 1: 添加搜索别名「公司开票税号」，按下 ⌘E（快捷键可自定义）直达收藏分组并选中「开票信息」
     setFavStep(1);
     favAliasBar.classList.add("on");
     if (!await sleep(260, token)) return;
@@ -1971,20 +1989,22 @@ async function runFav(token){
     favAliasField.classList.remove("editing"); favAliasField.classList.add("done");
     favAliasIco.innerHTML = "<path d=\"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>";
     favCardAlias.classList.add("on");
-    if (!await sleep(460, token)) return;
+    if (!await sleep(420, token)) return;
 
-    moveCursor(favCursor, favTabSaved, stageFav, .5, .5);
-    if (!await sleep(660, token)) return;
-    if (!await clickCursor(favCursor, token)) return;
+    // 演示下次直接通过 ⌘E（可自定义）一键呼出收藏分组
+    favKeyHud.classList.add("on");
+    if (!await sleep(420, token)) return;
     favTabHistory.classList.remove("on"); favTabSaved.classList.add("on");
     favHistItems.forEach(el => el.classList.add("is-hidden"));
     favSavedOtherItems.forEach(el => el.classList.remove("is-hidden"));
     favPanel.classList.add("with-sidebar");
     favNewGroupRow.classList.add("sb-enter");
-    if (!await sleep(500, token)) return; // 等待侧栏展开动画完全稳定后再读取坐标
+    if (!await sleep(620, token)) return; // 等待用户看清 ⌘E 提示且侧栏展开稳定
+    favKeyHud.classList.remove("on");
+    if (!await sleep(160, token)) return;
 
     moveCursor(favCursor, favNewGroupRow, stageFav, .55, .5);
-    if (!await sleep(600, token)) return;
+    if (!await sleep(560, token)) return;
     favNewGroupRow.classList.add("press");
     if (!await clickCursor(favCursor, token)) return;
     favNewGroupRow.classList.remove("press");
