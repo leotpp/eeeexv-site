@@ -363,6 +363,198 @@
   .hero .in-seq{opacity:1;transform:none}
   .m-row{animation:none}
 }
+
+/* ---------- 主演示切换栏与暂停控制 ---------- */
+.stage-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.stage-tabs{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:2px;max-width:100%;overflow-x:auto;padding:3px;border-radius:999px;background:var(--soft);box-shadow:0 0 0 .5px var(--p-line);scroll-snap-type:inline proximity;scrollbar-width:none}
+.stage-tabs::-webkit-scrollbar{display:none}
+.stage-tabs [role="tab"]{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 13.5px/1.2 var(--f);cursor:pointer;white-space:nowrap;scroll-snap-align:start;transition:color .2s,background-color .2s,box-shadow .2s}
+.stage-tabs [role="tab"] svg{width:14px;height:14px;flex:none}
+.stage-tabs [role="tab"]:hover{color:var(--ink)}
+.stage-tabs [role="tab"][aria-selected="true"]{background:var(--p-canvas);color:var(--ink);box-shadow:0 1px 3px #0000001a}
+.stage-tabs [role="tab"][aria-selected="true"]::after{content:"";position:absolute;inset:auto 18px 2px;border-bottom:2px solid var(--accent);border-radius:2px}
+.stage-pause{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:0;border-radius:999px;background:var(--soft);box-shadow:0 0 0 .5px var(--p-line);color:var(--muted);font:600 13px/1.2 var(--f);cursor:pointer;white-space:nowrap;transition:color .2s,background-color .2s,transform .4s var(--spring)}
+.stage-pause:hover{color:var(--ink);background:color-mix(in oklab,var(--soft) 60%,var(--p-canvas))}
+.stage-pause:active{transform:scale(.95)}
+.stage-pause svg{width:13px;height:13px;flex:none}
+.stage-panels{display:grid}
+.stage-panel{grid-area:1/1;min-width:0}
+
+/* ---------- 按文字搜图演示舞台 ---------- */
+.ocr-search-box{display:flex;align-items:center;gap:7px;height:32px;padding:0 9px;border-radius:9px;background:var(--p-field);box-shadow:0 0 0 .5px var(--p-line);font-size:12.5px;color:var(--faint);transition:background-color .2s,box-shadow .2s}
+.ocr-search-box.focused{background:var(--p-canvas);color:var(--ink);box-shadow:0 0 0 2px color-mix(in oklab,var(--accent) 32%,transparent)}
+.ocr-search-box svg.ico{width:14px;height:14px;flex:none;color:var(--muted)}
+.ocr-search-input{display:inline-flex;align-items:center;min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.ocr-ph{color:var(--faint);overflow:hidden;text-overflow:ellipsis}
+.ocr-ph.hide{display:none}
+.ocr-typed{color:var(--ink);font-weight:500}
+.ocr-caret{width:1.5px;height:14px;background:var(--accent);opacity:0;flex:none;margin-left:1px}
+.ocr-caret.on{opacity:1;animation:blink 1s steps(1) infinite}
+.ocr-clear{display:none;width:16px;height:16px;border-radius:50%;background:var(--p-field);color:var(--muted);place-items:center;font-size:11px;line-height:1;flex:none}
+.ocr-clear.on{display:grid}
+
+.ocr-list-item{transition:opacity .22s ease,transform .45s var(--spring),background .3s,box-shadow .3s}
+.ocr-list-item.is-fading{opacity:0;transform:scale(.97)}
+.ocr-list-item.is-hidden{display:none}
+.ocr-list-item.ocr-rise{animation:ocrrise .45s var(--spring)}
+@keyframes ocrrise{from{transform:translateY(14px);opacity:.75}to{transform:none;opacity:1}}
+
+.ocr-thumb{width:54px;height:38px;border-radius:6px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);flex:none;padding:5px;display:grid;gap:3px;align-content:center;position:relative;overflow:hidden}
+.ocr-thumb i{display:block;height:3px;border-radius:2px;background:var(--p-line-strong)}
+.ocr-thumb i.s{width:58%}.ocr-thumb i.m{width:82%}
+.ocr-thumb.is-inv{background:linear-gradient(155deg,#fffdf8,#f5f2e8);box-shadow:0 0 0 .5px #d9cfb8}
+.ocr-thumb.is-inv .stamp-dot{position:absolute;right:5px;top:5px;width:12px;height:7px;border-radius:999px;border:1px solid #d9534f;opacity:.8}
+.ocr-thumb.is-inv i{background:#c5bba5}
+.ocr-thumb.is-inv i.hi{background:var(--mark);height:4px}
+@media (prefers-color-scheme:dark){
+  .ocr-thumb.is-inv{background:linear-gradient(155deg,#2d2b25,#23221d);box-shadow:0 0 0 .5px #534c3a}
+  .ocr-thumb.is-inv i{background:#665e4c}
+}
+.ocr-hit-badge{display:none;align-items:center;gap:5px;margin-top:5px;padding:3px 7px;border-radius:6px;background:color-mix(in oklab,var(--mark) 48%,var(--p-canvas));color:var(--ink);font-size:11px;font-weight:600;line-height:1.3}
+.ocr-hit-badge.on{display:inline-flex;animation:ocrrise .35s var(--spring)}
+.ocr-hit-badge svg{width:11px;height:11px;color:var(--accent);flex:none}
+
+.ocr-preview-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin:10px 0 8px}
+.ocr-preview-head .pill-fmt{padding:2px 7px;border-radius:6px;background:var(--p-field);color:var(--ink);font:600 10.5px var(--mono)}
+.ocr-preview-pane{position:relative;flex:1;min-height:0;display:grid}
+.ocr-pane-state{grid-area:1/1;display:flex;flex-direction:column;gap:9px;transition:opacity .25s ease,transform .45s var(--spring)}
+.ocr-pane-state.off{opacity:0;transform:translateY(6px);pointer-events:none}
+.ocr-idle-card{padding:14px;border-radius:12px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);display:grid;gap:8px}
+.ocr-idle-card b{font-size:12.5px;line-height:1.45}
+.ocr-idle-card small{font-size:11px;color:var(--muted)}
+.ocr-idle-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px;border-radius:10px;background:var(--p-field)}
+.ocr-idle-meta div{display:grid;gap:1px}
+.ocr-idle-meta span{font-size:10px;color:var(--faint)}
+.ocr-idle-meta strong{font-size:11px;font-weight:600;font-variant-numeric:tabular-nums}
+
+.ocr-preview-img{position:relative;border-radius:12px;padding:12px 13px;background:linear-gradient(160deg,#fffdf8,#f5f2e8);color:#4d473d;box-shadow:0 0 0 .5px #dfd6c1;overflow:hidden;display:grid;gap:6px}
+@media (prefers-color-scheme:dark){
+  .ocr-preview-img{background:linear-gradient(160deg,#2c2a24,#21201b);color:#e2ddd2;box-shadow:0 0 0 .5px #4e4738}
+}
+.ocr-inv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:6px;border-bottom:1px dashed currentColor;border-bottom-color:color-mix(in oklab,currentColor 20%,transparent)}
+.ocr-inv-title{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#9b4528}
+@media (prefers-color-scheme:dark){.ocr-inv-title{color:#e89b7e}}
+.ocr-inv-stamp{padding:2px 7px;border-radius:999px;border:1.5px solid #d45248;color:#d45248;font-size:9.5px;font-weight:700;transform:rotate(-5deg);white-space:nowrap}
+.ocr-inv-row{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px}
+.ocr-inv-row .k{opacity:.68;white-space:nowrap}
+.ocr-inv-row .v{font-weight:600;font-variant-numeric:tabular-nums}
+.ocr-img-mark,.ocr-text-mark{position:relative;display:inline-block;padding:0 3px;border-radius:4px;background:transparent;color:inherit;isolation:isolate}
+.ocr-img-mark::before,.ocr-text-mark::before{content:"";position:absolute;inset:0;border-radius:4px;background:var(--mark);z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.ocr-img-mark.lit::before,.ocr-text-mark.lit::before{transform:scaleX(1)}
+
+.ocr-scan-beam{position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(transparent,color-mix(in oklab,var(--accent) 26%,transparent));border-bottom:1.5px solid var(--accent);opacity:0;transform:translateY(-36px);pointer-events:none}
+.ocr-scan-beam.scanning{animation:ocrbeam .65s var(--ease) forwards}
+@keyframes ocrbeam{0%{opacity:0;transform:translateY(-36px)}18%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(118px)}}
+
+.ocr-vision-box{padding:9px 10px;border-radius:10px;background:var(--p-field);display:grid;gap:4px}
+.ocr-vision-hd{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;color:var(--muted)}
+.ocr-vision-hd svg{width:12px;height:12px;color:var(--accent);flex:none}
+.ocr-vision-txt{font:500 11.5px/1.45 var(--mono);color:var(--ink)}
+
+.ocr-foot-pills{display:flex;align-items:center;gap:6px;white-space:nowrap;min-width:0}
+.ocr-foot-pill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;border-radius:999px;background:var(--p-field);color:var(--muted);font-size:11px;font-weight:600;white-space:nowrap}
+
+.ocr-pasted-card{border-radius:10px;padding:12px 14px;background:linear-gradient(160deg,#fffdf8,#f5f2e8);color:#4d473d;box-shadow:0 0 0 .5px #dfd6c1;display:grid;gap:6px}
+@media (prefers-color-scheme:dark){
+  .ocr-pasted-card{background:linear-gradient(160deg,#2c2a24,#21201b);color:#e2ddd2;box-shadow:0 0 0 .5px #4e4738}
+}
+
+/* ---------- 真实 App 视觉对齐（橙星、1.5px 蓝框、双行预览底栏） ---------- */
+.seg .star-ico{color:var(--gold);margin-right:2px}
+.item.focused-card{background:var(--p-canvas);box-shadow:0 0 0 1.5px var(--accent),0 4px 14px -6px color-mix(in oklab,var(--accent) 28%,transparent)}
+.pv-footer{border-top:.5px solid var(--p-line);padding:9px 2px 12px;display:grid;gap:7px}
+.pv-foot-row1{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.pv-foot-row2{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap}
+.pv-act{display:inline-flex;align-items:center;gap:4px;height:25px;padding:0 9px;border-radius:999px;background:var(--p-field);color:var(--ink);font-size:11px;font-weight:600;white-space:nowrap;flex:none;transition:background-color .2s,color .2s,transform .35s var(--spring),box-shadow .2s}
+.pv-act.press{transform:scale(.93)}
+.pv-act .kbd-mini{font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 4px;border-radius:4px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong)}
+.pv-act .star-ic{color:var(--muted);transition:color .2s,transform .4s var(--spring)}
+.pv-act.is-saved{background:color-mix(in oklab,var(--gold) 16%,var(--p-field));color:var(--ink);box-shadow:0 0 0 .5px color-mix(in oklab,var(--gold) 42%,transparent)}
+.pv-act.is-saved .star-ic{color:var(--gold);transform:scale(1.15)}
+.pv-queue{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 9px;border-radius:999px;background:var(--p-field);color:var(--ink);font-size:11px;font-weight:600;white-space:nowrap;flex:none}
+.pv-queue .kbd-mini{font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 5px;border-radius:4px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong)}
+.pv-footer .paste-btn{height:30px;padding:0 11px;font-size:11.5px}
+
+/* ---------- 场景 3：收藏分组演示 ---------- */
+.fav-form-win .notes-body{display:grid;gap:10px}
+.fav-field-grp{display:grid;gap:5px}
+.fav-field-lbl{font-size:11px;font-weight:600;color:var(--muted);display:flex;align-items:center;justify-content:space-between}
+.fav-filled-badge{opacity:0;transform:scale(.85);display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;background:color-mix(in oklab,var(--green) 14%,transparent);color:var(--green);font-size:10.5px;font-weight:600;transition:opacity .25s,transform .45s var(--spring)}
+.fav-filled-badge.on{opacity:1;transform:none}
+.fav-input-box{padding:9px 11px;border-radius:9px;background:var(--p-field);box-shadow:0 0 0 .5px var(--p-line);font-size:12.5px;color:var(--ink)}
+.fav-input-box.target{min-height:74px;background:var(--p-canvas);box-shadow:0 0 0 1px var(--p-line-strong);position:relative;display:grid;align-content:start}
+.fav-input-ph{color:var(--faint);font-size:12px}
+.fav-input-ph.hide{display:none}
+.fav-pasted-txt{display:grid;gap:3px;font-size:12.5px;line-height:1.5}
+.fav-pasted-txt b{font-weight:700;color:var(--ink)}
+.fav-pasted-txt span{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+
+.fav-panel{right:26px;top:50px;width:640px;height:516px;display:grid;grid-template-columns:0px 350px 1fr;transition:transform .7s var(--spring),opacity .3s,width .42s var(--ease),grid-template-columns .42s var(--ease)}
+.fav-panel.with-sidebar{width:716px;grid-template-columns:152px 302px 1fr}
+.fav-panel .col-l,.fav-panel .col-r{min-width:0}
+
+.fav-sidebar{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;opacity:0;border-right:.5px solid var(--p-line);background:color-mix(in oklab,var(--ink) 2%,transparent);transition:opacity .25s ease}
+.fav-panel.with-sidebar .fav-sidebar{opacity:1}
+.sb-head{height:40px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:.5px solid var(--p-line);font-size:11.5px;font-weight:600;color:var(--ink);white-space:nowrap;flex:none}
+.sb-list{flex:1;padding:8px;display:grid;gap:3px;align-content:start;overflow:hidden}
+.sb-row{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:9px;font-size:11.5px;font-weight:500;color:color-mix(in oklab,var(--ink) 82%,transparent);white-space:nowrap;transition:background-color .2s,color .2s,transform .4s var(--spring)}
+.sb-row.on{background:color-mix(in oklab,var(--ink) 7%,transparent);color:var(--ink);font-weight:600}
+.sb-row.press{transform:scale(.96)}
+.sb-row svg{width:13px;height:13px;flex:none;color:var(--muted)}
+.sb-row .sb-star{color:var(--gold)}
+.sb-row.on svg:not(.sb-star){color:var(--accent)}
+.sb-row .sb-cnt{margin-left:auto;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+.sb-row.is-hidden{display:none}
+.sb-row.sb-enter{animation:ocrrise .45s var(--spring)}
+.sb-foot{padding:7px 9px 10px;border-top:.5px solid var(--p-line);flex:none}
+.sb-new-btn{display:flex;align-items:center;gap:5px;padding:6px 8px;border-radius:9px;background:var(--p-field);font-size:11px;font-weight:600;color:var(--ink);white-space:nowrap}
+.sb-new-btn .kbd-mini{margin-left:auto;font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 4px;border-radius:4px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong)}
+
+.fav-item{transition:opacity .22s ease,transform .45s var(--spring),background .3s,box-shadow .3s}
+.fav-item.is-hidden{display:none}
+.fav-card-alias{display:none;font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-card-alias.on{display:block;animation:ocrrise .35s var(--spring)}
+.fav-grp-pill{display:inline-flex;align-items:center;gap:3px;padding:1.5px 6px;border-radius:999px;background:var(--p-field);color:var(--muted);font-size:10.5px;font-weight:600;white-space:nowrap}
+.fav-grp-pill i{font-style:normal;color:var(--gold)}
+#favCardGroupBadge{display:none}
+#favCardGroupBadge.on{display:inline-flex;animation:ocrrise .35s var(--spring)}
+
+.fav-panel .col-r{position:relative}
+.fav-alias-bar{display:none;align-items:center;gap:6px;margin-bottom:8px}
+.fav-alias-bar.on{display:flex;animation:ocrrise .35s var(--spring)}
+.fav-alias-chip{display:inline-flex;align-items:center;gap:3.5px;padding:3px 7px;border-radius:999px;background:color-mix(in oklab,var(--ink) 6%,transparent);font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;flex:none}
+.fav-alias-chip i{font-style:normal;color:var(--gold);font-size:9.5px}
+.fav-alias-input{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:3.5px 8px;border-radius:8px;font-size:11px;color:var(--muted);background:transparent;transition:background-color .2s,box-shadow .2s}
+.fav-alias-input.editing{background:color-mix(in oklab,var(--ink) 6%,transparent);box-shadow:0 0 0 1px color-mix(in oklab,var(--accent) 45%,transparent);color:var(--ink)}
+.fav-alias-input.done{color:var(--ink);font-weight:600}
+.fav-alias-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fav-alias-ico{width:12px;height:12px;flex:none;color:var(--faint)}
+.fav-alias-input.editing .fav-alias-ico{color:var(--accent)}
+
+.fav-pv-card{padding:11px 12px;border-radius:12px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);display:grid;gap:5px;font-size:12px;line-height:1.45}
+.fav-pv-card b{font-size:12.5px;font-weight:700;color:var(--ink)}
+.fav-pv-card .mono{font:500 11.5px/1.4 var(--mono);color:var(--ink)}
+.fav-pv-card small{font-size:11px;color:var(--muted)}
+
+.fav-popover{position:absolute;right:14px;bottom:84px;width:238px;padding:10px;border-radius:15px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line-strong),0 18px 40px -12px #00000038;display:grid;gap:7px;z-index:8;
+  opacity:0;transform:translateY(8px) scale(.96);transform-origin:75% 100%;pointer-events:none;transition:opacity .2s ease,transform .45s var(--spring)}
+.fav-popover.open{opacity:1;transform:none;pointer-events:auto}
+.fav-pop-hd{font-size:11.5px;font-weight:700;color:var(--ink)}
+.fav-pop-field{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:8px;background:var(--p-canvas);box-shadow:0 0 0 1.5px var(--accent);font-size:11.5px;min-height:28px}
+.fav-pop-field svg{width:13px;height:13px;flex:none;color:var(--muted)}
+.fav-pop-field.creating svg{color:var(--accent)}
+.fav-pop-ph{color:var(--faint)}
+.fav-pop-ph.hide{display:none}
+.fav-pop-list{display:grid;gap:2px}
+.fav-pop-row{display:flex;align-items:center;gap:6px;height:26px;padding:0 6px;border-radius:7px;font-size:11.5px;color:var(--ink);white-space:nowrap}
+.fav-pop-row svg{width:13px;height:13px;flex:none;color:var(--muted)}
+.fav-pop-row .cnt{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.fav-pop-row.is-hidden{display:none}
+.fav-pop-row.create{background:color-mix(in oklab,var(--accent) 14%,transparent);font-weight:600}
+.fav-pop-row.create svg{color:var(--accent)}
+.fav-pop-row.create.press{transform:scale(.97)}
+.fav-pop-ret{margin-left:auto;font:600 9.5px/1 var(--f);color:var(--muted);padding:2px 5px;border-radius:999px;background:color-mix(in oklab,var(--ink) 8%,transparent)}
+.fav-pop-ft{padding-top:6px;border-top:.5px solid var(--p-line);font-size:9.5px;color:var(--faint);text-align:center;white-space:nowrap}
 </style>
 <script src="assets/site.js" defer></script>
 </head>
@@ -439,102 +631,593 @@
 
   <!-- 主演示 -->
   <div class="stage-sec wrap" id="how">
-    <div class="stage-tilt rv">
-      <div class="stage-wrap" id="stageWrap">
-        <div class="stage" id="stage" aria-label="趁手剪贴板批量粘贴演示动画 / HandyClip batch paste demo" role="img">
-          <div class="menubar">
-            <b><span data-l="zh">备忘录</span><span data-l="en">Notes</span></b>
-            <span><span data-l="zh">文件</span><span data-l="en">File</span></span>
-            <span><span data-l="zh">编辑</span><span data-l="en">Edit</span></span>
-            <span><span data-l="zh">格式</span><span data-l="en">Format</span></span>
-            <span><span data-l="zh">显示</span><span data-l="en">View</span></span>
-            <span><span data-l="zh">窗口</span><span data-l="en">Window</span></span>
-            <span><span data-l="zh">帮助</span><span data-l="en">Help</span></span>
-            <div class="r">
-              <img src="assets/handyclip-icon-256.png" alt="">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
-              <span><span data-l="zh">周一 21:58</span><span data-l="en">Mon 21:58</span></span>
+    <div class="stage-controls">
+      <div class="stage-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="演示场景切换 / Demo scenarios">
+        <button type="button" role="tab" id="tab-batch" data-scene="batch" aria-selected="true" focusgroupstart>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="2"/><rect x="4" y="14" width="16" height="6" rx="2"/></svg>
+          <span data-l="zh">批量拼接调序</span><span data-l="en">Batch &amp; Reorder</span>
+        </button>
+        <button type="button" role="tab" id="tab-ocr" data-scene="ocr" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span data-l="zh">按文字搜图</span><span data-l="en">Search Text in Images</span>
+        </button>
+        <button type="button" role="tab" id="tab-fav" data-scene="fav" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z" stroke-linejoin="round"/></svg>
+          <span data-l="zh">收藏分组</span><span data-l="en">Collections</span>
+        </button>
+      </div>
+      <button type="button" class="stage-pause" id="stagePause">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="stagePauseIcon"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <span id="stagePauseLabel"><span data-l="zh">暂停</span><span data-l="en">Pause</span></span>
+      </button>
+    </div>
+
+    <div class="stage-panels rv">
+      <!-- 场景 1：批量拼接调序 -->
+      <div class="stage-panel" role="tabpanel" id="panel-batch" aria-labelledby="tab-batch" tabindex="0">
+        <div class="stage-tilt">
+          <div class="stage-wrap" id="stageWrapBatch">
+            <div class="stage" id="stageBatch" aria-label="趁手剪贴板批量粘贴演示动画 / HandyClip batch paste demo" role="img">
+              <div class="menubar">
+                <b><span data-l="zh">备忘录</span><span data-l="en">Notes</span></b>
+                <span><span data-l="zh">文件</span><span data-l="en">File</span></span>
+                <span><span data-l="zh">编辑</span><span data-l="en">Edit</span></span>
+                <span><span data-l="zh">格式</span><span data-l="en">Format</span></span>
+                <span><span data-l="zh">显示</span><span data-l="en">View</span></span>
+                <span><span data-l="zh">窗口</span><span data-l="en">Window</span></span>
+                <span><span data-l="zh">帮助</span><span data-l="en">Help</span></span>
+                <div class="r">
+                  <img src="assets/handyclip-icon-256.png" alt="">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+                  <span><span data-l="zh">周一 21:58</span><span data-l="en">Mon 21:58</span></span>
+                </div>
+              </div>
+
+              <div class="win notes">
+                <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div><span data-l="zh">备忘录</span><span data-l="en">Notes</span></div>
+                <div class="notes-body">
+                  <h4><span data-l="zh">本周周报</span><span data-l="en">Weekly Update</span></h4>
+                  <div class="date"><span data-l="zh">2026 年 11 月 30 日 21:58</span><span data-l="en">November 30, 2026 at 21:58</span></div>
+                  <div class="pasted" id="pasted">
+                    <div class="blk" data-k="d"><span data-l="zh">本周完成批量粘贴的拖拽排序，下周进入内测。</span><span data-l="en">Finished drag-to-reorder for batch paste; beta next week.</span></div>
+                    <div class="blk" data-k="b"><code>let glassView = NSGlassEffectView(frame: bounds)</code></div>
+                    <div class="blk" data-k="c"><div class="imgph"><i></i><div class="col"><i></i><i></i><i></i></div></div></div>
+                  </div>
+                  <div id="ghostLines"><div class="placeholder-line" style="width:82%"></div><div class="placeholder-line" style="width:64%"></div></div>
+                </div>
+              </div>
+
+              <div class="panel" id="panel">
+                <div class="col-l">
+                  <div class="row-between">
+                    <div class="search">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      <span data-l="zh">搜索历史、收藏与图片文字…</span><span data-l="en">Search history, collections &amp; text in images…</span>
+                    </div>
+                  </div>
+                  <div class="row-between" style="margin-top:8px">
+                    <div class="seg">
+                      <span>★ <span data-l="zh">收藏</span><span data-l="en">Saved</span></span>
+                      <span class="on"><span data-l="zh">历史</span><span data-l="en">History</span></span>
+                    </div>
+                    <div class="seg">
+                      <span class="on"><span data-l="zh">全部</span><span data-l="en">All</span></span>
+                      <span><span data-l="zh">文本</span><span data-l="en">Text</span></span>
+                      <span><span data-l="zh">图片</span><span data-l="en">Images</span></span>
+                    </div>
+                  </div>
+                  <div class="list" id="list">
+                    <div class="item" data-k="a"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">上海市徐汇区漕河泾开发区 9 号楼 A 座 1204 室</span><span data-l="en">Room 1204, Tower A, Building 9, Caohejing</span></div><div class="m"><span class="app a-mail mini"></span><span data-l="zh">邮件 · 22 字</span><span data-l="en">Mail · 44 chars</span><span class="tm"><span data-l="zh">1 小时前</span><span data-l="en">1h ago</span></span></div></div></div>
+                    <div class="item" data-k="b"><div class="ring"><b></b></div><div><div class="t code">let glassView = NSGlassEffectView(frame: bounds)</div><div class="m"><span class="app a-xcode mini"></span><span data-l="zh">Xcode · 48 字</span><span data-l="en">Xcode · 48 chars</span><span class="tm"><span data-l="zh">4 分钟前</span><span data-l="en">4m ago</span></span></div></div></div>
+                    <div class="item" data-k="c"><div class="ring"><b></b></div><div style="display:flex;gap:10px;align-items:center"><div class="thumb"></div><div style="min-width:0;flex:1"><div class="t"><span data-l="zh">界面草图 · 玻璃层级.png</span><span data-l="en">UI Draft · Glass Layers.png</span></div><div class="m"><span class="app a-figma mini"></span>Figma · 1440×960<span class="tm"><span data-l="zh">28 秒前</span><span data-l="en">28s ago</span></span></div></div></div></div>
+                    <div class="item" data-k="d"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">本周完成批量粘贴的拖拽排序，下周进入内测。</span><span data-l="en">Finished drag-to-reorder for batch paste; beta next week.</span></div><div class="m"><span class="app a-notes mini"></span><span data-l="zh">备忘录 · 21 字</span><span data-l="en">Notes · 55 chars</span><span class="tm"><span data-l="zh">12 秒前</span><span data-l="en">12s ago</span></span></div></div></div>
+                    <div class="item" data-k="e"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">会议改到下午 3 点，地点不变。</span><span data-l="en">Meeting moved to 3 PM, same room.</span></div><div class="m"><span class="app a-wechat mini"></span><span data-l="zh">微信 · 14 字</span><span data-l="en">WeChat · 32 chars</span><span class="tm"><span data-l="zh">2 分钟前</span><span data-l="en">2m ago</span></span></div></div></div>
+                  </div>
+                </div>
+                <div class="col-r">
+                  <div class="q-head">
+                    <div class="seg">
+                      <span><span data-l="zh">当前项</span><span data-l="en">Current</span></span>
+                      <span class="on"><span data-l="zh">拼接预览</span><span data-l="en">Compose</span> <b style="color:var(--accent)" id="qCount">0</b></span>
+                    </div>
+                    <span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                  </div>
+                  <div class="q-tools">
+                    <b><span data-l="zh">复制正序 ⇅</span><span data-l="en">Copy order ⇅</span></b>
+                    <span class="qstat" id="qStat"><span data-l="zh">0 项</span><span data-l="en">0 items</span></span>
+                  </div>
+                  <div class="queue" id="queue">
+                    <div class="q-empty" id="qEmpty">
+                      <span data-l="zh">按空格或点左侧圆圈<br>把条目加入队列</span>
+                      <span data-l="en">Press Space or click a circle<br>to add items to the queue</span>
+                    </div>
+                  </div>
+                  <div class="q-foot">
+                    <div class="opts">
+                      <span><span data-l="zh">纯文本</span><span data-l="en">Plain</span></span>
+                      <span><span data-l="zh">换行</span><span data-l="en">Newline</span></span>
+                    </div>
+                    <span class="paste-btn dim" id="pasteBtn"><span data-l="zh">按序拼装 ⏎</span><span data-l="en">Compose in order ⏎</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="toast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已按序写入剪贴板 · ⌘V 粘贴</span><span data-l="en">Copied in order · Press ⌘V to paste</span></div>
+              <div class="cursor" id="cursor"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
             </div>
           </div>
-
-          <div class="win notes">
-            <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div><span data-l="zh">备忘录</span><span data-l="en">Notes</span></div>
-            <div class="notes-body">
-              <h4><span data-l="zh">本周周报</span><span data-l="en">Weekly Update</span></h4>
-              <div class="date"><span data-l="zh">2026 年 11 月 30 日 21:58</span><span data-l="en">November 30, 2026 at 21:58</span></div>
-              <div class="pasted" id="pasted">
-                <div class="blk" data-k="d"><span data-l="zh">本周完成批量粘贴的拖拽排序，下周进入内测。</span><span data-l="en">Finished drag-to-reorder for batch paste; beta next week.</span></div>
-                <div class="blk" data-k="b"><code>let glassView = NSGlassEffectView(frame: bounds)</code></div>
-                <div class="blk" data-k="c"><div class="imgph"><i></i><div class="col"><i></i><i></i><i></i></div></div></div>
-              </div>
-              <div id="ghostLines"><div class="placeholder-line" style="width:82%"></div><div class="placeholder-line" style="width:64%"></div></div>
-            </div>
-          </div>
-
-          <div class="panel" id="panel">
-            <div class="col-l">
-              <div class="row-between">
-                <div class="search">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-                  <span data-l="zh">搜索历史、收藏与图片文字…</span><span data-l="en">Search history, collections &amp; text in images…</span>
-                </div>
-              </div>
-              <div class="row-between" style="margin-top:8px">
-                <div class="seg">
-                  <span>★ <span data-l="zh">收藏</span><span data-l="en">Saved</span></span>
-                  <span class="on"><span data-l="zh">历史</span><span data-l="en">History</span></span>
-                </div>
-                <div class="seg">
-                  <span class="on"><span data-l="zh">全部</span><span data-l="en">All</span></span>
-                  <span><span data-l="zh">文本</span><span data-l="en">Text</span></span>
-                  <span><span data-l="zh">图片</span><span data-l="en">Images</span></span>
-                </div>
-              </div>
-              <div class="list" id="list">
-                <div class="item" data-k="a"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">上海市徐汇区漕河泾开发区 9 号楼 A 座 1204 室</span><span data-l="en">Room 1204, Tower A, Building 9, Caohejing</span></div><div class="m"><span class="app a-mail mini"></span><span data-l="zh">邮件 · 22 字</span><span data-l="en">Mail · 44 chars</span><span class="tm"><span data-l="zh">1 小时前</span><span data-l="en">1h ago</span></span></div></div></div>
-                <div class="item" data-k="b"><div class="ring"><b></b></div><div><div class="t code">let glassView = NSGlassEffectView(frame: bounds)</div><div class="m"><span class="app a-xcode mini"></span><span data-l="zh">Xcode · 48 字</span><span data-l="en">Xcode · 48 chars</span><span class="tm"><span data-l="zh">4 分钟前</span><span data-l="en">4m ago</span></span></div></div></div>
-                <div class="item" data-k="c"><div class="ring"><b></b></div><div style="display:flex;gap:10px;align-items:center"><div class="thumb"></div><div style="min-width:0;flex:1"><div class="t"><span data-l="zh">界面草图 · 玻璃层级.png</span><span data-l="en">UI Draft · Glass Layers.png</span></div><div class="m"><span class="app a-figma mini"></span>Figma · 1440×960<span class="tm"><span data-l="zh">28 秒前</span><span data-l="en">28s ago</span></span></div></div></div></div>
-                <div class="item" data-k="d"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">本周完成批量粘贴的拖拽排序，下周进入内测。</span><span data-l="en">Finished drag-to-reorder for batch paste; beta next week.</span></div><div class="m"><span class="app a-notes mini"></span><span data-l="zh">备忘录 · 21 字</span><span data-l="en">Notes · 55 chars</span><span class="tm"><span data-l="zh">12 秒前</span><span data-l="en">12s ago</span></span></div></div></div>
-                <div class="item" data-k="e"><div class="ring"><b></b></div><div><div class="t"><span data-l="zh">会议改到下午 3 点，地点不变。</span><span data-l="en">Meeting moved to 3 PM, same room.</span></div><div class="m"><span class="app a-wechat mini"></span><span data-l="zh">微信 · 14 字</span><span data-l="en">WeChat · 32 chars</span><span class="tm"><span data-l="zh">2 分钟前</span><span data-l="en">2m ago</span></span></div></div></div>
-              </div>
-            </div>
-            <div class="col-r">
-              <div class="q-head">
-                <div class="seg">
-                  <span><span data-l="zh">当前项</span><span data-l="en">Current</span></span>
-                  <span class="on"><span data-l="zh">拼接预览</span><span data-l="en">Compose</span> <b style="color:var(--accent)" id="qCount">0</b></span>
-                </div>
-                <span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
-              </div>
-              <div class="q-tools">
-                <b><span data-l="zh">复制正序 ⇅</span><span data-l="en">Copy order ⇅</span></b>
-                <span class="qstat" id="qStat"><span data-l="zh">0 项</span><span data-l="en">0 items</span></span>
-              </div>
-              <div class="queue" id="queue">
-                <div class="q-empty" id="qEmpty">
-                  <span data-l="zh">按空格或点左侧圆圈<br>把条目加入队列</span>
-                  <span data-l="en">Press Space or click a circle<br>to add items to the queue</span>
-                </div>
-              </div>
-              <div class="q-foot">
-                <div class="opts">
-                  <span><span data-l="zh">纯文本</span><span data-l="en">Plain</span></span>
-                  <span><span data-l="zh">换行</span><span data-l="en">Newline</span></span>
-                </div>
-                <span class="paste-btn dim" id="pasteBtn"><span data-l="zh">按序拼装 ⏎</span><span data-l="en">Compose in order ⏎</span></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="toast" id="toast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已按序写入剪贴板 · ⌘V 粘贴</span><span data-l="en">Copied in order · Press ⌘V to paste</span></div>
-          <div class="cursor" id="cursor"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="caption" id="captionBatch">
+          <span data-step="0"><i></i><span data-l="zh">多选入队</span><span data-l="en">Pick items</span></span>
+          <span data-step="1"><i></i><span data-l="zh">拖拽调序</span><span data-l="en">Reorder</span></span>
+          <span data-step="2"><i></i><span data-l="zh">一键拼装，⌘V 粘贴</span><span data-l="en">Compose &amp; paste</span></span>
         </div>
       </div>
-    </div>
-    <div class="caption" id="caption">
-      <span data-step="0"><i></i><span data-l="zh">多选入队</span><span data-l="en">Pick items</span></span>
-      <span data-step="1"><i></i><span data-l="zh">拖拽调序</span><span data-l="en">Reorder</span></span>
-      <span data-step="2"><i></i><span data-l="zh">一键拼装，⌘V 粘贴</span><span data-l="en">Compose &amp; paste</span></span>
+
+      <!-- 场景 2：按文字搜图 -->
+      <div class="stage-panel" role="tabpanel" id="panel-ocr" aria-labelledby="tab-ocr" hidden="until-found">
+        <div class="stage-tilt">
+          <div class="stage-wrap" id="stageWrapOcr">
+            <div class="stage" id="stageOcr" aria-label="趁手剪贴板按文字搜图演示动画 / HandyClip search text in images demo" role="img">
+              <div class="menubar">
+                <b><span data-l="zh">备忘录</span><span data-l="en">Notes</span></b>
+                <span><span data-l="zh">文件</span><span data-l="en">File</span></span>
+                <span><span data-l="zh">编辑</span><span data-l="en">Edit</span></span>
+                <span><span data-l="zh">格式</span><span data-l="en">Format</span></span>
+                <span><span data-l="zh">显示</span><span data-l="en">View</span></span>
+                <span><span data-l="zh">窗口</span><span data-l="en">Window</span></span>
+                <span><span data-l="zh">帮助</span><span data-l="en">Help</span></span>
+                <div class="r">
+                  <img src="assets/handyclip-icon-256.png" alt="">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+                  <span><span data-l="zh">周一 21:58</span><span data-l="en">Mon 21:58</span></span>
+                </div>
+              </div>
+
+              <div class="win notes">
+                <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div><span data-l="zh">备忘录</span><span data-l="en">Notes</span></div>
+                <div class="notes-body">
+                  <h4><span data-l="zh">差旅报销 · 11 月</span><span data-l="en">Nov Travel Expense</span></h4>
+                  <div class="date"><span data-l="zh">2026 年 11 月 30 日 21:58</span><span data-l="en">November 30, 2026 at 21:58</span></div>
+                  <div style="font-size:13px;color:var(--muted);margin-bottom:12px">
+                    <span data-l="zh">附：杭州往返电子发票截图</span><span data-l="en">Attachment: Hangzhou trip invoice screenshot</span>
+                  </div>
+                  <div class="pasted" id="ocrPasted">
+                    <div class="blk" id="ocrPastedBlk">
+                      <div class="ocr-pasted-card">
+                        <div class="ocr-inv-top">
+                          <span class="ocr-inv-title"><span data-l="zh">电子普通发票</span><span data-l="en">ELECTRONIC INVOICE</span></span>
+                          <span class="ocr-inv-stamp"><span data-l="zh">电子发票</span><span data-l="en">PAID</span></span>
+                        </div>
+                        <div class="ocr-inv-row"><span class="k"><span data-l="zh">购方</span><span data-l="en">Buyer</span></span><span class="v"><span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Tech</span></span></div>
+                        <div class="ocr-inv-row"><span class="k"><span data-l="zh">发票号</span><span data-l="en">Invoice</span></span><span class="v">0451 2209 7731</span></div>
+                        <div class="ocr-inv-row"><span class="k"><span data-l="zh">价税合计</span><span data-l="en">Total</span></span><span class="v">¥ 1,280.00</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="ocrGhostLines"><div class="placeholder-line" style="width:76%"></div><div class="placeholder-line" style="width:54%"></div></div>
+                </div>
+              </div>
+
+              <div class="panel" id="ocrPanel">
+                <div class="col-l">
+                  <div class="ocr-search-box" id="ocrSearchBox">
+                    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    <div class="ocr-search-input">
+                      <span class="ocr-ph" id="ocrPlaceholder"><span data-l="zh">搜索历史、收藏与图片文字…</span><span data-l="en">Search history, collections &amp; text in images…</span></span>
+                      <span class="ocr-typed" id="ocrTypedZh" data-l="zh"></span>
+                      <span class="ocr-typed" id="ocrTypedEn" data-l="en"></span>
+                      <span class="ocr-caret" id="ocrCaret"></span>
+                    </div>
+                    <span class="ocr-clear" id="ocrClear">×</span>
+                  </div>
+                  <div class="row-between" style="margin-top:8px">
+                    <div class="seg">
+                      <span><span class="star-ico">★</span><span data-l="zh">收藏</span><span data-l="en">Saved</span></span>
+                      <span class="on"><span data-l="zh">历史</span><span data-l="en">History</span></span>
+                    </div>
+                    <div class="seg">
+                      <span class="on"><span data-l="zh">全部</span><span data-l="en">All</span></span>
+                      <span><span data-l="zh">文本</span><span data-l="en">Text</span></span>
+                      <span><span data-l="zh">图片</span><span data-l="en">Images</span></span>
+                    </div>
+                  </div>
+                  <div class="list" id="ocrList">
+                    <div class="item ocr-list-item" data-ocr="t1">
+                      <div class="ring"><b></b></div>
+                      <div>
+                        <div class="t"><span data-l="zh">上海市徐汇区漕河泾开发区 9 号楼 A 座 1204 室</span><span data-l="en">Room 1204, Tower A, Building 9, Caohejing</span></div>
+                        <div class="m"><span class="app a-mail mini"></span><span data-l="zh">邮件 · 22 字</span><span data-l="en">Mail · 44 chars</span><span class="tm"><span data-l="zh">1 小时前</span><span data-l="en">1h ago</span></span></div>
+                      </div>
+                    </div>
+                    <div class="item ocr-list-item" data-ocr="img1">
+                      <div class="ring"><b></b></div>
+                      <div style="display:flex;gap:10px;align-items:center">
+                        <div class="ocr-thumb"><i class="s"></i><i class="m"></i><i></i></div>
+                        <div style="min-width:0;flex:1">
+                          <div class="t"><span data-l="zh">界面草图 · 玻璃层级.png</span><span data-l="en">UI Draft · Glass Layers.png</span></div>
+                          <div class="m"><span class="app a-figma mini"></span>Figma · 1440×960<span class="tm"><span data-l="zh">28 秒前</span><span data-l="en">28s ago</span></span></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="item ocr-list-item" data-ocr="hit" id="ocrHitItem">
+                      <div class="ring"><b></b></div>
+                      <div style="min-width:0">
+                        <div style="display:flex;gap:10px;align-items:center">
+                          <div class="ocr-thumb is-inv"><span class="stamp-dot"></span><i class="s"></i><i class="hi"></i><i class="m"></i></div>
+                          <div style="min-width:0;flex:1">
+                            <div class="t"><span data-l="zh">电子发票_杭州差旅.png</span><span data-l="en">Invoice_Hangzhou.png</span></div>
+                            <div class="m"><span class="app a-hc mini"></span><span data-l="zh">截图 · 1280×840</span><span data-l="en">Screenshot · 1280×840</span><span class="tm"><span data-l="zh">2 小时前</span><span data-l="en">2h ago</span></span></div>
+                          </div>
+                        </div>
+                        <div class="ocr-hit-badge" id="ocrHitBadge">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2M16 20h2a2 2 0 0 0 2-2v-2"/><path d="M8 12h8"/></svg>
+                          <span data-l="zh">图内匹配：「发票号」0451 2209 7731</span>
+                          <span data-l="en">In image: "Invoice" 0451 2209 7731</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="item ocr-list-item" data-ocr="t2">
+                      <div class="ring"><b></b></div>
+                      <div>
+                        <div class="t code">let glassView = NSGlassEffectView(frame: bounds)</div>
+                        <div class="m"><span class="app a-xcode mini"></span><span data-l="zh">Xcode · 48 字</span><span data-l="en">Xcode · 48 chars</span><span class="tm"><span data-l="zh">4 分钟前</span><span data-l="en">4m ago</span></span></div>
+                      </div>
+                    </div>
+                    <div class="item ocr-list-item" data-ocr="img2">
+                      <div class="ring"><b></b></div>
+                      <div style="display:flex;gap:10px;align-items:center">
+                        <div class="ocr-thumb"><i class="m"></i><i class="s"></i><i class="m"></i></div>
+                        <div style="min-width:0;flex:1">
+                          <div class="t"><span data-l="zh">会议白板照片.jpg</span><span data-l="en">Whiteboard_Notes.jpg</span></div>
+                          <div class="m"><span class="app a-wechat mini"></span><span data-l="zh">微信 · 1920×1080</span><span data-l="en">WeChat · 1920×1080</span><span class="tm"><span data-l="zh">3 小时前</span><span data-l="en">3h ago</span></span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-r">
+                  <div class="q-head">
+                    <div class="seg">
+                      <span class="on"><span data-l="zh">当前项</span><span data-l="en">Current</span></span>
+                      <span><span data-l="zh">拼接预览</span><span data-l="en">Compose</span> <b style="color:var(--muted)">0</b></span>
+                    </div>
+                    <span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                  </div>
+
+                  <div class="ocr-preview-head" id="ocrPreviewHead">
+                    <span id="ocrPreviewSrc"><span data-l="zh">邮件 · 1 小时前</span><span data-l="en">Mail · 1h ago</span></span>
+                    <span class="pill-fmt" id="ocrPreviewFmt">TXT</span>
+                  </div>
+
+                  <div class="ocr-preview-pane">
+                    <div class="ocr-pane-state" id="ocrPreviewIdle">
+                      <div class="ocr-idle-card">
+                        <b><span data-l="zh">上海市徐汇区漕河泾开发区 9 号楼 A 座 1204 室</span><span data-l="en">Room 1204, Tower A, Building 9, Caohejing</span></b>
+                        <small><span data-l="zh">在左侧搜索框输入图片里的文字，直接搜出对应截图。</span><span data-l="en">Type text found inside any screenshot to filter and locate it.</span></small>
+                      </div>
+                      <div class="ocr-idle-meta">
+                        <div><span><span data-l="zh">格式</span><span data-l="en">Format</span></span><strong><span data-l="zh">纯文本</span><span data-l="en">Plain</span></strong></div>
+                        <div><span><span data-l="zh">字数</span><span data-l="en">Chars</span></span><strong><span data-l="zh">22 字</span><span data-l="en">44</span></strong></div>
+                        <div><span><span data-l="zh">行数</span><span data-l="en">Lines</span></span><strong><span data-l="zh">1 行</span><span data-l="en">1</span></strong></div>
+                      </div>
+                    </div>
+
+                    <div class="ocr-pane-state off" id="ocrPreviewHit">
+                      <div class="ocr-preview-img">
+                        <div class="ocr-scan-beam" id="ocrScanBeam"></div>
+                        <div class="ocr-inv-top">
+                          <span class="ocr-inv-title"><span data-l="zh">电子普通发票</span><span data-l="en">ELECTRONIC INVOICE</span></span>
+                          <span class="ocr-inv-stamp"><span data-l="zh">电子发票</span><span data-l="en">PAID</span></span>
+                        </div>
+                        <div class="ocr-inv-row"><span class="k"><span data-l="zh">购方</span><span data-l="en">Buyer</span></span><span class="v"><span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Tech</span></span></div>
+                        <div class="ocr-inv-row">
+                          <span class="k"><span class="ocr-img-mark" id="ocrImgMark"><span data-l="zh">发票号</span><span data-l="en">Invoice</span></span></span>
+                          <span class="v">0451 2209 7731</span>
+                        </div>
+                        <div class="ocr-inv-row"><span class="k"><span data-l="zh">价税合计</span><span data-l="en">Total</span></span><span class="v">¥ 1,280.00</span></div>
+                      </div>
+
+                      <div class="ocr-idle-meta">
+                        <div><span><span data-l="zh">格式</span><span data-l="en">Format</span></span><strong>PNG</strong></div>
+                        <div><span><span data-l="zh">分辨率</span><span data-l="en">Size</span></span><strong>1280×840</strong></div>
+                        <div><span><span data-l="zh">体积</span><span data-l="en">File</span></span><strong>248 KB</strong></div>
+                      </div>
+
+                      <div class="ocr-vision-box">
+                        <div class="ocr-vision-hd">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M4 16v2a2 2 0 0 0 2 2h2M16 20h2a2 2 0 0 0 2-2v-2"/><path d="M8 12h8"/></svg>
+                          <span data-l="zh">图内可搜文字（本地离线识别）</span>
+                          <span data-l="en">Searchable Image Text (Offline OCR)</span>
+                        </div>
+                        <div class="ocr-vision-txt">
+                          <span data-l="zh">电子普通发票 · <mark class="ocr-text-mark" id="ocrTextMarkZh">发票号</mark> 0451 2209 7731 · ¥1,280.00</span>
+                          <span data-l="en">Electronic Invoice · <mark class="ocr-text-mark" id="ocrTextMarkEn">Invoice</mark> 0451 2209 7731 · ¥1,280.00</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="pv-footer">
+                    <div class="pv-foot-row1">
+                      <span class="pv-act"><span data-l="zh">置顶</span><span data-l="en">Pin</span> <span class="kbd-mini">⌘T</span></span>
+                      <span class="pv-act"><span class="star-ic">★</span> <span data-l="zh">收藏</span><span data-l="en">Save</span> <span class="kbd-mini">⌘D</span></span>
+                    </div>
+                    <div class="pv-foot-row2">
+                      <span class="pv-queue">⊕ <span data-l="zh">加入队列</span><span data-l="en">Queue</span> <span class="kbd-mini"><span data-l="zh">空格</span><span data-l="en">Space</span></span></span>
+                      <span class="paste-btn" id="ocrPasteBtn"><span data-l="zh">粘贴此条 ⏎</span><span data-l="en">Paste ⏎</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="ocrToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已写入剪贴板 · ⌘V 粘贴图片</span><span data-l="en">Image copied · Press ⌘V to paste</span></div>
+              <div class="cursor" id="ocrCursor"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="caption" id="captionOcr">
+          <span data-step="0"><i></i><span data-l="zh">输入图内文字</span><span data-l="en">Type text in image</span></span>
+          <span data-step="1"><i></i><span data-l="zh">离线定位高亮</span><span data-l="en">Offline OCR match</span></span>
+          <span data-step="2"><i></i><span data-l="zh">一键粘贴原图</span><span data-l="en">Paste image in one click</span></span>
+        </div>
+      </div>
+
+      <!-- 场景 3：收藏分组 -->
+      <div class="stage-panel" role="tabpanel" id="panel-fav" aria-labelledby="tab-fav" hidden="until-found">
+        <div class="stage-tilt">
+          <div class="stage-wrap" id="stageWrapFav">
+            <div class="stage" id="stageFav" aria-label="趁手剪贴板收藏分组与开票税号演示动画 / HandyClip collections &amp; reusable billing info demo" role="img">
+              <div class="menubar">
+                <b><span data-l="zh">Safari 浏览器</span><span data-l="en">Safari</span></b>
+                <span><span data-l="zh">文件</span><span data-l="en">File</span></span>
+                <span><span data-l="zh">编辑</span><span data-l="en">Edit</span></span>
+                <span><span data-l="zh">显示</span><span data-l="en">View</span></span>
+                <span><span data-l="zh">历史</span><span data-l="en">History</span></span>
+                <span><span data-l="zh">窗口</span><span data-l="en">Window</span></span>
+                <span><span data-l="zh">帮助</span><span data-l="en">Help</span></span>
+                <div class="r">
+                  <img src="assets/handyclip-icon-256.png" alt="">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+                  <span><span data-l="zh">周一 21:58</span><span data-l="en">Mon 21:58</span></span>
+                </div>
+              </div>
+
+              <div class="win notes fav-form-win">
+                <div class="titlebar"><div class="lights"><i></i><i></i><i></i></div><span data-l="zh">电子发票申请</span><span data-l="en">E-Invoice Form</span></div>
+                <div class="notes-body">
+                  <div>
+                    <h4><span data-l="zh">申请开具电子发票</span><span data-l="en">Request E-Invoice</span></h4>
+                    <div class="date" style="margin-bottom:0"><span data-l="zh">常用公司开票资料 · 一键填入</span><span data-l="en">Reusable company billing details</span></div>
+                  </div>
+                  <div class="fav-field-grp">
+                    <div class="fav-field-lbl"><span data-l="zh">发票类型</span><span data-l="en">Invoice Type</span></div>
+                    <div class="fav-input-box"><span data-l="zh">增值税电子普通发票</span><span data-l="en">Electronic VAT Invoice</span></div>
+                  </div>
+                  <div class="fav-field-grp">
+                    <div class="fav-field-lbl">
+                      <span><span data-l="zh">抬头与纳税人识别号</span><span data-l="en">Company &amp; Tax ID</span></span>
+                      <span class="fav-filled-badge" id="favFilledBadge">✓ <span data-l="zh">已填入</span><span data-l="en">Filled</span></span>
+                    </div>
+                    <div class="fav-input-box target">
+                      <span class="fav-input-ph" id="favFormPlaceholder"><span data-l="zh">等待从「开票信息」收藏分组粘贴…</span><span data-l="en">Ready to paste from "Billing" group…</span></span>
+                      <div class="blk" id="favPastedBlk">
+                        <div class="fav-pasted-txt">
+                          <b><span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Technology Co., Ltd</span></b>
+                          <span><span data-l="zh">税号：91330100MA000088X</span><span data-l="en">Tax ID: 91330100MA000088X</span></span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="panel fav-panel" id="favPanel">
+                <!-- 左栏：收藏分组侧栏 -->
+                <aside class="fav-sidebar" id="favSidebar">
+                  <div class="sb-head"><span data-l="zh">收藏分组</span><span data-l="en">Collections</span></div>
+                  <div class="sb-list">
+                    <div class="sb-row on" data-group="all">
+                      <svg class="sb-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+                      <span><span data-l="zh">全部收藏</span><span data-l="en">All Saved</span></span>
+                      <span class="sb-cnt" id="favAllCount">4</span>
+                    </div>
+                    <div class="sb-row" data-group="code">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+                      <span><span data-l="zh">工作编码</span><span data-l="en">Work Codes</span></span>
+                      <span class="sb-cnt">2</span>
+                    </div>
+                    <div class="sb-row" data-group="cmd">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 3 2-3 2M12 14h4"/></svg>
+                      <span><span data-l="zh">常用命令</span><span data-l="en">Commands</span></span>
+                      <span class="sb-cnt">2</span>
+                    </div>
+                    <div class="sb-row is-hidden" data-group="billing" id="favNewGroupRow">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                      <span><span data-l="zh">开票信息</span><span data-l="en">Billing</span></span>
+                      <span class="sb-cnt">1</span>
+                    </div>
+                  </div>
+                  <div class="sb-foot">
+                    <div class="sb-new-btn">
+                      <span>+ <span data-l="zh">新建分组</span><span data-l="en">New Group</span></span>
+                      <span class="kbd-mini">⌘N</span>
+                    </div>
+                  </div>
+                </aside>
+
+                <!-- 中栏：条目列表 -->
+                <div class="col-l">
+                  <div class="row-between">
+                    <div class="search">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      <span data-l="zh">全局搜索历史、收藏与图片文字…</span><span data-l="en">Search history, collections &amp; text in images…</span>
+                    </div>
+                  </div>
+                  <div class="row-between" style="margin-top:8px">
+                    <div class="seg">
+                      <span id="favTabSaved"><span class="star-ico">★</span><span data-l="zh">收藏</span><span data-l="en">Saved</span></span>
+                      <span class="on" id="favTabHistory"><span data-l="zh">历史</span><span data-l="en">History</span></span>
+                    </div>
+                    <div class="seg">
+                      <span class="on"><span data-l="zh">全部</span><span data-l="en">All</span></span>
+                      <span><span data-l="zh">文本</span><span data-l="en">Text</span></span>
+                      <span><span data-l="zh">图片</span><span data-l="en">Images</span></span>
+                    </div>
+                  </div>
+                  <div class="list" id="favList">
+                    <div class="item fav-item focused-card" data-fav="tax" id="favTargetItem">
+                      <div class="ring"><b></b></div>
+                      <div style="min-width:0">
+                        <div class="fav-card-alias" id="favCardAlias"><span data-l="zh">公司开票税号</span><span data-l="en">Company Tax ID</span></div>
+                        <div class="t"><span data-l="zh">杭州熠序科技有限公司 · 税号 91330100MA000088X</span><span data-l="en">Hangzhou Yixu Tech · Tax ID 91330100MA000088X</span></div>
+                        <div class="m">
+                          <span class="app a-notes mini"></span><span data-l="zh">备忘录 · 36 字</span><span data-l="en">Notes · 52 chars</span>
+                          <span class="fav-grp-pill" id="favCardGroupBadge"><i>★</i> <span data-l="zh">开票信息</span><span data-l="en">Billing</span></span>
+                          <span class="tm" id="favCardTime"><span data-l="zh">刚刚</span><span data-l="en">Just now</span></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="item fav-item is-hidden" data-fav="saved-other">
+                      <div class="ring"><b></b></div>
+                      <div style="min-width:0">
+                        <div class="fav-card-alias on"><span data-l="zh">华东生产库配号</span><span data-l="en">East Prod DB Code</span></div>
+                        <div class="t code">PROD-EAST-8842-XK9</div>
+                        <div class="m">
+                          <span class="app a-safari mini"></span><span data-l="zh">运维平台 · 18 字</span><span data-l="en">Ops Console · 18 chars</span>
+                          <span class="fav-grp-pill"><i>★</i> <span data-l="zh">工作编码</span><span data-l="en">Work Codes</span></span>
+                          <span class="tm"><span data-l="zh">永久收藏</span><span data-l="en">Saved</span></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="item fav-item is-hidden" data-fav="saved-other">
+                      <div class="ring"><b></b></div>
+                      <div style="min-width:0">
+                        <div class="fav-card-alias on"><span data-l="zh">生产网关实时日志检索</span><span data-l="en">Prod Gateway Log Tail</span></div>
+                        <div class="t code">kubectl logs -n prod -l app=api-gateway</div>
+                        <div class="m">
+                          <span class="app a-term mini"></span><span data-l="zh">终端 · 40 字</span><span data-l="en">Terminal · 40 chars</span>
+                          <span class="fav-grp-pill"><i>★</i> <span data-l="zh">常用命令</span><span data-l="en">Commands</span></span>
+                          <span class="tm"><span data-l="zh">永久收藏</span><span data-l="en">Saved</span></span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="item fav-item" data-fav="hist-only">
+                      <div class="ring"><b></b></div>
+                      <div>
+                        <div class="t"><span data-l="zh">会议改到下午 3 点，地点不变。</span><span data-l="en">Meeting moved to 3 PM, same room.</span></div>
+                        <div class="m"><span class="app a-wechat mini"></span><span data-l="zh">微信 · 14 字</span><span data-l="en">WeChat · 32 chars</span><span class="tm"><span data-l="zh">2 分钟前</span><span data-l="en">2m ago</span></span></div>
+                      </div>
+                    </div>
+
+                    <div class="item fav-item" data-fav="hist-only">
+                      <div class="ring"><b></b></div>
+                      <div>
+                        <div class="t code">let glassView = NSGlassEffectView(frame: bounds)</div>
+                        <div class="m"><span class="app a-xcode mini"></span><span data-l="zh">Xcode · 48 字</span><span data-l="en">Xcode · 48 chars</span><span class="tm"><span data-l="zh">4 分钟前</span><span data-l="en">4m ago</span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- 右栏：当前项详情 + 别名 + 收藏到分组 Popover -->
+                <div class="col-r">
+                  <div class="q-head">
+                    <div class="seg">
+                      <span class="on"><span data-l="zh">当前项</span><span data-l="en">Current</span></span>
+                      <span><span data-l="zh">拼接预览</span><span data-l="en">Compose</span> <b style="color:var(--muted)">0</b></span>
+                    </div>
+                    <span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+                  </div>
+
+                  <div class="ocr-preview-head">
+                    <span><span data-l="zh">备忘录 · 刚刚</span><span data-l="en">Notes · Just now</span></span>
+                    <span class="pill-fmt">TXT</span>
+                  </div>
+
+                  <div class="fav-alias-bar" id="favAliasBar">
+                    <span class="fav-alias-chip"><i>★</i> <span data-l="zh">开票信息</span><span data-l="en">Billing</span></span>
+                    <div class="fav-alias-input" id="favAliasField">
+                      <span class="fav-alias-txt" id="favAliasTxt">
+                        <span data-l="zh" id="favAliasZh">添加备注名…</span>
+                        <span data-l="en" id="favAliasEn">Add alias…</span>
+                      </span>
+                      <svg class="fav-alias-ico" id="favAliasIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+                    </div>
+                  </div>
+
+                  <div style="flex:1;min-height:0;display:grid;gap:9px;align-content:start">
+                    <div class="fav-pv-card">
+                      <b><span data-l="zh">抬头：杭州熠序科技有限公司</span><span data-l="en">Company: Hangzhou Yixu Technology Co., Ltd</span></b>
+                      <div class="mono"><span data-l="zh">税号：91330100MA000088X</span><span data-l="en">Tax ID: 91330100MA000088X</span></div>
+                      <small><span data-l="zh">备注：普票 / 专票通用</span><span data-l="en">Note: Standard &amp; VAT invoice</span></small>
+                    </div>
+                    <div class="ocr-idle-meta">
+                      <div><span><span data-l="zh">格式</span><span data-l="en">Format</span></span><strong><span data-l="zh">纯文本</span><span data-l="en">Plain</span></strong></div>
+                      <div><span><span data-l="zh">字数</span><span data-l="en">Chars</span></span><strong><span data-l="zh">36 字</span><span data-l="en">52</span></strong></div>
+                      <div><span><span data-l="zh">行数</span><span data-l="en">Lines</span></span><strong><span data-l="zh">3 行</span><span data-l="en">3</span></strong></div>
+                    </div>
+                  </div>
+
+                  <div class="pv-footer">
+                    <div class="pv-foot-row1">
+                      <span class="pv-act"><span data-l="zh">置顶</span><span data-l="en">Pin</span> <span class="kbd-mini">⌘T</span></span>
+                      <span class="pv-act" id="favSaveBtn"><span class="star-ic">★</span> <span id="favSaveLbl"><span data-l="zh">收藏</span><span data-l="en">Save</span></span> <span class="kbd-mini">⌘D</span></span>
+                    </div>
+                    <div class="pv-foot-row2">
+                      <span class="pv-queue">⊕ <span data-l="zh">加入队列</span><span data-l="en">Queue</span> <span class="kbd-mini"><span data-l="zh">空格</span><span data-l="en">Space</span></span></span>
+                      <span class="paste-btn" id="favPasteBtn"><span data-l="zh">粘贴此条 ⏎</span><span data-l="en">Paste ⏎</span></span>
+                    </div>
+                  </div>
+
+                  <!-- 真实 App「收藏到分组」Popover -->
+                  <div class="fav-popover" id="favPopover">
+                    <div class="fav-pop-hd"><span data-l="zh">收藏到分组</span><span data-l="en">Save to Group</span></div>
+                    <div class="fav-pop-field" id="favPopField">
+                      <svg id="favPopIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      <span class="fav-pop-ph" id="favPopPh"><span data-l="zh">筛选或新建分组…</span><span data-l="en">Filter or create group…</span></span>
+                      <span class="ocr-typed" id="favPopTypedZh" data-l="zh"></span>
+                      <span class="ocr-typed" id="favPopTypedEn" data-l="en"></span>
+                      <span class="ocr-caret on"></span>
+                    </div>
+                    <div class="fav-pop-list">
+                      <div class="fav-pop-row fav-pop-existing">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+                        <span><span data-l="zh">工作编码</span><span data-l="en">Work Codes</span></span>
+                        <span class="cnt">2</span>
+                      </div>
+                      <div class="fav-pop-row fav-pop-existing">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m7 10 3 2-3 2M12 14h4"/></svg>
+                        <span><span data-l="zh">常用命令</span><span data-l="en">Commands</span></span>
+                        <span class="cnt">2</span>
+                      </div>
+                      <div class="fav-pop-row create is-hidden" id="favPopCreateRow">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm4 11h-3v3a1 1 0 0 1-2 0v-3H8a1 1 0 0 1 0-2h3V8a1 1 0 0 1 2 0v3h3a1 1 0 0 1 0 2z"/></svg>
+                        <span data-l="zh">新建「<b id="favPopNewZh">开票信息</b>」并收藏</span>
+                        <span data-l="en">Create "<b id="favPopNewEn">Billing</b>" &amp; Save</span>
+                        <span class="fav-pop-ret">⏎</span>
+                      </div>
+                    </div>
+                    <div class="fav-pop-ft"><span data-l="zh">↑↓ 选择 · 输入筛选或新建 · ⏎ 确认 · ⎋ 取消</span><span data-l="en">↑↓ Select · Type to filter/new · ⏎ Confirm · ⎋ Esc</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="favToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已从「开票信息」粘贴 · 永久收藏不随历史清理</span><span data-l="en">Pasted from "Billing" · Saved clips never expire</span></div>
+              <div class="cursor" id="favCursor"><span class="ripple"></span><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+            </div>
+          </div>
+        </div>
+        <div class="caption" id="captionFav">
+          <span data-step="0"><i></i><span data-l="zh">复制后一键建组收藏</span><span data-l="en">Save &amp; create group</span></span>
+          <span data-step="1"><i></i><span data-l="zh">加备注名，进侧栏分组</span><span data-l="en">Add alias &amp; browse group</span></span>
+          <span data-step="2"><i></i><span data-l="zh">下次开票直接粘贴</span><span data-l="en">Paste anytime, kept forever</span></span>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -867,108 +1550,558 @@ const runStats = () => privBox.querySelectorAll('.num[data-to]').forEach(countUp
 privBox.addEventListener('reveal', runStats, {once:true});
 if (privBox.classList.contains('in')) runStats();
 
-/* 舞台缩放 + 指针倾斜（弹簧插值） */
-const wrapEl = document.getElementById('stageWrap'), stage = document.getElementById('stage');
-let S = 1;
-new ResizeObserver(([e]) => { S = e.contentRect.width / 1000; stage.style.setProperty('--s', S); }).observe(wrapEl);
-if (!reduce && matchMedia('(pointer:fine)').matches) {
+/* 舞台缩放 + 指针倾斜（弹簧插值） + 双场景演示切换 */
+const $ = id => document.getElementById(id);
+const panelsRoot = document.querySelector(".stage-panels");
+const stageConfigs = {
+  batch: { tab: $("tab-batch"), panel: $("panel-batch"), wrap: $("stageWrapBatch"), stage: $("stageBatch") },
+  ocr:   { tab: $("tab-ocr"),   panel: $("panel-ocr"),   wrap: $("stageWrapOcr"),   stage: $("stageOcr") },
+  fav:   { tab: $("tab-fav"),   panel: $("panel-fav"),   wrap: $("stageWrapFav"),   stage: $("stageFav") }
+};
+function syncScale(cfg){
+  const w = cfg.wrap.getBoundingClientRect().width;
+  if (w > 0) cfg.stage.style.setProperty("--s", w / 1000);
+}
+Object.values(stageConfigs).forEach(cfg => {
+  new ResizeObserver(([e]) => { if (e.contentRect.width > 0) cfg.stage.style.setProperty("--s", e.contentRect.width / 1000); }).observe(cfg.wrap);
+  syncScale(cfg);
+});
+
+let activeScene = "batch";
+if (!reduce && matchMedia("(pointer:fine)").matches) {
   let tx=0, ty=0, x=0, y=0, vx=0, vy=0;
-  const tilt = document.querySelector('.stage-tilt');
-  tilt.addEventListener('pointermove', e => { const r = tilt.getBoundingClientRect(); tx = ((e.clientX-r.left)/r.width - .5); ty = ((e.clientY-r.top)/r.height - .5); });
-  tilt.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  document.querySelectorAll(".stage-tilt").forEach(tilt => {
+    tilt.addEventListener("pointermove", e => { const r = tilt.getBoundingClientRect(); tx = ((e.clientX-r.left)/r.width - .5); ty = ((e.clientY-r.top)/r.height - .5); });
+    tilt.addEventListener("pointerleave", () => { tx = 0; ty = 0; });
+  });
   (function loop(){
     vx = (vx + (tx - x) * .06) * .82; vy = (vy + (ty - y) * .06) * .82; x += vx; y += vy;
-    wrapEl.style.transform = `rotateY(${x*5}deg) rotateX(${-y*4}deg)`;
+    stageConfigs[activeScene].wrap.style.transform = `rotateY(${x*5}deg) rotateX(${-y*4}deg)`;
     requestAnimationFrame(loop);
   })();
 }
 
-/* 主演示时间线 */
-const $ = id => document.getElementById(id);
-const cursor = $('cursor'), panel = $('panel'), queue = $('queue'), qEmpty = $('qEmpty'), pasteBtn = $('pasteBtn');
-const caption = [...document.querySelectorAll('#caption > span')];
-const data = {
-  b:{t:['let glassView = NSGlassEffectView(…','let glassView = NSGlassEffectView(…'], s:['Xcode · 48 字','Xcode · 48 chars'], len:[48,48]},
-  c:{t:['界面草图 · 玻璃层级.png','UI Draft · Glass Layers.png'], s:['Figma · 1 张图','Figma · 1 image'], img:1},
-  d:{t:['本周完成批量粘贴的拖拽排序…','Finished drag-to-reorder for batch…'], s:['备忘录 · 21 字','Notes · 55 chars'], len:[21,55]},
+/* 可暂停、可切屏中断的时间线调度 */
+let visible = false, paused = false, runToken = 0, wakeResolvers = [];
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (visible && !paused) flushWake();
+}, { threshold: .2 }).observe(panelsRoot);
+
+function flushWake(){
+  const list = wakeResolvers.splice(0);
+  list.forEach(r => r());
+}
+function waitPlayable(token){
+  if (token !== runToken) return Promise.resolve(false);
+  if (visible && !paused) return Promise.resolve(true);
+  return new Promise(r => wakeResolvers.push(() => r(token === runToken)));
+}
+async function sleep(ms, token){
+  await new Promise(r => setTimeout(r, ms));
+  return waitPlayable(token);
+}
+function pos(el, root){
+  let x=0, y=0;
+  for (let n=el; n && n!==root; n=n.offsetParent){ x+=n.offsetLeft; y+=n.offsetTop; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+function moveCursor(cur, el, root, ox=.5, oy=.5){
+  const p = pos(el, root);
+  cur.style.transform = `translate(${p.x + p.w*ox}px, ${p.y + p.h*oy}px)`;
+}
+async function clickCursor(cur, token){
+  cur.classList.remove("click"); void cur.offsetWidth; cur.classList.add("click");
+  const ok = await sleep(180, token);
+  cur.classList.remove("click");
+  return ok;
+}
+
+/* ---------- 场景 1：批量拼接调序 ---------- */
+const stageBatch = $("stageBatch");
+const cursor = $("cursor"), panel = $("panel"), queue = $("queue"), qEmpty = $("qEmpty"), pasteBtn = $("pasteBtn");
+const captionBatch = [...document.querySelectorAll("#captionBatch > span")];
+const batchData = {
+  b:{t:["let glassView = NSGlassEffectView(…","let glassView = NSGlassEffectView(…"], s:["Xcode · 48 字","Xcode · 48 chars"], len:[48,48]},
+  c:{t:["界面草图 · 玻璃层级.png","UI Draft · Glass Layers.png"], s:["Figma · 1 张图","Figma · 1 image"], img:1},
+  d:{t:["本周完成批量粘贴的拖拽排序…","Finished drag-to-reorder for batch…"], s:["备忘录 · 21 字","Notes · 55 chars"], len:[21,55]},
 };
-let visible = false, gate = null;
-new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && gate) { gate(); gate = null; } }, {threshold:.25}).observe(wrapEl);
-const wait = () => visible ? Promise.resolve() : new Promise(r => gate = r);
-const sleep = ms => new Promise(r => setTimeout(r, ms)).then(wait);
-function pos(el){ let x=0, y=0; for (let n=el; n && n!==stage; n=n.offsetParent){ x+=n.offsetLeft; y+=n.offsetTop; } return {x, y, w:el.offsetWidth, h:el.offsetHeight}; }
-function moveTo(el, ox=.5, oy=.5){ const p = pos(el); cursor.style.transform = `translate(${p.x + p.w*ox}px, ${p.y + p.h*oy}px)`; }
-async function click(){ cursor.classList.remove('click'); void cursor.offsetWidth; cursor.classList.add('click'); await sleep(180); cursor.classList.remove('click'); }
-const setStep = i => caption.forEach((c,k) => c.classList.toggle('on', k===i));
-const item = k => document.querySelector(`.item[data-k="${k}"]`);
+const setBatchStep = i => captionBatch.forEach((c,k) => c.classList.toggle("on", k===i));
+const batchItem = k => stageBatch.querySelector(`.item[data-k="${k}"]`);
 let order = [];
-function renderStats(){
-  $('qCount').textContent = order.length;
-  const zhLen = order.reduce((s,k) => s + (data[k].len ? data[k].len[0] : 0), 0);
-  const enLen = order.reduce((s,k) => s + (data[k].len ? data[k].len[1] : 0), 0);
-  const img = order.filter(k => data[k].img).length;
-  const zh = order.length ? `${order.length} 项 · ${zhLen} 字${img ? ' · '+img+' 图' : ''}` : '0 项';
-  const en = order.length ? `${order.length} items · ${enLen} chars${img ? ' · '+img+(img>1?' images':' image') : ''}` : '0 items';
-  $('qStat').innerHTML = bi(zh, en);
+function renderBatchStats(){
+  $("qCount").textContent = order.length;
+  const zhLen = order.reduce((s,k) => s + (batchData[k].len ? batchData[k].len[0] : 0), 0);
+  const enLen = order.reduce((s,k) => s + (batchData[k].len ? batchData[k].len[1] : 0), 0);
+  const img = order.filter(k => batchData[k].img).length;
+  const zh = order.length ? `${order.length} 项 · ${zhLen} 字${img ? " · "+img+" 图" : ""}` : "0 项";
+  const en = order.length ? `${order.length} items · ${enLen} chars${img ? " · "+img+(img>1?" images":" image") : ""}` : "0 items";
+  $("qStat").innerHTML = bi(zh, en);
   qEmpty.style.opacity = order.length ? 0 : 1;
-  pasteBtn.classList.toggle('dim', order.length < 2);
-  order.forEach((k,i) => { item(k).querySelector('.ring b').textContent = i+1; });
-  [...queue.querySelectorAll('.q-row')].forEach((r,i) => r.querySelector('.n').textContent = i+1);
+  pasteBtn.classList.toggle("dim", order.length < 2);
+  order.forEach((k,i) => { batchItem(k).querySelector(".ring b").textContent = i+1; });
+  [...queue.querySelectorAll(".q-row")].forEach((r,i) => r.querySelector(".n").textContent = i+1);
 }
-function addRow(k){
-  const r = document.createElement('div'); r.className = 'q-row enter'; r.dataset.k = k;
-  r.innerHTML = `<span class="grip"></span><span class="n"></span><div><div class="t">${bi(data[k].t[0],data[k].t[1])}</div><div class="s">${bi(data[k].s[0],data[k].s[1])}</div></div>`;
-  queue.appendChild(r); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove('enter')));
+function addBatchRow(k){
+  const r = document.createElement("div"); r.className = "q-row enter"; r.dataset.k = k;
+  r.innerHTML = `<span class="grip"></span><span class="n"></span><div><div class="t">${bi(batchData[k].t[0],batchData[k].t[1])}</div><div class="s">${bi(batchData[k].s[0],batchData[k].s[1])}</div></div>`;
+  queue.appendChild(r); requestAnimationFrame(() => requestAnimationFrame(() => r.classList.remove("enter")));
 }
-function reset(){
-  order = []; queue.querySelectorAll('.q-row').forEach(r => r.remove());
-  document.querySelectorAll('.item').forEach(i => i.classList.remove('picked'));
-  document.querySelectorAll('.blk').forEach(b => b.classList.remove('on','flash'));
-  $('ghostLines').style.opacity = 1; panel.classList.remove('hide'); $('toast').classList.remove('on');
-  renderStats();
+function resetBatch(){
+  order = []; queue.querySelectorAll(".q-row").forEach(r => r.remove());
+  stageBatch.querySelectorAll(".item").forEach(i => i.classList.remove("picked","press"));
+  stageBatch.querySelectorAll(".blk").forEach(b => b.classList.remove("on","flash"));
+  $("ghostLines").style.opacity = 1; panel.classList.remove("hide"); $("toast").classList.remove("on");
+  pasteBtn.classList.remove("press");
+  renderBatchStats();
 }
-function finalState(){
-  ['d','b','c'].forEach(k => { order.push(k); item(k).classList.add('picked'); addRow(k); }); renderStats(); setStep(2);
+function batchFinalState(){
+  resetBatch();
+  ["d","b","c"].forEach(k => { order.push(k); batchItem(k).classList.add("picked"); addBatchRow(k); });
+  renderBatchStats(); setBatchStep(2);
+  panel.classList.add("hide"); $("ghostLines").style.opacity = 0;
+  stageBatch.querySelectorAll(".blk").forEach(b => b.classList.add("on"));
+  $("toast").classList.add("on");
 }
-async function run(){
-  cursor.style.transform = 'translate(980px, 560px)';
-  while (true){
-    reset(); setStep(0);
-    await sleep(900);
-    for (const k of ['d','c','b']){
-      moveTo(item(k).querySelector('.ring')); await sleep(800);
-      item(k).classList.add('press'); await click(); item(k).classList.remove('press');
-      item(k).classList.add('picked'); order.push(k); addRow(k); renderStats();
-      await sleep(450);
+async function runBatch(token){
+  cursor.style.transform = "translate(980px, 560px)";
+  while (token === runToken){
+    resetBatch(); setBatchStep(0);
+    if (!await sleep(800, token)) return;
+    for (const k of ["d","c","b"]){
+      moveCursor(cursor, batchItem(k).querySelector(".ring"), stageBatch);
+      if (!await sleep(750, token)) return;
+      batchItem(k).classList.add("press");
+      if (!await clickCursor(cursor, token)) return;
+      batchItem(k).classList.remove("press");
+      batchItem(k).classList.add("picked"); order.push(k); addBatchRow(k); renderBatchStats();
+      if (!await sleep(420, token)) return;
     }
-    setStep(1); await sleep(500);
-    const rows = [...queue.querySelectorAll('.q-row')], r2 = rows[1], r3 = rows[2];
-    moveTo(r3.querySelector('.grip')); await sleep(800);
-    await click(); r3.classList.add('lift'); await sleep(250);
+    setBatchStep(1); if (!await sleep(480, token)) return;
+    const rows = [...queue.querySelectorAll(".q-row")], r2 = rows[1], r3 = rows[2];
+    moveCursor(cursor, r3.querySelector(".grip"), stageBatch); if (!await sleep(750, token)) return;
+    if (!await clickCursor(cursor, token)) return;
+    r3.classList.add("lift"); if (!await sleep(240, token)) return;
     const h = r3.offsetTop - r2.offsetTop;
     r3.style.transform = `translateY(${-h}px) scale(1.02)`; r2.style.transform = `translateY(${h}px)`;
-    const gp = pos(r3.querySelector('.grip')); cursor.style.transform = `translate(${gp.x+5}px, ${gp.y+5-h}px)`;
-    await sleep(800);
-    r3.classList.remove('lift');
-    [r2,r3].forEach(r => { r.style.transition = 'none'; r.style.transform = ''; });
+    const gp = pos(r3.querySelector(".grip"), stageBatch); cursor.style.transform = `translate(${gp.x+5}px, ${gp.y+5-h}px)`;
+    if (!await sleep(760, token)) return;
+    r3.classList.remove("lift");
+    [r2,r3].forEach(r => { r.style.transition = "none"; r.style.transform = ""; });
     queue.insertBefore(r3, r2); void queue.offsetWidth;
-    [r2,r3].forEach(r => r.style.transition = '');
-    order = ['d','b','c']; renderStats();
-    await sleep(700);
-    setStep(2);
-    moveTo(pasteBtn, .45, .55); await sleep(850);
-    pasteBtn.classList.add('press'); await click(); await sleep(120); pasteBtn.classList.remove('press');
-    await sleep(200);
-    panel.classList.add('hide'); cursor.style.transform = 'translate(300px, 330px)';
-    await sleep(350); $('ghostLines').style.opacity = 0;
-    for (const b of document.querySelectorAll('.blk')){ b.classList.add('on','flash'); await sleep(260); b.classList.remove('flash'); }
-    $('toast').classList.add('on');
-    await sleep(2600);
-    $('toast').classList.remove('on'); document.querySelectorAll('.blk').forEach(b => b.classList.remove('on'));
-    await sleep(500);
+    [r2,r3].forEach(r => r.style.transition = "");
+    order = ["d","b","c"]; renderBatchStats();
+    if (!await sleep(680, token)) return;
+    setBatchStep(2);
+    moveCursor(cursor, pasteBtn, stageBatch, .45, .55); if (!await sleep(800, token)) return;
+    pasteBtn.classList.add("press"); if (!await clickCursor(cursor, token)) return;
+    if (!await sleep(120, token)) return;
+    pasteBtn.classList.remove("press");
+    if (!await sleep(200, token)) return;
+    panel.classList.add("hide"); cursor.style.transform = "translate(300px, 330px)";
+    if (!await sleep(340, token)) return;
+    $("ghostLines").style.opacity = 0;
+    for (const b of stageBatch.querySelectorAll(".blk")){
+      b.classList.add("on","flash");
+      if (!await sleep(250, token)) return;
+      b.classList.remove("flash");
+    }
+    $("toast").classList.add("on");
+    if (!await sleep(2500, token)) return;
+    $("toast").classList.remove("on"); stageBatch.querySelectorAll(".blk").forEach(b => b.classList.remove("on"));
+    if (!await sleep(480, token)) return;
   }
 }
-reduce ? finalState() : run();
-</script>
+
+/* ---------- 场景 2：按文字搜图 ---------- */
+const stageOcr = $("stageOcr");
+const ocrCursor = $("ocrCursor"), ocrPanel = $("ocrPanel"), ocrSearchBox = $("ocrSearchBox");
+const ocrPlaceholder = $("ocrPlaceholder"), ocrTypedZh = $("ocrTypedZh"), ocrTypedEn = $("ocrTypedEn");
+const ocrCaret = $("ocrCaret"), ocrClear = $("ocrClear"), ocrHitItem = $("ocrHitItem"), ocrHitBadge = $("ocrHitBadge");
+const ocrPreviewIdle = $("ocrPreviewIdle"), ocrPreviewHit = $("ocrPreviewHit"), ocrPreviewSrc = $("ocrPreviewSrc"), ocrPreviewFmt = $("ocrPreviewFmt");
+const ocrScanBeam = $("ocrScanBeam"), ocrImgMark = $("ocrImgMark"), ocrTextMarkZh = $("ocrTextMarkZh"), ocrTextMarkEn = $("ocrTextMarkEn");
+const ocrPasteBtn = $("ocrPasteBtn"), ocrPastedBlk = $("ocrPastedBlk"), ocrGhostLines = $("ocrGhostLines"), ocrToast = $("ocrToast");
+const captionOcr = [...document.querySelectorAll("#captionOcr > span")];
+const ocrOtherItems = [...stageOcr.querySelectorAll(".ocr-list-item:not(#ocrHitItem)")];
+
+const setOcrStep = i => captionOcr.forEach((c,k) => c.classList.toggle("on", k===i));
+function setOcrQuery(zh, en){
+  ocrTypedZh.textContent = zh;
+  ocrTypedEn.textContent = en;
+}
+function setOcrPane(isHit){
+  ocrPreviewIdle.classList.toggle("off", isHit);
+  ocrPreviewHit.classList.toggle("off", !isHit);
+  ocrPreviewSrc.innerHTML = isHit ? bi("截图 · 2 小时前", "Screenshot · 2h ago") : bi("邮件 · 1 小时前", "Mail · 1h ago");
+  ocrPreviewFmt.textContent = isHit ? "PNG" : "TXT";
+}
+function resetOcr(){
+  ocrPanel.classList.remove("hide");
+  ocrSearchBox.classList.remove("focused");
+  ocrPlaceholder.classList.remove("hide");
+  setOcrQuery("", "");
+  ocrCaret.classList.remove("on");
+  ocrClear.classList.remove("on");
+  ocrOtherItems.forEach(el => el.classList.remove("is-fading","is-hidden"));
+  ocrHitItem.classList.remove("picked","focused-card","press","ocr-rise");
+  ocrHitBadge.classList.remove("on");
+  setOcrPane(false);
+  ocrScanBeam.classList.remove("scanning");
+  [ocrImgMark, ocrTextMarkZh, ocrTextMarkEn].forEach(el => el.classList.remove("lit"));
+  ocrPasteBtn.classList.remove("press");
+  ocrPastedBlk.classList.remove("on","flash");
+  ocrGhostLines.style.opacity = 1;
+  ocrToast.classList.remove("on");
+}
+function ocrFinalState(){
+  resetOcr();
+  ocrSearchBox.classList.add("focused");
+  ocrPlaceholder.classList.add("hide");
+  setOcrQuery("发票号", "Invoice");
+  ocrClear.classList.add("on");
+  ocrOtherItems.forEach(el => el.classList.add("is-hidden"));
+  ocrHitItem.classList.add("focused-card");
+  ocrHitBadge.classList.add("on");
+  setOcrPane(true);
+  [ocrImgMark, ocrTextMarkZh, ocrTextMarkEn].forEach(el => el.classList.add("lit"));
+  ocrPanel.classList.add("hide");
+  ocrGhostLines.style.opacity = 0;
+  ocrPastedBlk.classList.add("on");
+  ocrToast.classList.add("on");
+  setOcrStep(2);
+}
+async function runOcr(token){
+  ocrCursor.style.transform = "translate(960px, 550px)";
+  while (token === runToken){
+    resetOcr(); setOcrStep(0);
+    if (!await sleep(750, token)) return;
+    moveCursor(ocrCursor, ocrSearchBox, stageOcr, .42, .55);
+    if (!await sleep(700, token)) return;
+    if (!await clickCursor(ocrCursor, token)) return;
+    ocrSearchBox.classList.add("focused");
+    ocrPlaceholder.classList.add("hide");
+    ocrCaret.classList.add("on");
+    if (!await sleep(220, token)) return;
+
+    const beats = [["发","In"],["发票","Invoi"],["发票号","Invoice"]];
+    for (const [zh, en] of beats){
+      setOcrQuery(zh, en);
+      if (!await sleep(240, token)) return;
+    }
+    ocrClear.classList.add("on");
+    if (!await sleep(220, token)) return;
+
+    ocrOtherItems.forEach(el => el.classList.add("is-fading"));
+    if (!await sleep(220, token)) return;
+    ocrOtherItems.forEach(el => el.classList.add("is-hidden"));
+    ocrHitItem.classList.add("ocr-rise");
+    ocrHitBadge.classList.add("on");
+    if (!await sleep(500, token)) return;
+
+    setOcrStep(1);
+    moveCursor(ocrCursor, ocrHitItem, stageOcr, .52, .52);
+    if (!await sleep(700, token)) return;
+    ocrHitItem.classList.add("press");
+    if (!await clickCursor(ocrCursor, token)) return;
+    ocrHitItem.classList.remove("press");
+    ocrHitItem.classList.add("focused-card");
+    setOcrPane(true);
+    ocrScanBeam.classList.remove("scanning"); void ocrScanBeam.offsetWidth; ocrScanBeam.classList.add("scanning");
+    if (!await sleep(460, token)) return;
+    [ocrImgMark, ocrTextMarkZh, ocrTextMarkEn].forEach(el => el.classList.add("lit"));
+    if (!await sleep(980, token)) return;
+
+    setOcrStep(2);
+    moveCursor(ocrCursor, ocrPasteBtn, stageOcr, .5, .55);
+    if (!await sleep(760, token)) return;
+    ocrPasteBtn.classList.add("press");
+    if (!await clickCursor(ocrCursor, token)) return;
+    if (!await sleep(120, token)) return;
+    ocrPasteBtn.classList.remove("press");
+    if (!await sleep(180, token)) return;
+
+    ocrPanel.classList.add("hide");
+    ocrCursor.style.transform = "translate(270px, 300px)";
+    if (!await sleep(340, token)) return;
+    ocrGhostLines.style.opacity = 0;
+    ocrPastedBlk.classList.add("on","flash");
+    if (!await sleep(320, token)) return;
+    ocrPastedBlk.classList.remove("flash");
+    ocrToast.classList.add("on");
+    if (!await sleep(2600, token)) return;
+
+    ocrToast.classList.remove("on");
+    ocrPastedBlk.classList.remove("on");
+    if (!await sleep(500, token)) return;
+  }
+}
+
+/* ---------- 场景 3：收藏分组 ---------- */
+const stageFav = $("stageFav");
+const favCursor = $("favCursor"), favPanel = $("favPanel"), favSaveBtn = $("favSaveBtn"), favSaveLbl = $("favSaveLbl");
+const favPopover = $("favPopover"), favPopField = $("favPopField"), favPopIco = $("favPopIco"), favPopPh = $("favPopPh");
+const favPopTypedZh = $("favPopTypedZh"), favPopTypedEn = $("favPopTypedEn"), favPopCreateRow = $("favPopCreateRow");
+const favPopNewZh = $("favPopNewZh"), favPopNewEn = $("favPopNewEn");
+const favPopExisting = [...stageFav.querySelectorAll(".fav-pop-existing")];
+const favAliasBar = $("favAliasBar"), favAliasField = $("favAliasField"), favAliasZh = $("favAliasZh"), favAliasEn = $("favAliasEn"), favAliasIco = $("favAliasIco");
+const favTabSaved = $("favTabSaved"), favTabHistory = $("favTabHistory");
+const favTargetItem = $("favTargetItem"), favCardAlias = $("favCardAlias"), favCardGroupBadge = $("favCardGroupBadge"), favCardTime = $("favCardTime");
+const favHistItems = [...stageFav.querySelectorAll('.fav-item[data-fav="hist-only"]')];
+const favSavedOtherItems = [...stageFav.querySelectorAll('.fav-item[data-fav="saved-other"]')];
+const favAllCount = $("favAllCount"), favNewGroupRow = $("favNewGroupRow");
+const favSbRows = [...stageFav.querySelectorAll(".sb-row")];
+const favPasteBtn = $("favPasteBtn"), favFormPlaceholder = $("favFormPlaceholder"), favPastedBlk = $("favPastedBlk"), favFilledBadge = $("favFilledBadge"), favToast = $("favToast");
+const captionFav = [...document.querySelectorAll("#captionFav > span")];
+
+const setFavStep = i => captionFav.forEach((c,k) => c.classList.toggle("on", k===i));
+function setFavPopQuery(zh, en){
+  favPopTypedZh.textContent = zh; favPopTypedEn.textContent = en;
+  favPopNewZh.textContent = zh; favPopNewEn.textContent = en;
+  const has = zh.length > 0 || en.length > 0;
+  favPopPh.classList.toggle("hide", has);
+  favPopField.classList.toggle("creating", has);
+  favPopIco.innerHTML = has
+    ? "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" opacity=\".18\"/><path d=\"M12 8v8M8 12h8\"/>"
+    : "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>";
+  favPopExisting.forEach(r => r.classList.toggle("is-hidden", has));
+  favPopCreateRow.classList.toggle("is-hidden", !has);
+}
+function setFavAliasText(zh, en){
+  favAliasZh.textContent = zh;
+  favAliasEn.textContent = en;
+}
+function resetFav(){
+  favPanel.classList.remove("hide","with-sidebar");
+  favTabHistory.classList.add("on"); favTabSaved.classList.remove("on");
+  favSaveBtn.classList.remove("is-saved","press");
+  favSaveLbl.innerHTML = bi("收藏","Save");
+  favPopover.classList.remove("open");
+  favPopCreateRow.classList.remove("press");
+  setFavPopQuery("","");
+  favAliasBar.classList.remove("on");
+  favAliasField.classList.remove("editing","done");
+  setFavAliasText("添加备注名…","Add alias…");
+  favAliasIco.innerHTML = "<path d=\"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>";
+  favTargetItem.classList.add("focused-card");
+  favCardAlias.classList.remove("on");
+  favCardGroupBadge.classList.remove("on");
+  favCardTime.innerHTML = bi("刚刚","Just now");
+  favHistItems.forEach(el => el.classList.remove("is-hidden"));
+  favSavedOtherItems.forEach(el => el.classList.add("is-hidden"));
+  favAllCount.textContent = "4";
+  favNewGroupRow.classList.add("is-hidden"); favNewGroupRow.classList.remove("sb-enter","on","press");
+  favSbRows.forEach(r => r.classList.toggle("on", r.dataset.group === "all"));
+  favPasteBtn.classList.remove("press");
+  favFormPlaceholder.classList.remove("hide");
+  favPastedBlk.classList.remove("on","flash");
+  favFilledBadge.classList.remove("on");
+  favToast.classList.remove("on");
+}
+function favFinalState(){
+  resetFav();
+  favSaveBtn.classList.add("is-saved");
+  favSaveLbl.innerHTML = bi("已收藏","Saved");
+  favAliasBar.classList.add("on");
+  favAliasField.classList.add("done");
+  setFavAliasText("公司开票税号","Company Tax ID");
+  favCardAlias.classList.add("on");
+  favCardGroupBadge.classList.add("on");
+  favCardTime.innerHTML = bi("永久收藏","Saved");
+  favTabHistory.classList.remove("on"); favTabSaved.classList.add("on");
+  favPanel.classList.add("with-sidebar");
+  favHistItems.forEach(el => el.classList.add("is-hidden"));
+  favAllCount.textContent = "5";
+  favNewGroupRow.classList.remove("is-hidden");
+  favSbRows.forEach(r => r.classList.toggle("on", r.dataset.group === "billing"));
+  favPanel.classList.add("hide");
+  favFormPlaceholder.classList.add("hide");
+  favPastedBlk.classList.add("on");
+  favFilledBadge.classList.add("on");
+  favToast.classList.add("on");
+  setFavStep(2);
+}
+async function runFav(token){
+  favCursor.style.transform = "translate(950px, 550px)";
+  while (token === runToken){
+    resetFav(); setFavStep(0);
+    if (!await sleep(750, token)) return;
+
+    // Step 0: 点击「收藏 ⌘D」弹出「收藏到分组」，输入分组名一键新建并收藏
+    moveCursor(favCursor, favSaveBtn, stageFav, .5, .5);
+    if (!await sleep(680, token)) return;
+    favSaveBtn.classList.add("press");
+    if (!await clickCursor(favCursor, token)) return;
+    favSaveBtn.classList.remove("press");
+    favPopover.classList.add("open");
+    if (!await sleep(360, token)) return;
+
+    for (const [zh, en] of [["开","Bi"],["开票","Bill"],["开票信息","Billing"]]){
+      setFavPopQuery(zh, en);
+      if (!await sleep(230, token)) return;
+    }
+    if (!await sleep(260, token)) return;
+
+    moveCursor(favCursor, favPopCreateRow, stageFav, .52, .5);
+    if (!await sleep(520, token)) return;
+    favPopCreateRow.classList.add("press");
+    if (!await clickCursor(favCursor, token)) return;
+    favPopCreateRow.classList.remove("press");
+    favPopover.classList.remove("open");
+    favSaveBtn.classList.add("is-saved");
+    favSaveLbl.innerHTML = bi("已收藏","Saved");
+    favCardGroupBadge.classList.add("on");
+    favCardTime.innerHTML = bi("永久收藏","Saved");
+    favAllCount.textContent = "5";
+    favNewGroupRow.classList.remove("is-hidden");
+    if (!await sleep(420, token)) return;
+
+    // Step 1: 添加搜索别名「公司开票税号」，切换「★ 收藏」展开侧栏并选中「开票信息」分组
+    setFavStep(1);
+    favAliasBar.classList.add("on");
+    if (!await sleep(260, token)) return;
+    moveCursor(favCursor, favAliasField, stageFav, .42, .5);
+    if (!await sleep(620, token)) return;
+    if (!await clickCursor(favCursor, token)) return;
+    favAliasField.classList.add("editing");
+    favAliasIco.innerHTML = "<circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"currentColor\" opacity=\".2\"/><path d=\"m8.5 12.5 2.5 2.5 4.5-5\"/>";
+    for (const [zh, en] of [["公司","Company"],["公司开票","Company Tax"],["公司开票税号","Company Tax ID"]]){
+      setFavAliasText(zh, en);
+      if (!await sleep(220, token)) return;
+    }
+    favAliasField.classList.remove("editing"); favAliasField.classList.add("done");
+    favAliasIco.innerHTML = "<path d=\"M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z\"/>";
+    favCardAlias.classList.add("on");
+    if (!await sleep(460, token)) return;
+
+    moveCursor(favCursor, favTabSaved, stageFav, .5, .5);
+    if (!await sleep(660, token)) return;
+    if (!await clickCursor(favCursor, token)) return;
+    favTabHistory.classList.remove("on"); favTabSaved.classList.add("on");
+    favHistItems.forEach(el => el.classList.add("is-hidden"));
+    favSavedOtherItems.forEach(el => el.classList.remove("is-hidden"));
+    favPanel.classList.add("with-sidebar");
+    favNewGroupRow.classList.add("sb-enter");
+    if (!await sleep(500, token)) return; // 等待侧栏展开动画完全稳定后再读取坐标
+
+    moveCursor(favCursor, favNewGroupRow, stageFav, .55, .5);
+    if (!await sleep(600, token)) return;
+    favNewGroupRow.classList.add("press");
+    if (!await clickCursor(favCursor, token)) return;
+    favNewGroupRow.classList.remove("press");
+    favSbRows.forEach(r => r.classList.toggle("on", r.dataset.group === "billing"));
+    favSavedOtherItems.forEach(el => el.classList.add("is-hidden"));
+    if (!await sleep(540, token)) return;
+
+    // Step 2: 下次开票直接粘贴到发票申请表单
+    setFavStep(2);
+    moveCursor(favCursor, favPasteBtn, stageFav, .5, .55);
+    if (!await sleep(700, token)) return;
+    favPasteBtn.classList.add("press");
+    if (!await clickCursor(favCursor, token)) return;
+    if (!await sleep(120, token)) return;
+    favPasteBtn.classList.remove("press");
+    if (!await sleep(180, token)) return;
+
+    favPanel.classList.add("hide");
+    favCursor.style.transform = "translate(250px, 310px)";
+    if (!await sleep(340, token)) return;
+    favFormPlaceholder.classList.add("hide");
+    favPastedBlk.classList.add("on","flash");
+    favFilledBadge.classList.add("on");
+    if (!await sleep(320, token)) return;
+    favPastedBlk.classList.remove("flash");
+    favToast.classList.add("on");
+    if (!await sleep(2600, token)) return;
+
+    favToast.classList.remove("on");
+    favPastedBlk.classList.remove("on");
+    favFilledBadge.classList.remove("on");
+    if (!await sleep(500, token)) return;
+  }
+}
+
+/* ---------- Tab 切换与暂停控制 ---------- */
+const tabButtons = [stageConfigs.batch.tab, stageConfigs.ocr.tab, stageConfigs.fav.tab];
+const pauseBtn = $("stagePause"), pauseLabel = $("stagePauseLabel"), pauseIcon = $("stagePauseIcon");
+
+function updatePauseButton(){
+  pauseIcon.innerHTML = paused
+    ? "<path d=\"M7 5.5v13l11-6.5z\"/>"
+    : "<rect x=\"6\" y=\"5\" width=\"4\" height=\"14\" rx=\"1.2\"/><rect x=\"14\" y=\"5\" width=\"4\" height=\"14\" rx=\"1.2\"/>";
+  pauseLabel.innerHTML = paused ? bi("继续", "Play") : bi("暂停", "Pause");
+}
+
+function selectScene(name, { focus = false } = {}){
+  if (!stageConfigs[name]) return;
+  activeScene = name;
+  Object.entries(stageConfigs).forEach(([key, cfg]) => {
+    const on = key === name;
+    cfg.tab.setAttribute("aria-selected", on ? "true" : "false");
+    cfg.tab.toggleAttribute("focusgroupstart", on);
+    cfg.tab.tabIndex = on ? 0 : -1;
+    if (on) {
+      cfg.panel.removeAttribute("hidden");
+      cfg.panel.tabIndex = 0;
+    } else {
+      cfg.panel.setAttribute("hidden", "until-found");
+      cfg.panel.removeAttribute("tabindex");
+    }
+  });
+  stageConfigs[name].tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (focus) stageConfigs[name].tab.focus();
+  requestAnimationFrame(() => syncScale(stageConfigs[name]));
+
+  if (reduce) {
+    if (name === "batch") batchFinalState();
+    else if (name === "ocr") ocrFinalState();
+    else favFinalState();
+    return;
+  }
+  runToken += 1;
+  flushWake();
+  const token = runToken;
+  if (name === "batch") runBatch(token);
+  else if (name === "ocr") runOcr(token);
+  else runFav(token);
+}
+
+tabButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (btn.dataset.scene !== activeScene) selectScene(btn.dataset.scene);
+  });
+  btn.addEventListener("keydown", e => {
+    const idx = tabButtons.indexOf(btn);
+    let next = -1;
+    if (e.key === "ArrowRight") next = (idx + 1) % tabButtons.length;
+    else if (e.key === "ArrowLeft") next = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = tabButtons.length - 1;
+    if (next >= 0) {
+      e.preventDefault();
+      selectScene(tabButtons[next].dataset.scene, { focus: true });
+    }
+  });
+});
+
+Object.entries(stageConfigs).forEach(([key, cfg]) => {
+  cfg.panel.addEventListener("beforematch", () => {
+    if (activeScene !== key) selectScene(key);
+  });
+});
+
+pauseBtn.addEventListener("click", () => {
+  paused = !paused;
+  updatePauseButton();
+  if (!paused && visible) flushWake();
+});
+
+updatePauseButton();
+if (reduce) {
+  pauseBtn.hidden = true;
+  batchFinalState();
+} else {
+  runToken += 1;
+  runBatch(runToken);
+}</script>
 </body>
 </html>
