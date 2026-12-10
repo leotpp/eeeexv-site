@@ -6,6 +6,8 @@
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>隐私政策 · 趁手相机（HandyLens）</title>
 <meta name="description" content="趁手相机（HandyLens）隐私政策：纯本地端侧影像处理，不收集用户照片、视频与个人数据。">
+<link rel="icon" type="image/png" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
 <script>
 try {
   var saved = localStorage.getItem('hs-lang');
@@ -98,18 +100,20 @@ try {
   .brand-mark {
     width: 30px;
     height: 30px;
-    border-radius: 8px;
-    background: #b4d4ed;
+    border-radius: 7.5px;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    color: #1d1d1f;
     flex: none;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
   }
 
-  .brand-mark svg {
-    width: 18px;
-    height: 18px;
+  .brand-mark img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
   }
 
   .brand .by {
@@ -150,6 +154,15 @@ try {
     padding: 64px 0 28px;
   }
 
+  .hero .eyebrow {
+    margin: 0 auto 10px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+    text-wrap: balance;
+  }
+
   .hero h1 {
     margin: 0;
     font-family: var(--font-display);
@@ -157,19 +170,27 @@ try {
     line-height: 1.1;
     letter-spacing: -0.03em;
     font-weight: 700;
+    text-wrap: balance;
   }
 
   .hero .sub {
-    margin: 14px auto 0;
-    color: var(--muted);
+    margin: 10px auto 0;
+    color: var(--ink);
     font-size: 17px;
+    font-weight: 600;
     max-width: 620px;
+    text-wrap: balance;
   }
 
   .hero .meta {
-    margin: 12px 0 0;
+    margin: 10px auto 0;
     color: var(--faint);
     font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px 8px;
   }
 
   .layout {
@@ -339,6 +360,23 @@ try {
     .brand .by {
       display: none;
     }
+    .hero {
+      padding: 40px 0 22px;
+    }
+    .hero .eyebrow {
+      font-size: 12.5px;
+      margin-bottom: 8px;
+    }
+    .hero .sub {
+      font-size: 16px;
+    }
+    .hero .meta {
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero .meta .meta-sep {
+      display: none;
+    }
   }
 </style>
 </head>
@@ -346,11 +384,8 @@ try {
 <header class="topbar">
   <div class="wrap">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
-          <circle cx="12" cy="13" r="3.5"/>
-        </svg>
+      <span class="brand-mark">
+        <img src="app-icon.png" alt="" width="30" height="30" decoding="async">
       </span>
       <span data-l="zh">趁手相机</span>
       <span data-l="en">HandyLens</span>
@@ -368,17 +403,22 @@ try {
 
 <main class="wrap">
   <div class="hero">
+    <p class="eyebrow">
+      <span data-l="zh">杭州熠序科技有限公司</span>
+      <span data-l="en">Hangzhou Yixu Technology Co., Ltd</span>
+    </p>
     <h1>
       <span data-l="zh">隐私政策</span>
       <span data-l="en">Privacy Policy</span>
     </h1>
     <p class="sub">
-      <span data-l="zh">趁手相机（HandyLens）· 杭州熠序科技有限公司</span>
-      <span data-l="en">HandyLens · Hangzhou Yixu Technology Co., Ltd</span>
+      <span data-l="zh">趁手相机 · HandyLens</span>
+      <span data-l="en">HandyLens</span>
     </p>
     <p class="meta">
-      <span data-l="zh">生效日期：2026 年 12 月 10 日 · 最近更新：2026 年 12 月 10 日</span>
-      <span data-l="en">Effective December 10, 2026 · Last Updated December 10, 2026</span>
+      <span class="meta-item"><span data-l="zh">生效日期：2026 年 12 月 10 日</span><span data-l="en">Effective December 10, 2026</span></span>
+      <span class="meta-sep" aria-hidden="true">·</span>
+      <span class="meta-item"><span data-l="zh">最近更新：2026 年 12 月 10 日</span><span data-l="en">Last Updated December 10, 2026</span></span>
     </p>
   </div>
 
