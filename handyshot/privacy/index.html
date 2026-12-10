@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="zh-CN" data-title-zh="隐私政策 · 趁手相机（HandyShot）" data-title-en="Privacy Policy · HandyShot">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>隐私政策 · 趁手相机（HandyShot）</title>
+<meta name="description" content="趁手相机（HandyShot）隐私政策：纯本地端侧影像处理，不收集用户照片、视频与个人数据。">
+<script>
+try {
+  var saved = localStorage.getItem('hs-lang');
+  var lang = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+} catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f5f5f7;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --faint: #86868b;
+    --line: rgba(0, 0, 0, 0.08);
+    --accent: #007aff;
+    --green: #1f9d46;
+    --card-bg: #ffffff;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", system-ui, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", system-ui, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  html[lang="en"] [data-l="zh"],
+  html:not([lang="en"]) [data-l="en"] {
+    display: none !important;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 var(--font);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .wrap {
+    max-width: 980px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 0.5px solid var(--line);
+  }
+
+  .topbar .wrap {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #b4d4ed;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #1d1d1f;
+    flex: none;
+  }
+
+  .brand-mark svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .brand .by {
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 10px;
+    margin-left: 2px;
+    border-left: 1px solid var(--line);
+  }
+
+  .lang-btn {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 0.5px solid var(--line);
+    cursor: pointer;
+    font: 600 12px var(--font);
+    color: var(--muted);
+  }
+
+  .lang-btn span {
+    padding: 4px 10px;
+    border-radius: 999px;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  html:not([lang="en"]) .lang-btn .l-zh,
+  html[lang="en"] .lang-btn .l-en {
+    background: var(--card-bg);
+    color: var(--ink);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  .hero {
+    text-align: center;
+    padding: 64px 0 28px;
+  }
+
+  .hero h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+  }
+
+  .hero .sub {
+    margin: 14px auto 0;
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 620px;
+  }
+
+  .hero .meta {
+    margin: 12px 0 0;
+    color: var(--faint);
+    font-size: 13px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 48px;
+    padding-top: 28px;
+    padding-bottom: 72px;
+    align-items: start;
+  }
+
+  .toc {
+    position: sticky;
+    top: 84px;
+    display: grid;
+    gap: 4px;
+    font-size: 13.5px;
+  }
+
+  .toc b {
+    font-size: 12px;
+    color: var(--faint);
+    font-weight: 600;
+    margin-bottom: 4px;
+    padding-inline: 10px;
+  }
+
+  .toc a {
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .toc a:hover,
+  .toc a.on {
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .prose {
+    max-width: 700px;
+  }
+
+  .callout {
+    border-radius: 18px;
+    background: var(--surface);
+    padding: 18px 20px;
+    margin-bottom: 36px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .callout svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    color: var(--green);
+    margin-top: 2px;
+  }
+
+  .callout p {
+    margin: 0;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  section {
+    margin-bottom: 38px;
+    scroll-margin-top: 84px;
+  }
+
+  section h2 {
+    margin: 0 0 12px;
+    font-family: var(--font-display);
+    font-size: 21px;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  section p,
+  section li {
+    color: #3a3a3c;
+    font-size: 15.5px;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  section p + p {
+    margin-top: 10px;
+  }
+
+  section ul,
+  section ol {
+    padding-left: 1.3em;
+    margin: 10px 0 0;
+  }
+
+  section li + li {
+    margin-top: 8px;
+  }
+
+  section li b {
+    color: var(--ink);
+  }
+
+  code {
+    font: 13px var(--mono);
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--ink);
+    word-break: break-word;
+  }
+
+  footer {
+    border-top: 0.5px solid var(--line);
+    padding: 28px 0 40px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+  }
+
+  .f-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .f-legal a {
+    color: var(--muted);
+  }
+
+  .f-contact {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 820px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .toc {
+      position: static;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .toc b {
+      grid-column: 1 / -1;
+    }
+    .brand .by {
+      display: none;
+    }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 7h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z"/>
+          <circle cx="12" cy="13" r="3.5"/>
+        </svg>
+      </span>
+      <span data-l="zh">趁手相机</span>
+      <span data-l="en">HandyShot</span>
+      <span class="by">
+        <span data-l="zh">杭州熠序科技</span>
+        <span data-l="en">Yixu Technology</span>
+      </span>
+    </div>
+    <button class="lang-btn" type="button" aria-label="切换语言 / Switch language">
+      <span class="l-zh">中</span>
+      <span class="l-en">EN</span>
+    </button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>
+      <span data-l="zh">隐私政策</span>
+      <span data-l="en">Privacy Policy</span>
+    </h1>
+    <p class="sub">
+      <span data-l="zh">趁手相机（HandyShot）· 杭州熠序科技有限公司</span>
+      <span data-l="en">HandyShot · Hangzhou Yixu Technology Co., Ltd</span>
+    </p>
+    <p class="meta">
+      <span data-l="zh">生效日期：2026 年 12 月 10 日 · 最近更新：2026 年 12 月 10 日</span>
+      <span data-l="en">Effective December 10, 2026 · Last Updated December 10, 2026</span>
+    </p>
+  </div>
+
+  <div class="layout">
+    <aside class="toc" aria-label="目录">
+      <b>
+        <span data-l="zh">本页目录</span>
+        <span data-l="en">On This Page</span>
+      </b>
+      <a class="on" href="#p1"><span data-l="zh">1. 零数据收集声明</span><span data-l="en">1. Data Collection</span></a>
+      <a href="#p2"><span data-l="zh">2. 端侧处理与权限</span><span data-l="en">2. Local Processing</span></a>
+      <a href="#p3"><span data-l="zh">3. 购买与本机存储</span><span data-l="en">3. Purchases &amp; Storage</span></a>
+      <a href="#p4"><span data-l="zh">4. 儿童隐私</span><span data-l="en">4. Children's Privacy</span></a>
+      <a href="#p5"><span data-l="zh">5. 政策更新</span><span data-l="en">5. Policy Updates</span></a>
+      <a href="#p6"><span data-l="zh">6. 联系我们</span><span data-l="en">6. Contact Us</span></a>
+    </aside>
+
+    <article class="prose">
+      <div class="callout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/>
+          <path d="m9 12 2 2 4-4"/>
+        </svg>
+        <p>
+          <span data-l="zh">趁手相机（HandyShot）坚持纯本地端侧影像处理：所有照片调色、实况合成、画廊装裱与成片导出均在您的 iPhone 本地完成，不收集任何个人数据。</span>
+          <span data-l="en">HandyShot processes photo color grading, Live Photo composition, gallery framing, and exports 100% locally on your iPhone and collects no personal data.</span>
+        </p>
+      </div>
+
+      <section id="p1">
+        <h2>
+          <span data-l="zh">1. 数据收集声明（零数据收集）</span>
+          <span data-l="en">1. Data Collection ("Data Not Collected")</span>
+        </h2>
+        <p>
+          <span data-l="zh">趁手相机不会收集、上传、出售、出租或向任何第三方共享您的照片、视频、个人身份信息或拍摄行为数据。</span>
+          <span data-l="en">HandyShot does not collect, upload, sell, rent, or share your photos, videos, personal information, or shooting activity with the developer or any third party.</span>
+        </p>
+        <ul>
+          <li>
+            <span data-l="zh"><b>零账号与零开发者服务器</b>：无需注册或登录账号，不向开发者服务器发送任何照片、Live 实况视频、拍摄参数或自定义滤镜配方。</span>
+            <span data-l="en"><b>No Accounts &amp; No Developer Servers</b>: No account registration or sign-in is required. Your photos, Live Photo videos, camera settings, and custom recipes are never transmitted to developer servers.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>零追踪与广告 SDK</b>：应用内未集成任何第三方广告、行为统计、崩溃收集或用户画像 SDK，不请求也不读取设备广告标识符（IDFA），与《隐私清单（PrivacyInfo.xcprivacy）》中的 <code>NSPrivacyTracking = false</code> 及空收集数据声明一致。</span>
+            <span data-l="en"><b>No Tracking &amp; No Ad SDKs</b>: HandyShot contains zero third-party advertising, analytics, crash-reporting, or profiling SDKs and never accesses IDFA, matching <code>NSPrivacyTracking = false</code> and an empty <code>NSPrivacyCollectedDataTypes</code> array in <code>PrivacyInfo.xcprivacy</code>.</span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="p2">
+        <h2>
+          <span data-l="zh">2. 本地端侧处理与系统权限用途</span>
+          <span data-l="en">2. On-Device Processing &amp; System Permissions</span>
+        </h2>
+        <ol>
+          <li>
+            <span data-l="zh"><b>端侧实时渲染</b>：实时取景预览、16 款内置 3D LUT 胶片色彩运算、10 项参数微调、画廊相框装裱、Pro HDR 高光增强与 Live 实况合成均在您的 iPhone 本地通过 CoreImage 与 Metal 完成。</span>
+            <span data-l="en"><b>On-Device Rendering</b>: Live viewfinder, 16 built-in 3D LUT color profiles, 10 tuning parameters, gallery framing, Pro HDR highlight boost, and Live Photo composition run locally on your iPhone via CoreImage and Metal.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>相机权限（<code>NSCameraUsageDescription</code>）</b>：仅用于实时取景、叠加原创 3D LUT 胶片色彩科学并拍摄照片或 Live 实况照片。</span>
+            <span data-l="en"><b>Camera (<code>NSCameraUsageDescription</code>)</b>: Used solely for live camera preview, real-time 3D LUT color grading, and capturing photos or Live Photos.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>麦克风权限（<code>NSMicrophoneUsageDescription</code>）</b>：仅用于在开启 Live 实况拍摄时同步录制环境声音；拍摄普通静态照片或关闭实况开关时不采集音频。</span>
+            <span data-l="en"><b>Microphone (<code>NSMicrophoneUsageDescription</code>)</b>: Used solely to record ambient audio when Live Photo capture is enabled; no audio is captured for still photos or when Live Photo is off.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>相册读写权限（<code>NSPhotoLibraryUsageDescription</code> / <code>NSPhotoLibraryAddUsageDescription</code>）</b>：读取权限用于从系统相册选取照片或 Live 实况照片进入暗房调色与无损编辑（支持读取与写入 <code>PHAdjustmentData</code>）；写入权限用于将拍摄与导出后的成片新建保存至系统相册，原始照片保持不变。</span>
+            <span data-l="en"><b>Photo Library (<code>NSPhotoLibraryUsageDescription</code> / <code>NSPhotoLibraryAddUsageDescription</code>)</b>: Read access lets you select photos and Live Photos into the Darkroom for non-destructive grading (<code>PHAdjustmentData</code>). Add/write access saves newly rendered captures and gallery-framed exports to your Photo Library while keeping original assets untouched.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>照片 EXIF 位置信息（只读展示，不申请定位权限）</b>：本应用不向系统申请位置定位权限。仅当您在暗房照片信息面板主动查看一张自带 GPS EXIF 坐标的照片时，应用才会只读读取该照片内嵌的经纬度，并经由设备网络调用苹果系统地图与地理编码服务（Apple MapKit / <code>CLGeocoder</code> / <code>MKReverseGeocodingRequest</code>）向 Apple 查询地名与加载地图缩略图；开发者不接收、不存储也不上传任何地理位置轨迹。</span>
+            <span data-l="en"><b>Photo EXIF Location (Read-Only Display, No Location Permission)</b>: HandyShot does not request device Location Services permission. Only when you open the Photo Info sheet for a photo that already stores GPS EXIF coordinates does the app read those coordinates on-demand and connect via Apple's system frameworks (<code>MapKit</code> / <code>CLGeocoder</code> / <code>MKReverseGeocodingRequest</code>) to Apple's mapping and reverse-geocoding services to display the place name and thumbnail map. The developer never receives, stores, or uploads location history.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="p3">
+        <h2>
+          <span data-l="zh">3. 应用内购买与本机存储</span>
+          <span data-l="en">3. In-App Purchases &amp; Local Storage</span>
+        </h2>
+        <ol>
+          <li>
+            <span data-l="zh"><b>Apple StoreKit 2 购买结算</b>：Pro 年度会员（<code>cn.eeeexv.handyshot.pro.yearly</code>）与终身买断（<code>cn.eeeexv.handyshot.pro.lifetime</code>）均通过 Apple App Store 与 StoreKit 2 在您的设备与 Apple 之间完成结算及本地票据校验。开发者无法获取、读取或保存您的 Apple ID、银行卡号或账单明细。相关交易由 Apple 依照 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a> 处理。</span>
+            <span data-l="en"><b>Apple StoreKit 2 Billing</b>: HandyShot Pro Yearly (<code>cn.eeeexv.handyshot.pro.yearly</code>) and HandyShot Pro Lifetime (<code>cn.eeeexv.handyshot.pro.lifetime</code>) are processed and verified directly between your device and Apple via the App Store and StoreKit 2. We never receive or store your Apple ID, payment method, or billing records. Transactions are governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</span>
+          </li>
+          <li>
+            <span data-l="zh"><b>本机偏好与体验额度存储</b>：您的滤镜偏好、自定义配方与相框设置保存在本机应用沙盒（<code>UserDefaults</code>）中，卸载应用后即清除。免费体验额度计数除保存在 <code>UserDefaults</code> 外，还会同步写入本机系统钥匙串（iOS Keychain，<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>，仅限当前设备、不跨设备同步、不含任何个人身份信息），用于防止重复重置免费体验次数，同设备卸载重装后仍会保留该本地计数。</span>
+            <span data-l="en"><b>Local Preferences &amp; Trial Quota Counters</b>: Your filter selections, custom recipes, and gallery frame settings are stored locally in the app sandbox (<code>UserDefaults</code>) and removed upon uninstall. Free-trial quota counters are written to both <code>UserDefaults</code> and the device-only iOS Keychain (<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>, never synced across devices and containing zero personal identifiers) to prevent resetting trial counts on the same device across reinstalls.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="p4">
+        <h2>
+          <span data-l="zh">4. 儿童隐私</span>
+          <span data-l="en">4. Children's Privacy</span>
+        </h2>
+        <p>
+          <span data-l="zh">本应用不向任何用户（包括未满 13 周岁或当地法定年龄的儿童）收集个人数据。</span>
+          <span data-l="en">HandyShot does not collect personal data from anyone, including children.</span>
+        </p>
+      </section>
+
+      <section id="p5">
+        <h2>
+          <span data-l="zh">5. 政策更新</span>
+          <span data-l="en">5. Changes to This Policy</span>
+        </h2>
+        <p>
+          <span data-l="zh">若本隐私政策发生变更，我们将同步更新本页面顶部的「最近更新」日期以及应用内置「设置 → 隐私政策」文本。</span>
+          <span data-l="en">If we revise this Privacy Policy, we will update the "Last Updated" date at the top of this page and keep the in-app Privacy Policy view aligned.</span>
+        </p>
+      </section>
+
+      <section id="p6">
+        <h2>
+          <span data-l="zh">6. 联系我们</span>
+          <span data-l="en">6. Contact Us</span>
+        </h2>
+        <p>
+          <span data-l="zh">如对本隐私政策或本地数据处理有任何疑问，请联系开发者杭州熠序科技有限公司：</span>
+          <span data-l="en">If you have questions about this Privacy Policy or on-device processing, contact Hangzhou Yixu Technology Co., Ltd:</span>
+        </p>
+        <ul>
+          <li>
+            <span data-l="zh">技术支持邮箱：<a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a></span>
+            <span data-l="en">Support Email: <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a></span>
+          </li>
+          <li>
+            <span data-l="zh">开发者邮箱：<a href="mailto:dev@eeeexv.cn">dev@eeeexv.cn</a></span>
+            <span data-l="en">Developer Email: <a href="mailto:dev@eeeexv.cn">dev@eeeexv.cn</a></span>
+          </li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-legal">
+      <span>
+        <span data-l="zh">© 2026 杭州熠序科技有限公司</span>
+        <span data-l="en">© 2026 Hangzhou Yixu Technology Co., Ltd</span>
+      </span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026034521号-1</a>
+    </div>
+    <div class="f-contact">
+      <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>
+      <a href="mailto:dev@eeeexv.cn">dev@eeeexv.cn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const titles = { zh: root.dataset.titleZh, en: root.dataset.titleEn };
+
+  function setLang(lang, save) {
+    root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    if (titles[lang]) document.title = titles[lang];
+    if (save) {
+      try { localStorage.setItem('hs-lang', lang); } catch (e) {}
+    }
+  }
+
+  const currentLang = () => (root.lang === 'en' ? 'en' : 'zh');
+  setLang(currentLang(), false);
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      setLang(currentLang() === 'en' ? 'zh' : 'en', true);
+    });
+  });
+
+  const tocLinks = Array.from(document.querySelectorAll('.toc a[href^="#"]'));
+  if (tocLinks.length && 'IntersectionObserver' in window) {
+    const linkMap = new Map(tocLinks.map(a => [a.getAttribute('href').slice(1), a]));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tocLinks.forEach(a => a.classList.remove('on'));
+          const active = linkMap.get(entry.target.id);
+          if (active) active.classList.add('on');
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+
+    linkMap.forEach((_, id) => {
+      const sec = document.getElementById(id);
+      if (sec) observer.observe(sec);
+    });
+  }
+})();
+</script>
+</body>
+</html>
