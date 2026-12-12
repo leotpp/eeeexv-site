@@ -6,14 +6,43 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
   const root = document.documentElement;
   const titles = { zh: root.dataset.titleZh, en: root.dataset.titleEn };
 
+  function isZhHans(v) {
+    return /^zh(?:-(?:hans|cn|sg)(?:-|$)|$)/.test(String(v || '').trim().toLowerCase().replace(/_/g, '-'));
+  }
+  function resolveInitialLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q) return isZhHans(q) ? 'zh' : 'en';
+    } catch (e) {}
+    try {
+      const s = localStorage.getItem('hc-lang') || localStorage.getItem('hs-lang');
+      if (s) return isZhHans(s) ? 'zh' : 'en';
+    } catch (e) {}
+    return isZhHans(navigator.language) ? 'zh' : 'en';
+  }
   function setLang(l, save) {
-    root.lang = l === 'en' ? 'en' : 'zh-CN';
-    if (titles[l]) document.title = titles[l];
-    if (save) try { localStorage.setItem('hc-lang', l); } catch (e) {}
-    document.dispatchEvent(new CustomEvent('langchange', { detail: l }));
+    const lang = l === 'en' ? 'en' : 'zh';
+    root.lang = lang === 'en' ? 'en' : 'zh-CN';
+    if (titles[lang]) document.title = titles[lang];
+    if (save) {
+      try {
+        localStorage.setItem('hc-lang', lang);
+        localStorage.setItem('hs-lang', lang);
+      } catch (e) {}
+      try {
+        if (location.protocol !== 'file:' && typeof history.replaceState === 'function') {
+          const u = new URL(location.href);
+          if (u.searchParams.has('lang')) {
+            u.searchParams.set('lang', lang);
+            history.replaceState(null, '', u.pathname + u.search + u.hash);
+          }
+        }
+      } catch (e) {}
+    }
+    document.dispatchEvent(new CustomEvent('langchange', { detail: lang }));
   }
   window.hcLang = () => (root.lang === 'en' ? 'en' : 'zh');
-  setLang(window.hcLang());
+  setLang(resolveInitialLang());
 
   document.querySelectorAll('.lang').forEach(b => b.addEventListener('click', () => setLang(window.hcLang() === 'en' ? 'zh' : 'en', true)));
 

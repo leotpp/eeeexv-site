@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
 <title>隐私政策 · 趁手相机（HandyLens）</title>
 <meta name="description" content="趁手相机（HandyLens）隐私政策：纯本地端侧影像处理，不收集用户照片、视频与个人数据。">
 <link rel="icon" type="image/png" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <script>
 try {
-  var saved = localStorage.getItem('hs-lang');
-  var lang = saved || ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
+  var z = function(v) { return /^zh(?:-(?:hans|cn|sg)(?:-|$)|$)/.test(String(v || '').trim().toLowerCase().replace(/_/g, '-')); };
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  if (!q) {
+    try { saved = localStorage.getItem('hs-lang') || localStorage.getItem('hc-lang'); } catch (e) {}
+  }
+  var lang = q ? (z(q) ? 'zh' : 'en') : (saved ? (z(saved) ? 'zh' : 'en') : (z(navigator.language) ? 'zh' : 'en'));
   document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
 } catch (e) {}
 </script>
@@ -582,16 +586,45 @@ try {
   const root = document.documentElement;
   const titles = { zh: root.dataset.titleZh, en: root.dataset.titleEn };
 
+  function isZhHans(v) {
+    return /^zh(?:-(?:hans|cn|sg)(?:-|$)|$)/.test(String(v || '').trim().toLowerCase().replace(/_/g, '-'));
+  }
+
+  function resolveInitialLang() {
+    try {
+      const q = new URLSearchParams(location.search).get('lang');
+      if (q) return isZhHans(q) ? 'zh' : 'en';
+    } catch (e) {}
+    try {
+      const s = localStorage.getItem('hs-lang') || localStorage.getItem('hc-lang');
+      if (s) return isZhHans(s) ? 'zh' : 'en';
+    } catch (e) {}
+    return isZhHans(navigator.language) ? 'zh' : 'en';
+  }
+
   function setLang(lang, save) {
-    root.lang = lang === 'en' ? 'en' : 'zh-CN';
-    if (titles[lang]) document.title = titles[lang];
+    const l = lang === 'en' ? 'en' : 'zh';
+    root.lang = l === 'en' ? 'en' : 'zh-CN';
+    if (titles[l]) document.title = titles[l];
     if (save) {
-      try { localStorage.setItem('hs-lang', lang); } catch (e) {}
+      try {
+        localStorage.setItem('hs-lang', l);
+        localStorage.setItem('hc-lang', l);
+      } catch (e) {}
+      try {
+        if (location.protocol !== 'file:' && typeof history.replaceState === 'function') {
+          const u = new URL(location.href);
+          if (u.searchParams.has('lang')) {
+            u.searchParams.set('lang', l);
+            history.replaceState(null, '', u.pathname + u.search + u.hash);
+          }
+        }
+      } catch (e) {}
     }
   }
 
   const currentLang = () => (root.lang === 'en' ? 'en' : 'zh');
-  setLang(currentLang(), false);
+  setLang(resolveInitialLang(), false);
 
   document.querySelectorAll('.lang-btn').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -1,13 +1,25 @@
 <!doctype html>
-<html lang="zh-CN" data-title-zh="隐私政策 · 趁手剪贴板（HandyClip）" data-title-en="Privacy Policy · HandyClip">
+<html lang="zh-CN" data-title-zh="隐私政策 · 杭州熠序科技" data-title-en="Privacy Policy · Yixu Technology">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>隐私政策 · 趁手剪贴板（HandyClip）</title>
-<meta name="description" content="趁手剪贴板（HandyClip）隐私政策：全部本地离线处理，不收集用户任何文件与个人数据。">
-<link rel="icon" href="assets/handyclip-icon-256.png">
-<script>try{var l=localStorage.getItem('hc-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');document.documentElement.lang=l==='en'?'en':'zh-CN'}catch(e){}</script>
+<title>隐私政策 · 杭州熠序科技</title>
+<meta name="description" content="杭州熠序科技全平台隐私中心（macOS 与 iOS）：旗下应用坚持设备本地优先、零个人数据收集。查看趁手剪贴板与趁手相机专属隐私政策。">
+<link rel="icon" href="assets/yixu-logo-icon.svg">
+<script>try{var z=function(v){return /^zh(?:-(?:hans|cn|sg)(?:-|$)|$)/.test(String(v||'').trim().toLowerCase().replace(/_/g,'-'))},q=new URLSearchParams(location.search).get('lang'),s=null;if(!q){try{s=localStorage.getItem('hc-lang')||localStorage.getItem('hs-lang')}catch(e){}}var l=q?(z(q)?'zh':'en'):(s?(z(s)?'zh':'en'):(z(navigator.language)?'zh':'en'));document.documentElement.lang=l==='en'?'en':'zh-CN'}catch(e){}</script>
 <link rel="stylesheet" href="assets/site.css">
+<style>
+  .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:44px}
+  .pp-card{gap:10px;padding:24px}
+  .pp-head{display:flex;align-items:center;gap:14px}
+  .pp-head img{width:48px;height:48px;border-radius:12px;flex:none}
+  .pp-head img.ios{border-radius:12px;box-shadow:0 4px 12px -4px #00000028}
+  .pp-tag{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);margin-bottom:2px}
+  .pp-card h3{font-size:18px;letter-spacing:-.015em;margin:0}
+  .pp-card p{margin:0;font-size:14px!important;line-height:1.6!important;color:var(--muted)!important}
+  .pp-card .mail{margin-top:4px;font-size:14px}
+  @media (width<680px){.pp-grid{grid-template-columns:1fr}}
+</style>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -36,7 +48,8 @@
       <a href="handyclip.html"><span data-l="zh">趁手剪贴板（HandyClip）</span><span data-l="en">HandyClip (macOS)</span></a>
       <a href="handylens.html"><span data-l="zh">趁手相机（HandyLens）</span><span data-l="en">HandyLens (iOS)</span></a>
       <a href="support.html"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
-      <a href="privacy.html" aria-current="page"><span data-l="zh">剪贴板隐私政策</span><span data-l="en">HandyClip Privacy</span></a>
+      <a href="privacy.html" aria-current="page"><span data-l="zh">隐私中心</span><span data-l="en">Privacy Center</span></a>
+      <a href="handyclip-privacy.html"><span data-l="zh">剪贴板隐私政策</span><span data-l="en">HandyClip Privacy</span></a>
       <a href="handylens-privacy.html"><span data-l="zh">相机隐私政策</span><span data-l="en">HandyLens Privacy</span></a>
       <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
       <a href="about.html"><span data-l="zh">关于我们</span><span data-l="en">About Us</span></a>
@@ -49,141 +62,124 @@
 
 <main id="main" class="wrap">
   <div class="page-hero">
-    <img class="icon hero-in" src="assets/handyclip-icon-256.png" alt="">
+    <img class="icon hero-in" src="assets/yixu-logo-icon.svg" alt="">
     <h1 class="hero-in"><span data-l="zh">隐私政策</span><span data-l="en">Privacy Policy</span></h1>
     <p class="hero-in">
-      <span data-l="zh">趁手剪贴板（HandyClip）· 杭州熠序科技有限公司</span>
-      <span data-l="en">HandyClip · Hangzhou Yixu Technology Co., Ltd</span>
+      <span data-l="zh">杭州熠序科技有限公司 · 全平台隐私中心（macOS 与 iOS）</span>
+      <span data-l="en">Hangzhou Yixu Technology Co., Ltd · Privacy Center (macOS &amp; iOS)</span>
     </p>
     <p class="meta hero-in">
-      <span data-l="zh">生效日期 2026 年 11 月 28 日 · 最近更新 2026 年 11 月 30 日</span>
-      <span data-l="en">Effective November 28, 2026 · Last updated November 30, 2026</span>
-    </p>
-    <p class="meta hero-in" style="margin-top:10px">
-      <a href="handylens-privacy.html" style="color:var(--accent);font-weight:500"><span data-l="zh">查看趁手相机（HandyLens）隐私政策 →</span><span data-l="en">Looking for HandyLens Privacy Policy? →</span></a>
+      <span data-l="zh">本地优先 · 零数据收集 · 适用于旗下全部 macOS 与 iOS 应用</span>
+      <span data-l="en">Local-first · Data Not Collected · Applies across all macOS &amp; iOS apps</span>
     </p>
   </div>
 
   <div class="doc">
     <aside class="toc" aria-label="目录">
       <b><span data-l="zh">本页目录</span><span data-l="en">On this page</span></b>
-      <a class="on" href="#p1"><span data-l="zh">1. 数据收集</span><span data-l="en">1. Data collection</span></a>
-      <a href="#p2"><span data-l="zh">2. 本地存储与处理</span><span data-l="en">2. Local storage</span></a>
-      <a href="#p3"><span data-l="zh">3. 购买与支付</span><span data-l="en">3. Purchases</span></a>
-      <a href="#p4"><span data-l="zh">4. 你的控制与删除</span><span data-l="en">4. Your controls</span></a>
-      <a href="#p5"><span data-l="zh">5. 儿童隐私</span><span data-l="en">5. Children's privacy</span></a>
-      <a href="#p6"><span data-l="zh">6. 政策更新</span><span data-l="en">6. Changes</span></a>
-      <a href="#p7"><span data-l="zh">7. 联系我们</span><span data-l="en">7. Contact</span></a>
+      <a class="on" href="#products"><span data-l="zh">产品专属政策</span><span data-l="en">Product policies</span></a>
+      <a href="#p1"><span data-l="zh">1. 零数据收集</span><span data-l="en">1. Zero data collection</span></a>
+      <a href="#p2"><span data-l="zh">2. 零账号与无追踪</span><span data-l="en">2. No accounts or tracking</span></a>
+      <a href="#p3"><span data-l="zh">3. 应用内购买</span><span data-l="en">3. App Store purchases</span></a>
+      <a href="#p4"><span data-l="zh">4. 数据控制权</span><span data-l="en">4. Your controls</span></a>
+      <a href="#p5"><span data-l="zh">5. 联系我们</span><span data-l="en">5. Contact</span></a>
     </aside>
 
     <article class="prose">
       <div class="callout rv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
         <p>
-          <span data-l="zh">趁手剪贴板不收集任何个人数据。所有内容只保存在你的 Mac 上。</span>
-          <span data-l="en">HandyClip collects no personal data. Everything stays on your Mac.</span>
+          <span data-l="zh">杭州熠序科技旗下应用（macOS 与 iOS）均不收集任何个人数据。所有内容仅保留在你的设备本地。</span>
+          <span data-l="en">Apps by Hangzhou Yixu Technology (macOS &amp; iOS) collect no personal data. Everything stays on your device.</span>
         </p>
       </div>
 
+      <section id="products" class="rv">
+        <h2><span data-l="zh">选择产品查看专属隐私政策</span><span data-l="en">Product-specific Privacy Policies</span></h2>
+        <div class="pp-grid">
+          <a class="c-card pp-card" href="handyclip-privacy.html">
+            <div class="pp-head">
+              <img src="assets/handyclip-icon-256.png" alt="趁手剪贴板图标 / HandyClip icon">
+              <div>
+                <span class="pp-tag">macOS</span>
+                <h3><span data-l="zh">趁手剪贴板（HandyClip）</span><span data-l="en">HandyClip</span></h3>
+              </div>
+            </div>
+            <p>
+              <span data-l="zh">剪贴板历史、离线图片 OCR、密码管理器自动跳过与本地数据管理说明。</span>
+              <span data-l="en">Clipboard history, offline OCR, password manager exclusion, and local Mac storage.</span>
+            </p>
+            <span class="mail"><span data-l="zh">查看剪贴板隐私政策</span><span data-l="en">Read HandyClip Privacy</span> <b>→</b></span>
+          </a>
+
+          <a class="c-card pp-card" href="handylens-privacy.html">
+            <div class="pp-head">
+              <img class="ios" src="assets/handylens-icon-256.png" alt="趁手相机图标 / HandyLens icon">
+              <div>
+                <span class="pp-tag">iOS</span>
+                <h3><span data-l="zh">趁手相机（HandyLens）</span><span data-l="en">HandyLens</span></h3>
+              </div>
+            </div>
+            <p>
+              <span data-l="zh">相机与相册权限、Metal 本地 3D LUT 调色、实况照片与配方本地存储说明。</span>
+              <span data-l="en">Camera &amp; Photos permissions, local Metal 3D LUT grading, Live Photos, and recipes.</span>
+            </p>
+            <span class="mail"><span data-l="zh">查看相机隐私政策</span><span data-l="en">Read HandyLens Privacy</span> <b>→</b></span>
+          </a>
+        </div>
+      </section>
+
       <section id="p1" class="rv">
-        <h2><span data-l="zh">1. 数据收集声明（零数据收集）</span><span data-l="en">1. Data collection ("Data Not Collected")</span></h2>
+        <h2><span data-l="zh">1. 零数据收集与本地处理</span><span data-l="en">1. Zero data collection and on-device processing</span></h2>
         <p>
-          <span data-l="zh">杭州熠序科技有限公司开发并运营的趁手剪贴板（HandyClip）坚持全部本地处理，不会收集、上传、出售、出租或向任何第三方共享您的任何文件、图片、个人数据或剪贴板内容。</span>
-          <span data-l="en">HandyClip, developed by Hangzhou Yixu Technology Co., Ltd, processes everything locally on your device and does not collect, upload, sell, rent, or share any user files, images, personal data, or clipboard contents with the developer or any third party.</span>
+          <span data-l="zh">杭州熠序科技有限公司研发并运营的所有 macOS 与 iOS 应用均坚持「本地优先、零数据收集」原则。我们不会收集、上传、出售、出租或向任何第三方共享您的文件、照片、剪贴板内容、位置信息或个人身份数据。</span>
+          <span data-l="en">All macOS and iOS apps developed by Hangzhou Yixu Technology Co., Ltd follow a strict local-first, zero-collection principle. We do not collect, upload, sell, rent, or share your files, photos, clipboard contents, location data, or personal information with any third party.</span>
         </p>
         <p>
-          <span data-l="zh">本应用在您的 Mac 设备本地离线运行：</span>
-          <span data-l="en">HandyClip runs locally on your Mac:</span>
+          <span data-l="zh">所有核心功能——包括文字与图片处理、离线 OCR 识别、胶片渲染与偏好配置——均在您的设备本地独立完成，数据不会离开您的设备。</span>
+          <span data-l="en">All core features—including text and image handling, offline OCR, film rendering, and preferences—run locally on your device. Your data never leaves your device.</span>
         </p>
+      </section>
+
+      <section id="p2" class="rv">
+        <h2><span data-l="zh">2. 零账号与无第三方追踪</span><span data-l="en">2. No accounts and no third-party tracking</span></h2>
         <ul>
           <li>
-            <span data-l="zh">除 Mac App Store 内购由 Apple 系统处理外，应用不发起任何网络请求，也不连接开发者服务器；</span>
-            <span data-l="en">Apart from Mac App Store purchases handled by Apple, the app makes no network requests and never connects to developer servers;</span>
+            <span data-l="zh">旗下应用均无需注册或登录任何账号，不收集邮箱、手机号或设备标识符；</span>
+            <span data-l="en">No user accounts, sign-in, email addresses, phone numbers, or device identifiers are required;</span>
           </li>
           <li>
-            <span data-l="zh">不含任何用户账号系统或强制登录流程；</span>
-            <span data-l="en">No user accounts or sign-in;</span>
+            <span data-l="zh">不集成任何第三方统计分析、崩溃上报、广告投放或跨应用追踪 SDK；</span>
+            <span data-l="en">No third-party analytics, crash-reporting, advertising, or cross-app tracking SDKs;</span>
           </li>
           <li>
-            <span data-l="zh">不含任何第三方统计、崩溃收集、广告或用户追踪 SDK。</span>
-            <span data-l="en">No third-party analytics, crash-reporting, advertising, or tracking SDKs.</span>
+            <span data-l="zh">除 Apple App Store 官方应用内购买外，应用不连接任何开发者服务器。</span>
+            <span data-l="en">Apart from official Apple App Store in-app purchases, our apps never connect to developer servers.</span>
           </li>
         </ul>
       </section>
 
-      <section id="p2" class="rv">
-        <h2><span data-l="zh">2. 本地数据存储与处理</span><span data-l="en">2. Local storage and on-device processing</span></h2>
-        <ol>
-          <li>
-            <span data-l="zh"><b>剪贴板历史与永久收藏</b>：您在本地复制的文本、链接、富文本及图片仅保存在本机应用本地数据目录，仅当前系统用户可访问。</span>
-            <span data-l="en"><b>Clipboard History and Collections</b>: Copied text, links, rich text, and images are stored exclusively in the app's local data directory on your Mac, accessible only to the current system user.</span>
-          </li>
-          <li>
-            <span data-l="zh"><b>图片文字识别（OCR）</b>：对剪贴板图片的文字识别在设备本地离线完成，图片不会离开您的设备。</span>
-            <span data-l="en"><b>On-Device OCR</b>: Offline image text recognition (OCR) runs completely on-device; images never leave your Mac.</span>
-          </li>
-          <li>
-            <span data-l="zh"><b>偏好设置</b>：您的快捷键、外观与窗口尺寸设置仅保存在本机偏好设置中。</span>
-            <span data-l="en"><b>Preferences</b>: Shortcut bindings, appearance, and window layout preferences are stored in local preferences on your Mac.</span>
-          </li>
-          <li>
-            <span data-l="zh"><b>敏感内容自动跳过</b>：当系统剪贴板包含隐私、瞬态或自动生成标记（如 <code>org.nspasteboard.ConcealedType</code>、<code>org.nspasteboard.TransientType</code>、<code>org.nspasteboard.AutoGeneratedType</code>、<code>com.apple.isConcealed</code>）或来自主流密码管理器（如 Apple 密码、钥匙串访问、1Password、Bitwarden、KeePassXC）时，应用会自动跳过录制。</span>
-            <span data-l="en"><b>Sensitive Content Exclusion</b>: HandyClip automatically ignores pasteboard items marked as concealed, transient, or auto-generated (<code>org.nspasteboard.ConcealedType</code>, <code>org.nspasteboard.TransientType</code>, <code>org.nspasteboard.AutoGeneratedType</code>, <code>com.apple.isConcealed</code>) and skips captures from major password managers (Apple Passwords, Keychain Access, 1Password, Bitwarden, KeePassXC).</span>
-          </li>
-        </ol>
-      </section>
-
       <section id="p3" class="rv">
-        <h2><span data-l="zh">3. 购买与支付</span><span data-l="en">3. Purchases and payments</span></h2>
+        <h2><span data-l="zh">3. App Store 官方应用内购买</span><span data-l="en">3. Official Apple App Store in-app purchases</span></h2>
         <p>
-          <span data-l="zh">趁手剪贴板 Pro 为一次性买断制（非消耗型应用内购买），所有购买与恢复购买流程均通过 Apple App Store 官方应用内购买在您的设备与 Apple 之间完成。</span>
-          <span data-l="en">HandyClip Pro is a one-time, non-consumable purchase processed through Apple App Store in-app purchase.</span>
-        </p>
-        <p>
-          <span data-l="zh">我们不会接触、接收或保存您的银行卡号、Apple ID 或任何账单信息。相关交易记录由 Apple 按其 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a> 处理。更换 Mac 或重装应用时，可在「设置」中点击「恢复购买」同步解锁状态。</span>
-          <span data-l="en">We never receive or store your payment card, Apple ID, or billing details. Transaction records are governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>. To unlock Pro on another Mac or after reinstalling, click Restore Purchases in Settings.</span>
+          <span data-l="zh">旗下应用的付费解锁与恢复购买均通过 Apple App Store 官方应用内购买系统完成。我们不会接触、接收或存储您的银行卡号、Apple ID 或账单信息。相关交易记录由 Apple 依据 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple 隐私政策</a> 处理。</span>
+          <span data-l="en">All purchases and restorations are processed directly through Apple App Store in-app purchase. We never access, receive, or store your payment card, Apple ID, or billing details. Transactions are governed by <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</span>
         </p>
       </section>
 
       <section id="p4" class="rv">
-        <h2><span data-l="zh">4. 你的控制权与数据删除</span><span data-l="en">4. Your controls and data deletion</span></h2>
-        <ul>
-          <li>
-            <span data-l="zh"><b>暂停监听</b>：可随时在状态栏右键菜单或「设置 → 通用」中暂停或恢复剪贴板监听。</span>
-            <span data-l="en"><b>Pause Monitoring</b>: Pause or resume clipboard monitoring at any time from the menu bar icon or Settings → General.</span>
-          </li>
-          <li>
-            <span data-l="zh"><b>保留周期与自动清理</b>：可在「设置 → 通用」选择历史记录自动保留天数（30 / 60 / 180 天）。</span>
-            <span data-l="en"><b>Retention and Cleanup</b>: Configure automatic history retention (30, 60, or 180 days) in Settings → General.</span>
-          </li>
-          <li>
-            <span data-l="zh"><b>手动删除</b>：支持快捷键（<code>⌘⌫</code>）删除单条记录，或一键清空全部历史记录（保留永久收藏）。卸载应用即可彻底清除全部本地数据。</span>
-            <span data-l="en"><b>Manual Deletion</b>: Delete individual clips with <code>⌘⌫</code>, or clear all history in one click while keeping pinned collections. Uninstalling the app removes all local data.</span>
-          </li>
-        </ul>
+        <h2><span data-l="zh">4. 用户数据控制权</span><span data-l="en">4. Your data controls</span></h2>
+        <p>
+          <span data-l="zh">您始终对设备本地数据拥有完全控制权：可以随时在系统设置中管理或撤销应用权限、在应用内清理本地记录，或通过卸载应用彻底清除应用本地数据。具体控制方式请查阅上方对应产品的专属隐私政策。</span>
+          <span data-l="en">You retain full control over your on-device data at all times: you can manage or revoke permissions in system Settings, clear local data inside each app, or uninstall the app to remove all local app data. See each product's dedicated privacy policy above for details.</span>
+        </p>
       </section>
 
       <section id="p5" class="rv">
-        <h2><span data-l="zh">5. 儿童隐私</span><span data-l="en">5. Children's privacy</span></h2>
+        <h2><span data-l="zh">5. 联系我们</span><span data-l="en">5. Contact us</span></h2>
         <p>
-          <span data-l="zh">我们不向任何用户（包括儿童）收集任何个人数据。</span>
-          <span data-l="en">HandyClip does not collect personal data from anyone, including children.</span>
-        </p>
-      </section>
-
-      <section id="p6" class="rv">
-        <h2><span data-l="zh">6. 政策更新</span><span data-l="en">6. Changes to this policy</span></h2>
-        <p>
-          <span data-l="zh">如果本隐私政策有更新，我们会在此页面公布修改内容，并更新页首的「最近更新」日期。</span>
-          <span data-l="en">If we update this Privacy Policy, we will post the revised version on this page and update the "Last updated" date at the top.</span>
-        </p>
-      </section>
-
-      <section id="p7" class="rv">
-        <h2><span data-l="zh">7. 联系我们</span><span data-l="en">7. Contact</span></h2>
-        <p>
-          <span data-l="zh">如对本隐私政策有任何疑问，请联系开发者杭州熠序科技有限公司：<a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>，或查看<a href="support.html">技术支持页面</a>。</span>
-          <span data-l="en">If you have questions about this Privacy Policy, contact Hangzhou Yixu Technology Co., Ltd at <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>, or visit our <a href="support.html">Support page</a>.</span>
+          <span data-l="zh">如对杭州熠序科技或旗下任一应用的隐私实践有任何疑问，请联系我们：<a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>，或访问<a href="support.html">技术支持页面</a>。</span>
+          <span data-l="en">If you have any questions about privacy across Hangzhou Yixu Technology or any of our apps, please contact us at <a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a>, or visit our <a href="support.html">Support page</a>.</span>
         </p>
       </section>
     </article>
@@ -201,7 +197,8 @@
       <a href="handyclip.html"><span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span></a>
       <a href="handylens.html"><span data-l="zh">趁手相机</span><span data-l="en">HandyLens</span></a>
       <a href="support.html"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
-      <a href="privacy.html" aria-current="page"><span data-l="zh">剪贴板隐私</span><span data-l="en">HandyClip Privacy</span></a>
+      <a href="privacy.html" aria-current="page"><span data-l="zh">隐私中心</span><span data-l="en">Privacy Center</span></a>
+      <a href="handyclip-privacy.html"><span data-l="zh">剪贴板隐私</span><span data-l="en">HandyClip Privacy</span></a>
       <a href="handylens-privacy.html"><span data-l="zh">相机隐私</span><span data-l="en">HandyLens Privacy</span></a>
       <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
       <a href="about.html"><span data-l="zh">关于我们</span><span data-l="en">About</span></a>
