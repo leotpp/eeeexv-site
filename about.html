@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-title-zh="关于我们 · 杭州熠序科技有限公司" data-title-en="About Us · Hangzhou Yixu Technology Co., Ltd">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于我们 · 杭州熠序科技有限公司</title>
+<meta name="description" content="杭州熠序科技有限公司（Hangzhou Yixu Technology Co., Ltd）：专注于原生 macOS 与 iOS 效率及影像工具研发。">
+<link rel="icon" href="assets/yixu-logo-icon.svg">
+<script>try{var l=localStorage.getItem('hc-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');document.documentElement.lang=l==='en'?'en':'zh-CN'}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.org{margin-top:56px;border-radius:28px;background:var(--soft);padding:36px 40px;display:grid;gap:24px}
+.org-id{display:flex;align-items:center;gap:16px}
+.org-id img{width:52px;height:52px;border-radius:12px;flex:none}
+.org-id b{display:block;font-size:20px;letter-spacing:-.01em}
+.org-id span{color:var(--muted);font-size:14px}
+.org-story{border-top:.5px solid var(--line);padding-top:24px;display:grid;gap:12px}
+.org-story p{color:var(--muted);font-size:15.5px;line-height:1.75}
+.org-list{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 32px;margin:0;padding-top:24px;border-top:.5px solid var(--line)}
+.org-list dt{font-size:12.5px;color:var(--muted)}
+.org-list dd{margin:2px 0 0;font-size:15px;font-weight:500}
+.org-list a{color:var(--accent)}
+.org-links{display:flex;flex-wrap:wrap;gap:10px}
+.org-links a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font-size:14px;font-weight:600;transition:transform .55s var(--spring)}
+.org-links a:hover{transform:scale(1.04)}
+.org-links a b{color:var(--muted);font-weight:500}
+@media (width<720px){.org-list{grid-template-columns:1fr}.org{padding:28px 24px}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+@media (width<820px){.pillars{grid-template-columns:1fr}}
+.products-head{margin-top:88px}
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:32px}
+@media (width<820px){.products-grid{grid-template-columns:1fr}}
+.product{position:relative;border-radius:26px;background:var(--soft);padding:28px 30px;display:flex;flex-direction:column;gap:18px;transition:transform .6s var(--spring);overflow:hidden;isolation:isolate}
+.product:hover{transform:translateY(-4px)}
+.product-top{display:flex;align-items:center;gap:16px}
+.product img{width:62px;height:62px;flex:none}
+.product img.ios-icon{border-radius:15px;box-shadow:0 4px 12px #0000001c,0 0 0 .5px var(--p-line)}
+.product .platform{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.product h3{font-size:21px;letter-spacing:-.015em}
+.product p{color:var(--muted);font-size:15px;line-height:1.65}
+.product-foot{margin-top:auto;padding-top:12px;border-top:.5px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.product .go{font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:14.5px}
+.product .go b{transition:transform .5s var(--spring)}
+.product .go:hover b{transform:translateX(4px)}
+.product .sub-go{font-size:13.5px;font-weight:600;color:var(--muted);transition:color .2s}
+.product .sub-go:hover{color:var(--ink)}
+</style>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="zh">跳至正文</span><span data-l="en">Skip to main content</span></a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/yixu-logo-icon.svg" alt="">
+      <span data-l="zh">杭州熠序科技</span><span data-l="en">Yixu Technology</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="handyclip.html"><span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span></a>
+      <a href="handylens.html"><span data-l="zh">趁手相机</span><span data-l="en">HandyLens</span></a>
+      <a href="privacy.html"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></a>
+      <a href="support.html"><span data-l="zh">支持</span><span data-l="en">Support</span></a>
+      <a href="about.html" aria-current="page"><span data-l="zh">关于</span><span data-l="en">About</span></a>
+    </nav>
+    <button class="lang" type="button" aria-label="切换语言 / Switch language"><span class="l-zh">中</span><span class="l-en">EN</span></button>
+    <a class="btn btn-primary btn-sm" href="index.html#products"><span data-l="zh">查看产品</span><span data-l="en">Products</span></a>
+    <button class="menu-btn" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-controls="mobile-nav" aria-label="菜单 / Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="mobile-nav" class="mobile-menu" popover="auto" aria-label="移动端导航">
+      <a href="index.html"><span data-l="zh">首页</span><span data-l="en">Home</span></a>
+      <a href="handyclip.html"><span data-l="zh">趁手剪贴板（HandyClip）</span><span data-l="en">HandyClip (macOS)</span></a>
+      <a href="handylens.html"><span data-l="zh">趁手相机（HandyLens）</span><span data-l="en">HandyLens (iOS)</span></a>
+      <a href="support.html"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="privacy.html"><span data-l="zh">剪贴板隐私政策</span><span data-l="en">HandyClip Privacy</span></a>
+      <a href="handylens-privacy.html"><span data-l="zh">相机隐私政策</span><span data-l="en">HandyLens Privacy</span></a>
+      <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="about.html" aria-current="page"><span data-l="zh">关于我们</span><span data-l="en">About Us</span></a>
+      <div class="mobile-menu-org">
+        <span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Technology Co., Ltd</span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section style="padding-top:72px">
+    <div class="sec-head">
+      <div class="eyebrow hero-in"><span data-l="zh">开发者</span><span data-l="en">Developer</span></div>
+      <h1 class="hero-in">
+        <span data-l="zh">由杭州熠序科技<br>独立开发和运营。</span>
+        <span data-l="en">Built and run independently<br>by Yixu Technology.</span>
+      </h1>
+      <p class="hero-in">
+        <span data-l="zh">原生 macOS 与 iOS 效率与影像工具，坚持本地优先。</span>
+        <span data-l="en">Native macOS &amp; iOS utilities and camera apps, built local-first.</span>
+      </p>
+    </div>
+
+    <div class="org rv">
+      <div class="org-id">
+        <img src="assets/yixu-logo-icon.svg" alt="杭州熠序科技 Logo / Yixu Technology Logo">
+        <div>
+          <b>杭州熠序科技有限公司</b>
+          <span>Hangzhou Yixu Technology Co., Ltd</span>
+        </div>
+      </div>
+
+      <div class="org-story">
+        <p>
+          <span data-l="zh">杭州熠序科技有限公司坐标中国杭州，使用 Swift 与 Metal 原生技术打磨贴合苹果桌面与移动生态的日常软件。</span>
+          <span data-l="en">Based in Hangzhou, China, we build quiet, dependable macOS and iOS apps crafted with native Swift &amp; Metal to fit naturally into daily Apple workflows.</span>
+        </p>
+        <p>
+          <span data-l="zh">我们坚持「全部本地处理、不收集用户任何文件与数据」的工程原则，让每一款软件在设备本地即可快速响应并长期稳定服务。</span>
+          <span data-l="en">Every product we ship follows a strict local-first architecture: local on-device isolation with zero collection of user files, photos, or personal data.</span>
+        </p>
+      </div>
+
+      <dl class="org-list">
+        <div>
+          <dt><span data-l="zh">所在地</span><span data-l="en">Location</span></dt>
+          <dd><span data-l="zh">中国 · 杭州</span><span data-l="en">Hangzhou, China</span></dd>
+        </div>
+        <div>
+          <dt><span data-l="zh">官方网站</span><span data-l="en">Website</span></dt>
+          <dd><a href="https://eeeexv.cn">https://eeeexv.cn</a></dd>
+        </div>
+        <div>
+          <dt><span data-l="zh">技术支持</span><span data-l="en">Support</span></dt>
+          <dd><a href="mailto:support@eeeexv.cn">support@eeeexv.cn</a></dd>
+        </div>
+        <div>
+          <dt><span data-l="zh">开发者与咨询</span><span data-l="en">Developer &amp; Inquiries</span></dt>
+          <dd><a href="mailto:dev@eeeexv.cn">dev@eeeexv.cn</a></dd>
+        </div>
+      </dl>
+
+      <div class="org-links">
+        <a href="privacy.html"><span data-l="zh">剪贴板隐私政策</span><span data-l="en">HandyClip Privacy</span> <b>→</b></a>
+        <a href="handylens-privacy.html"><span data-l="zh">相机隐私政策</span><span data-l="en">HandyLens Privacy</span> <b>→</b></a>
+        <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span> <b>→</b></a>
+        <a href="support.html"><span data-l="zh">技术支持与常见问题</span><span data-l="en">Support &amp; FAQ</span> <b>→</b></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="pillars">
+    <div class="c-card rv">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+      <h3><span data-l="zh">原生打造</span><span data-l="en">Native</span></h3>
+      <p><span data-l="zh">用 Swift 与 Metal 原生开发，响应迅速，贴合 macOS 与 iOS 系统体验。</span><span data-l="en">Built with native Swift &amp; Metal for responsive macOS and iOS experiences.</span></p>
+    </div>
+
+    <div class="c-card rv d1">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/></svg></div>
+      <h3><span data-l="zh">本地优先</span><span data-l="en">Local-first</span></h3>
+      <p><span data-l="zh">数据处理在设备本地安全隔离完成，不上传文件，不设账号，不接入追踪 SDK。</span><span data-l="en">Processing runs in local on-device isolation with no file uploads, no accounts, and no tracking SDKs.</span></p>
+    </div>
+
+    <div class="c-card rv d2">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3><span data-l="zh">克制专注</span><span data-l="en">Focused</span></h3>
+      <p><span data-l="zh">做把一件事做顺手的小工具，随叫随到，用完就走。</span><span data-l="en">Small utilities built to do one daily job well and stay out of your way.</span></p>
+    </div>
+  </div>
+
+  <div class="sec-head products-head rv">
+    <div class="eyebrow"><span data-l="zh">旗下产品</span><span data-l="en">Our Products</span></div>
+    <h2><span data-l="zh">两款趁手工具，各自专注一件事。</span><span data-l="en">Two handy tools, each focused on one craft.</span></h2>
+  </div>
+
+  <div class="products-grid">
+    <article class="product rv">
+      <div class="product-top">
+        <img src="assets/handyclip-icon-256.png" alt="趁手剪贴板图标 / HandyClip icon">
+        <div>
+          <span class="platform">macOS 15+</span>
+          <h3><span data-l="zh">趁手剪贴板（HandyClip）</span><span data-l="en">HandyClip</span></h3>
+        </div>
+      </div>
+      <p><span data-l="zh">面向 macOS 15+ 的原生液态玻璃剪贴板工具：多选几段图文、拖拽调序、格式净化与离线搜图，一键按序批量粘贴。</span><span data-l="en">A native macOS 15+ Liquid Glass clipboard utility to select multiple texts and images, reorder them, clean formatting, search text in images, and batch-paste in one shot.</span></p>
+      <div class="product-foot">
+        <a class="go" href="handyclip.html"><span data-l="zh">访问产品页</span><span data-l="en">Explore HandyClip</span> <b>→</b></a>
+        <a class="sub-go" href="privacy.html"><span data-l="zh">隐私政策</span><span data-l="en">Privacy</span></a>
+      </div>
+    </article>
+
+    <article class="product rv d1">
+      <div class="product-top">
+        <img class="ios-icon" src="assets/handylens-icon-256.png" alt="趁手相机图标 / HandyLens icon">
+        <div>
+          <span class="platform">iOS 18+ · iPhone</span>
+          <h3><span data-l="zh">趁手相机（HandyLens）</span><span data-l="en">HandyLens</span></h3>
+        </div>
+      </div>
+      <p><span data-l="zh">面向 iPhone 的原生 3D LUT 胶片相机与无损暗房：16 套原创胶片配方 60fps 实时取景、48MP 直出、Live 实况调色、十维精修自创与画廊相框装裱。</span><span data-l="en">A native iOS 18+ 3D LUT film camera and non-destructive darkroom: 16 original film looks at 60fps, 48MP capture, graded Live Photos, 10-axis custom recipes, and gallery framing.</span></p>
+      <div class="product-foot">
+        <a class="go" href="handylens.html"><span data-l="zh">访问产品页</span><span data-l="en">Explore HandyLens</span> <b>→</b></a>
+        <a class="sub-go" href="https://apps.apple.com/us/app/%E8%B6%81%E6%89%8B%E7%9B%B8%E6%9C%BA/id6845515761" target="_blank" rel="noopener"><span data-l="zh">App Store ↗</span><span data-l="en">App Store ↗</span></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-legal">
+      <span><span data-l="zh">© 2026 杭州熠序科技有限公司</span><span data-l="en">© 2026 Hangzhou Yixu Technology Co., Ltd</span></span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026034521号-1</a>
+    </div>
+    <nav>
+      <a href="index.html"><span data-l="zh">首页</span><span data-l="en">Home</span></a>
+      <a href="handyclip.html"><span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span></a>
+      <a href="handylens.html"><span data-l="zh">趁手相机</span><span data-l="en">HandyLens</span></a>
+      <a href="support.html"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="privacy.html"><span data-l="zh">剪贴板隐私</span><span data-l="en">HandyClip Privacy</span></a>
+      <a href="handylens-privacy.html"><span data-l="zh">相机隐私</span><span data-l="en">HandyLens Privacy</span></a>
+      <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="about.html" aria-current="page"><span data-l="zh">关于我们</span><span data-l="en">About</span></a>
+      <a href="mailto:support@eeeexv.cn"><span data-l="zh">联系我们</span><span data-l="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

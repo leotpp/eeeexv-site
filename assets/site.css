@@ -51,6 +51,7 @@ a.skip:focus{top:12px}
 .lang{display:inline-flex;padding:2px;border-radius:999px;background:var(--soft);font:600 12px var(--f);border:0;cursor:pointer;color:var(--muted)}
 .lang span{padding:4px 9px;border-radius:999px;transition:background .3s,color .3s}
 html:not([lang="en"]) .lang .l-zh, html[lang="en"] .lang .l-en{background:var(--p-canvas);color:var(--ink);box-shadow:0 1px 2px #0000001a}
+@media (width<860px){.nav .wrap{gap:14px}.nav-links{gap:14px}}
 @media (width<760px){.nav .wrap{gap:10px}.nav-links{display:none}.lang{margin-left:auto}.brand .by{display:none}}
 
 /* ---------- 移动端菜单（Popover） ---------- */

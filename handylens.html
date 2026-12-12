@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="zh-CN" data-title-zh="趁手相机（HandyLens）· 杭州熠序科技" data-title-en="HandyLens · Hangzhou Yixu Technology">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>趁手相机（HandyLens）· 杭州熠序科技</title>
+<meta name="description" content="趁手相机（HandyLens）：16 套原创 3D LUT 胶片配方，60fps 实时取景直出。支持 48MP 高清拍摄、Live 实况调色、十维微调自创配方、批量暗房与画廊相框装裱，100% 设备本地零上传。">
+<link rel="icon" href="assets/handylens-icon-256.png">
+<link rel="apple-touch-icon" href="assets/handylens-icon-256.png">
+<script>try{var l=localStorage.getItem('hc-lang')||((navigator.language||'').toLowerCase().startsWith('zh')?'zh':'en');document.documentElement.lang=l==='en'?'en':'zh-CN'}catch(e){}</script>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- iOS 图标圆角对齐 ---------- */
+.brand img{border-radius:7.5px;box-shadow:0 1px 3px #0000001f,0 0 0 .5px var(--p-line)}
+
+/* ---------- Hero ---------- */
+.hero{text-align:center;padding-top:72px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--muted);
+  transition:border-color .2s,transform .5s var(--spring)}
+.pill:hover{border-color:var(--faint);transform:translateY(-1px)}
+.pill b{background:color-mix(in oklab,var(--accent) 16%,transparent);color:var(--accent);border-radius:999px;padding:1px 9px;font-weight:600}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin-top:24px}
+.hero h1 .hl{background:linear-gradient(100deg,#1a7cff,#5b8cff 40%,#9b6bff 70%,#1a7cff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.lede{color:var(--muted);font-size:19px;line-height:1.55;margin-top:20px}
+.lede .line{display:block}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:32px}
+.meta{color:var(--muted);font-size:13px;margin-top:14px;font-variant-numeric:tabular-nums}
+
+/* hero 文字逐段弹入 */
+.hero .in-seq{opacity:0;transform:translateY(18px) scale(.98);animation:rise 1s var(--spring-soft) forwards}
+.hero .in-seq:nth-child(2){animation-delay:.08s}.hero .in-seq:nth-child(3){animation-delay:.16s}
+.hero .in-seq:nth-child(4){animation-delay:.24s}.hero .in-seq:nth-child(5){animation-delay:.32s}
+
+/* ---------- 跑马灯 ---------- */
+.marquee{margin-top:64px;display:grid;gap:10px;overflow:hidden;mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000);-webkit-mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
+.m-row{display:flex;width:max-content;gap:10px;animation:slide 62s linear infinite}
+.m-row.rev{animation-direction:reverse;animation-duration:72s}
+.marquee:hover .m-row{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(calc(-50% - 5px))}}
+.m-card{display:flex;align-items:center;gap:12px;width:290px;padding:12px 14px;border-radius:14px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line),0 2px 8px #0000000a;font-size:13px;line-height:1.35;
+  transition:transform .6s var(--spring),box-shadow .3s}
+.m-card:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 0 0 .5px var(--p-line),0 10px 24px #00000017}
+.m-card b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-card small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.m-card>div{min-width:0}
+.m-card.feat{background:var(--soft);box-shadow:none}
+.lut-chip{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 10px/1 var(--mono);letter-spacing:-.02em;box-shadow:inset 0 1px 0 #ffffff40,0 2px 6px #00000018}
+.feat-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.feat-ic svg{width:18px;height:18px}
+
+/* ---------- 主演示切换栏与暂停控制 ---------- */
+.stage-sec{padding-top:72px}
+.stage-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.stage-tabs{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:2px;max-width:100%;overflow-x:auto;padding:3px;border-radius:999px;background:var(--soft);box-shadow:0 0 0 .5px var(--p-line);scroll-snap-type:inline proximity;scrollbar-width:none}
+.stage-tabs::-webkit-scrollbar{display:none}
+.stage-tabs [role="tab"]{position:relative;flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 16px;border:0;border-radius:999px;background:transparent;color:var(--muted);font:600 13.5px/1.2 var(--f);cursor:pointer;white-space:nowrap;scroll-snap-align:start;transition:color .2s,background-color .2s,box-shadow .2s}
+.stage-tabs [role="tab"] svg{width:14px;height:14px;flex:none}
+.stage-tabs [role="tab"]:hover{color:var(--ink)}
+.stage-tabs [role="tab"][aria-selected="true"]{background:var(--p-canvas);color:var(--ink);box-shadow:0 1px 3px #0000001a}
+.stage-tabs [role="tab"][aria-selected="true"]::after{content:"";position:absolute;inset:auto 18px 2px;border-bottom:2px solid var(--accent);border-radius:2px}
+.stage-pause{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:0;border-radius:999px;background:var(--soft);box-shadow:0 0 0 .5px var(--p-line);color:var(--muted);font:600 13px/1.2 var(--f);cursor:pointer;white-space:nowrap;transition:color .2s,background-color .2s,transform .4s var(--spring)}
+.stage-pause:hover{color:var(--ink);background:color-mix(in oklab,var(--soft) 60%,var(--p-canvas))}
+.stage-pause:active{transform:scale(.95)}
+.stage-pause svg{width:13px;height:13px;flex:none}
+.stage-panels{display:grid}
+.stage-panel{grid-area:1/1;min-width:0}
+
+/* ---------- 1000x600 主演示舞台 ---------- */
+.stage-tilt{perspective:1600px}
+.stage-wrap{position:relative;aspect-ratio:1000/600;border-radius:20px;overflow:hidden;box-shadow:0 0 0 .5px var(--p-line),0 30px 80px -20px #0f2a6040,0 12px 30px -12px #00000026;
+  transform-style:preserve-3d;will-change:transform}
+.stage{position:absolute;left:0;top:0;width:1000px;height:600px;transform-origin:0 0;transform:scale(var(--s,1));
+  background:radial-gradient(60% 70% at 15% 20%,var(--wall-a),transparent 70%),radial-gradient(60% 70% at 90% 85%,var(--wall-c),transparent 70%),var(--wall-b);
+  font:13px/1.4 var(--f);color:var(--ink);user-select:none}
+
+/* 真机 iPhone 框架（浅色液态玻璃 App 画风始终忠于真机） */
+.iphone{position:absolute;left:44px;top:22px;width:286px;height:556px;border-radius:46px;padding:9px;
+  background:linear-gradient(150deg,#2c2e33,#18191c 50%,#26282c);
+  box-shadow:0 0 0 1px #ffffff26,0 28px 60px -14px #00000059,0 8px 20px -6px #00000033}
+.iphone-screen{position:relative;width:100%;height:100%;border-radius:38px;background:#f7f7f8;color:#141416;overflow:hidden;display:flex;flex-direction:column}
+.island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:76px;height:21px;border-radius:999px;background:#111;z-index:20}
+.sb-ios{height:34px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;font:600 10.5px var(--f);color:#141416;flex:none;z-index:10}
+.sb-ios .sb-r{display:flex;align-items:center;gap:4px}
+.sb-ios .batt{width:17px;height:9px;border-radius:2.5px;border:1px solid #14141688;padding:1px;display:flex;align-items:center}
+.sb-ios .batt i{display:block;width:11px;height:100%;border-radius:1px;background:#141416}
+.home-ind{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:96px;height:4px;border-radius:999px;background:#14141630;z-index:20}
+
+/* iPhone 内顶栏 */
+.app-top{height:34px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex:none}
+.g-pill{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:999px;background:rgba(255,255,255,.82);box-shadow:0 0 0 .5px rgba(20,20,22,.1),0 2px 6px rgba(0,0,0,.06);font-size:10.5px;font-weight:600;color:#141416;white-space:nowrap}
+.g-pill.dark{background:#141416;color:#fff;box-shadow:none}
+.g-pill.live-on{color:#d98b00}
+.g-btn{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.82);box-shadow:0 0 0 .5px rgba(20,20,22,.1),0 2px 6px rgba(0,0,0,.06);color:#141416;font-size:10px;font-weight:700}
+.g-btn svg{width:13px;height:13px}
+
+/* 取景器 */
+.vf-wrap{position:relative;margin:4px 12px 0;height:278px;border-radius:16px;overflow:hidden;background:#121316;box-shadow:0 6px 20px -8px rgba(0,0,0,.22);flex:none}
+.vf-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .55s var(--ease),transform .65s var(--spring)}
+.vf-bloom{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(60% 50% at 50% 30%,rgba(255,220,175,.38),transparent 70%),radial-gradient(45% 45% at 72% 45%,rgba(255,112,76,.26),transparent 72%);mix-blend-mode:screen;transition:opacity .5s var(--ease)}
+.vf-grain{position:absolute;inset:0;pointer-events:none;opacity:0;background-image:radial-gradient(rgba(255,255,255,.22) .7px,transparent .7px),radial-gradient(rgba(0,0,0,.18) .7px,transparent .7px);background-size:6px 6px;background-position:0 0,3px 3px;mix-blend-mode:overlay;transition:opacity .5s}
+.vf-grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 33.1%,rgba(255,255,255,.28) 33.3%,transparent 33.5%,transparent 66.4%,rgba(255,255,255,.28) 66.6%,transparent 66.8%),linear-gradient(to bottom,transparent 33.1%,rgba(255,255,255,.28) 33.3%,transparent 33.5%,transparent 66.4%,rgba(255,255,255,.28) 66.6%,transparent 66.8%)}
+.vf-badge{position:absolute;right:8px;top:8px;padding:3px 9px;border-radius:999px;background:rgba(20,20,22,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:10px;font-weight:600;transition:transform .4s var(--spring)}
+.vf-badge.pop{transform:scale(1.12)}
+.vf-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .12s}
+.vf-flash.on{opacity:.85}
+.lens-bar{position:absolute;left:0;right:0;bottom:8px;margin-inline:auto;width:fit-content;display:inline-flex;gap:3px;padding:3px;border-radius:999px;background:rgba(20,20,22,.56);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lens-bar span{width:24px;height:20px;border-radius:999px;display:grid;place-items:center;font:700 9.5px var(--f);color:rgba(255,255,255,.78);transition:background .25s,color .25s,transform .4s var(--spring)}
+.lens-bar span.on{background:#fff;color:#141416;transform:scale(1.06)}
+
+/* 相机工具栏 + 滤镜胶片条 + 快门 */
+.cam-tools{display:flex;justify-content:center;gap:5px;padding:8px 12px 6px}
+.cam-tools span{padding:4px 9px;border-radius:999px;background:rgba(20,20,22,.06);font-size:10px;font-weight:600;color:#48484d;transition:background .2s,color .2s}
+.cam-tools span.on{background:#141416;color:#fff}
+.swatches{display:flex;gap:7px;padding:4px 12px 8px;overflow:hidden}
+.sw{flex:1;min-width:0;display:grid;justify-items:center;gap:3px;transition:transform .45s var(--spring)}
+.sw-box{width:42px;height:42px;border-radius:10px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(20,20,22,.1);transition:box-shadow .25s,transform .4s var(--spring)}
+.sw-box img{width:100%;height:100%;object-fit:cover}
+.sw.on .sw-box{box-shadow:0 0 0 2.2px #141416,0 4px 10px rgba(0,0,0,.18);transform:translateY(-2px)}
+.sw.press .sw-box{transform:scale(.9)}
+.sw small{font-size:9.5px;font-weight:600;color:#6e6e73;white-space:nowrap}
+.sw.on small{color:#141416;font-weight:700}
+.shutter-row{margin-top:auto;padding:4px 20px 18px;display:flex;align-items:center;justify-content:space-between}
+.alb-thumb{width:38px;height:38px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px rgba(20,20,22,.12);background:#e5e5ea;transition:transform .5s var(--spring)}
+.alb-thumb.pop{transform:scale(1.18)}
+.alb-thumb img{width:100%;height:100%;object-fit:cover;transition:filter .35s}
+.shutter{width:54px;height:54px;border-radius:50%;padding:4px;box-shadow:inset 0 0 0 2.5px #141416;display:grid;place-items:center;transition:transform .35s var(--spring)}
+.shutter i{display:block;width:100%;height:100%;border-radius:50%;background:#141416;transition:transform .25s var(--spring)}
+.shutter.press{transform:scale(.92)}
+.shutter.press i{transform:scale(.84)}
+.flip-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,22,.07);color:#141416}
+.flip-btn svg{width:17px;height:17px}
+
+/* 右侧伴随检视面板（1000x600 舞台平衡布局） */
+.side-panel{position:absolute;left:364px;right:34px;top:36px;bottom:36px;border-radius:24px;padding:22px 24px;
+  background:var(--glass);backdrop-filter:blur(30px) saturate(175%);-webkit-backdrop-filter:blur(30px) saturate(175%);
+  box-shadow:0 0 0 .5px var(--p-line-strong),inset 0 1px 0 #ffffff80,0 30px 70px -18px #1a3c8a44;
+  display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.sp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sp-title{display:flex;align-items:center;gap:10px}
+.sp-title img{width:28px;height:28px;border-radius:7px;box-shadow:0 0 0 .5px var(--p-line)}
+.sp-title b{display:block;font-size:15px;font-weight:700;letter-spacing:-.015em}
+.sp-title small{display:block;font-size:11.5px;color:var(--muted)}
+.sp-tag{padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font:700 11px var(--mono)}
+
+.lut-board{padding:16px;border-radius:16px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);display:grid;gap:12px}
+.lut-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lut-name{display:flex;align-items:baseline;gap:8px}
+.lut-name strong{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.lut-name code{font:600 11px var(--mono);padding:2px 7px;border-radius:6px;background:var(--p-field);color:var(--muted)}
+.lut-desc{font-size:12.5px;color:var(--muted)}
+.lut-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:14px}
+.lut-palette i{display:block;border-radius:999px;transition:background-color .45s var(--ease)}
+.lut-specs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lut-spec{padding:9px 11px;border-radius:11px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line)}
+.lut-spec span{display:block;font-size:10.5px;color:var(--muted)}
+.lut-spec strong{display:block;font-size:13.5px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}
+
+.capture-tray{flex:1;padding:14px 16px;border-radius:16px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);display:flex;flex-direction:column;gap:10px;min-height:0}
+.tray-hd{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;color:var(--muted)}
+.tray-hd b{color:var(--ink)}
+.tray-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;min-height:0}
+.cap-card{position:relative;border-radius:12px;overflow:hidden;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);opacity:.45;transform:scale(.96);transition:opacity .45s,transform .65s var(--spring),box-shadow .3s}
+.cap-card.ready{opacity:1;transform:none}
+.cap-card.fresh{opacity:1;transform:none;box-shadow:0 0 0 1.8px var(--accent),0 10px 22px -8px color-mix(in oklab,var(--accent) 45%,transparent)}
+.cap-card img{width:100%;height:100%;object-fit:cover}
+.cap-card em{position:absolute;left:6px;bottom:6px;font-style:normal;padding:2px 6px;border-radius:6px;background:rgba(14,15,18,.72);color:#fff;font:600 9.5px var(--mono)}
+
+/* ---------- 场景 2：十维微调面板（iPhone 内 Light Liquid Glass） ---------- */
+.vf-wrap.compact{height:230px}
+.tune-sheet{margin:8px 10px 16px;padding:10px 10px 11px;border-radius:20px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 0 0 .5px rgba(20,20,22,.1),0 10px 26px -10px rgba(0,0,0,.16);display:grid;gap:8px;flex:1;align-content:start}
+.ts-hd{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ts-hd b{font-size:12px;font-weight:700;color:#141416}
+.ts-save{padding:3px 8px;border-radius:999px;background:#141416;color:#fff;font-size:9.5px;font-weight:600;transition:transform .35s var(--spring),background .25s}
+.ts-save.press{transform:scale(.9)}
+.ts-save.saved{background:#1f9d46}
+.ts-seg{display:grid;grid-template-columns:1fr 1fr;padding:2px;border-radius:9px;background:rgba(20,20,22,.08);font-size:10px;font-weight:600;text-align:center}
+.ts-seg span{padding:4px 0;border-radius:7px;color:#48484d;transition:background .25s,color .25s}
+.ts-seg span.on{background:#fff;color:#141416;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.ts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.ts-grid[hidden]{display:none}
+.ts-cell{padding:6px 4px;border-radius:9px;background:rgba(20,20,22,.055);text-align:center;transition:background .25s,color .25s,transform .35s var(--spring)}
+.ts-cell.on{background:#141416;color:#fff;transform:scale(1.03)}
+.ts-cell span{display:block;font-size:9px;opacity:.76}
+.ts-cell b{display:block;font:700 10.5px var(--mono);margin-top:1px}
+.ts-slider{display:flex;align-items:center;gap:6px;padding-top:2px}
+.ts-nudge{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(20,20,22,.08);font-size:12px;font-weight:600;color:#141416;flex:none}
+.ts-track{position:relative;flex:1;height:4px;border-radius:999px;background:rgba(20,20,22,.16)}
+.ts-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:#141416;width:50%;transition:width .55s var(--ease)}
+.ts-thumb{position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(20,20,22,.22),0 2px 6px rgba(0,0,0,.22);transform:translate(-50%,-50%);transition:left .55s var(--ease)}
+
+/* 右侧十维配方条 */
+.axis-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.axis-row{padding:9px 11px;border-radius:12px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);display:grid;gap:5px;transition:box-shadow .25s}
+.axis-row.hi{box-shadow:0 0 0 1.4px var(--accent)}
+.axis-top{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600}
+.axis-top code{font:700 11px var(--mono);color:var(--accent)}
+.axis-bar{height:5px;border-radius:999px;background:var(--p-field);overflow:hidden}
+.axis-bar i{display:block;height:100%;border-radius:999px;background:var(--ink);transition:width .55s var(--ease)}
+.recipe-shelf{margin-top:auto;padding:13px 15px;border-radius:16px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);display:grid;gap:8px}
+.recipe-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:11px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);font-size:12px}
+.recipe-row.new-rec{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .4s,transform .65s var(--spring);background:color-mix(in oklab,var(--accent) 10%,var(--p-canvas));box-shadow:0 0 0 1.2px color-mix(in oklab,var(--accent) 42%,transparent)}
+.recipe-row.new-rec.on{opacity:1;transform:none}
+.recipe-dot{width:24px;height:24px;border-radius:7px;flex:none;display:grid;place-items:center;color:#fff;font:700 11px var(--f)}
+.recipe-row b{display:block;font-size:12.5px}
+.recipe-row small{display:block;font-size:11px;color:var(--muted)}
+.recipe-pin{margin-left:auto;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:10.5px;font-weight:700}
+
+/* ---------- 场景 3：批量暗房分屏对比 & 画廊相框 ---------- */
+.dk-stage{position:relative;margin:4px 12px 0;height:328px;border-radius:16px;background:#efeff1;display:grid;place-items:center;overflow:hidden;padding:0;transition:padding .55s var(--spring),background-color .45s}
+.dk-stage.framed{padding:14px 14px 10px;background:#eae8e2}
+.dk-frame-box{position:relative;width:100%;height:100%;border-radius:12px;overflow:hidden;background:#f7f4ec;display:flex;flex-direction:column;transition:padding .55s var(--spring),box-shadow .45s,border-radius .45s}
+.dk-stage.framed .dk-frame-box{padding:11px 11px 8px;border-radius:4px;box-shadow:0 16px 32px -12px rgba(0,0,0,.32),0 0 0 .5px rgba(20,20,22,.1)}
+.dk-photo-area{position:relative;flex:1;min-height:0;overflow:hidden;border-radius:10px;transition:border-radius .4s}
+.dk-stage.framed .dk-photo-area{border-radius:2px}
+.dk-photo-area img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dk-after{clip-path:inset(0 0 0 50%);transition:clip-path .75s var(--ease)}
+.dk-divider{position:absolute;top:0;bottom:0;left:50%;width:1.5px;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.45);transition:left .75s var(--ease),opacity .3s}
+.dk-handle{position:absolute;top:50%;left:50%;margin:-12px 0 0 -12px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.94);color:#141416;display:grid;place-items:center;font:700 10px var(--f);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.dk-tag-l,.dk-tag-r{position:absolute;top:8px;padding:2px 7px;border-radius:999px;background:rgba(20,20,22,.6);color:#fff;font-size:9.5px;font-weight:600;transition:opacity .3s}
+.dk-tag-l{left:8px}.dk-tag-r{right:8px}
+.dk-stage.framed .dk-divider,.dk-stage.framed .dk-tag-l,.dk-stage.framed .dk-tag-r{opacity:0}
+.dk-inscr{height:0;flex-shrink:0;opacity:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:9.5px;line-height:1.25;color:#555046;transition:height .45s var(--spring),opacity .35s,padding-top .4s}
+.dk-stage.framed .dk-inscr{height:36px;opacity:1;padding-top:7px}
+.dk-inscr b{font-weight:700;color:#1d1b18;letter-spacing:.01em;line-height:1.25;white-space:nowrap}
+.dk-inscr > span{font-family:var(--mono);font-size:8px;line-height:1.25;opacity:.78;white-space:nowrap}
+
+.dk-bottom{margin-top:auto;padding:10px 12px 18px;display:grid;gap:8px}
+.dk-strip{display:flex;align-items:center;justify-content:center;gap:6px}
+.dk-mini{width:34px;height:42px;border-radius:7px;overflow:hidden;opacity:.62;transform:scale(.92);box-shadow:0 0 0 1px rgba(20,20,22,.1);transition:transform .45s var(--spring),opacity .3s,box-shadow .3s}
+.dk-mini.on{opacity:1;transform:scale(1.06);box-shadow:0 0 0 2px #141416}
+.dk-mini img{width:100%;height:100%;object-fit:cover}
+.dk-actions{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.dk-btn{flex:1;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:rgba(20,20,22,.07);color:#141416;font-size:10px;font-weight:700;transition:background .25s,color .25s,transform .35s var(--spring)}
+.dk-btn.primary{background:#141416;color:#fff}
+.dk-btn.press{transform:scale(.92)}
+
+/* 右侧批量与画廊装裱面板 */
+.batch-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.b-slot{position:relative;aspect-ratio:3/4;border-radius:9px;overflow:hidden;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);transition:transform .45s var(--spring),box-shadow .3s}
+.b-slot img{width:100%;height:100%;object-fit:cover;transition:filter .45s}
+.b-slot.synced{box-shadow:0 0 0 1.6px var(--green)}
+.b-slot.synced img{filter:contrast(1.08) saturate(1.18)}
+.b-chk{position:absolute;right:4px;bottom:4px;width:15px;height:15px;border-radius:50%;background:var(--green);color:#fff;font-size:9px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .45s var(--spring)}
+.b-slot.synced .b-chk{transform:scale(1)}
+
+.paper-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.paper-opt{padding:10px 12px;border-radius:12px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;transition:box-shadow .25s,transform .4s var(--spring)}
+.paper-opt.on{box-shadow:0 0 0 1.6px var(--accent);transform:translateY(-1px)}
+.paper-swatch{width:20px;height:20px;border-radius:6px;flex:none;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+.exif-chips{display:flex;flex-wrap:wrap;gap:6px}
+.exif-chip{padding:4px 10px;border-radius:999px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line);font-size:11.5px;font-weight:600;color:var(--muted);transition:background .25s,color .25s}
+.exif-chip.on{background:var(--accent-soft);color:var(--accent);box-shadow:none}
+
+/* 触控光点 + Toast + 步骤胶囊 */
+.touch-dot{position:absolute;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;z-index:30;pointer-events:none;
+  background:radial-gradient(circle,rgba(26,124,255,.35) 0%,rgba(26,124,255,.14) 55%,transparent 72%);
+  box-shadow:0 0 0 2px rgba(255,255,255,.92),0 0 0 3.5px rgba(26,124,255,.55),0 6px 14px rgba(0,0,0,.22);
+  transition:transform .72s var(--ease)}
+.touch-dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--accent);opacity:0;transform:scale(.6)}
+.touch-dot.tap{transform-origin:center}
+.touch-dot.tap::after{animation:tapring .5s ease-out}
+@keyframes tapring{0%{opacity:.9;transform:scale(.55)}100%{opacity:0;transform:scale(1.65)}}
+
+.toast{position:absolute;left:50%;bottom:22px;transform:translate(-50%,16px) scale(.9);opacity:0;padding:8px 16px;border-radius:999px;background:#1d1d1fe6;color:#fff;font-size:12.5px;font-weight:600;display:flex;gap:8px;align-items:center;z-index:35;
+  transition:transform .7s var(--spring),opacity .3s;white-space:nowrap}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.toast i{width:16px;height:16px;border-radius:50%;background:var(--green);display:grid;place-items:center}
+.toast i svg{width:10px;height:10px}
+.caption{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:13px}
+.caption>span{display:inline-flex;align-items:center;gap:7px;transition:color .3s}
+.caption>span.on{color:var(--ink)}
+.caption>span i{width:6px;height:6px;border-radius:50%;background:var(--line);transition:background .3s,transform .5s var(--spring)}
+.caption>span.on i{background:var(--accent);transform:scale(1.5)}
+
+/* ---------- 对比双大卡 + 宽卡 ---------- */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:56px}
+@media (width<860px){.duo{grid-template-columns:1fr}}
+.card{position:relative;border-radius:24px;background:var(--soft);overflow:hidden;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),color-mix(in oklab,var(--accent) 10%,transparent),transparent 60%)}
+.card:hover::before{opacity:1}
+.card .txt{padding:32px 32px 0}
+.card h3{font-size:26px;letter-spacing:-.02em;line-height:1.2;margin-top:6px}
+.card .txt p{color:var(--muted);margin-top:10px;font-size:15.5px}
+.demo{position:relative;height:300px;margin-top:24px;display:grid;place-items:center;font:13px/1.4 var(--f)}
+.ui{background:var(--p-canvas);border-radius:14px;box-shadow:0 0 0 .5px var(--p-line),0 12px 30px -10px #0000002a}
+
+/* 左大卡：分屏对比自动擦除 */
+.split-demo{width:340px;height:212px;padding:10px;display:grid}
+.split-box{position:relative;border-radius:10px;overflow:hidden}
+.split-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split-graded{animation:splitwipe 6s infinite}
+@keyframes splitwipe{0%,16%{clip-path:inset(0 0 0 22%)}46%,62%{clip-path:inset(0 0 0 82%)}92%,100%{clip-path:inset(0 0 0 22%)}}
+.split-line{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.55);animation:splitbar 6s infinite}
+@keyframes splitbar{0%,16%{left:22%}46%,62%{left:82%}92%,100%{left:22%}}
+.split-line::after{content:"‹›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:50%;background:#fff;color:#141416;display:grid;place-items:center;font:700 11px var(--f);box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.split-pill{position:absolute;bottom:8px;padding:3px 9px;border-radius:999px;background:rgba(16,17,20,.68);color:#fff;font-size:11px;font-weight:600}
+.split-pill.l{left:8px}.split-pill.r{right:8px}
+
+/* 右大卡：十维精修滑杆动画 */
+.tune-demo{width:340px;padding:16px;display:grid;gap:12px}
+.td-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.td-head b{color:var(--ink);font-size:13px}
+.td-bars{display:grid;gap:9px}
+.td-row{display:grid;grid-template-columns:56px 1fr 38px;align-items:center;gap:10px;font-size:12px}
+.td-row code{text-align:right;font:600 11px var(--mono);color:var(--muted)}
+.td-track{height:6px;border-radius:999px;background:var(--p-field);overflow:hidden}
+.td-track i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+.td-b1{animation:tdb1 6s infinite}.td-b2{animation:tdb2 6s infinite}.td-b3{animation:tdb3 6s infinite}.td-b4{animation:tdb4 6s infinite}
+@keyframes tdb1{0%,100%{width:44%}45%,72%{width:78%}}
+@keyframes tdb2{0%,100%{width:26%}48%,75%{width:68%}}
+@keyframes tdb3{0%,100%{width:18%}52%,78%{width:62%}}
+@keyframes tdb4{0%,100%{width:32%}55%,80%{width:54%}}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:color-mix(in oklab,var(--green) 14%,transparent);color:var(--green);font-size:12px;font-weight:600;justify-self:start;animation:badge 6s infinite}
+.badge svg{width:12px;height:12px}
+@keyframes badge{0%,42%{transform:scale(.75);opacity:0}52%,88%{transform:none;opacity:1}100%{opacity:0}}
+
+/* 宽幅 Pro 亮点大卡 */
+.card-wide{margin-top:16px;display:grid;grid-template-columns:1.05fr 1fr;gap:16px;align-items:center}
+@media (width<860px){.card-wide{grid-template-columns:1fr}}
+.card-wide .txt{padding:32px}
+@media (width<860px){.card-wide .txt{padding:32px 32px 0}}
+.pro-tag{display:inline-flex;align-items:center;padding:1px 8px;margin-right:6px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;vertical-align:1px}
+.card-wide .demo{margin-top:0;height:auto;padding:24px 32px 24px 0}
+@media (width<860px){.card-wide .demo{padding:20px 24px 28px}}
+.frame-wide{width:100%;max-width:420px;padding:16px;display:grid;gap:12px}
+.fw-gallery{display:grid;grid-template-columns:136px 1fr;gap:14px;align-items:center;padding:12px;border-radius:12px;background:var(--p-card);box-shadow:0 0 0 .5px var(--p-line)}
+.fw-mat{padding:9px 9px 7px;border-radius:4px;box-shadow:0 10px 22px -8px rgba(0,0,0,.28);display:grid;gap:6px;animation:matcycle 9s infinite}
+@keyframes matcycle{
+  0%,28%{background:#ffffff;color:#1d1d1f}
+  33%,61%{background:#18191c;color:#f2f2f4}
+  66%,94%{background:#f3ede0;color:#2c2720}
+  100%{background:#ffffff;color:#1d1d1f}
+}
+.fw-mat img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
+.fw-mat small{font:600 8.5px/1.2 var(--mono);text-align:center;opacity:.82}
+.fw-specs{display:grid;gap:8px}
+.fw-chips{display:flex;flex-wrap:wrap;gap:5px}
+.fw-chip{padding:3px 8px;border-radius:7px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font:600 11px var(--mono);color:var(--ink)}
+.fw-chip.out{background:var(--accent);color:#fff;box-shadow:none}
+.fw-direct{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:11px;background:color-mix(in oklab,var(--green) 10%,transparent);font-size:12px}
+.fw-direct b{color:var(--green);font-weight:600}
+
+/* ---------- 9 宫格 Bento ---------- */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+@media (width<900px){.bento{grid-template-columns:1fr 1fr}}
+@media (width<600px){.bento{grid-template-columns:1fr}}
+.tile{position:relative;border-radius:22px;background:var(--soft);padding:22px;overflow:hidden;isolation:isolate;transition:transform .6s var(--spring)}
+.tile:hover{transform:translateY(-4px)}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),color-mix(in oklab,var(--accent) 10%,transparent),transparent 60%)}
+.tile:hover::before{opacity:1}
+.tile h4{margin:0;font-size:16px;font-weight:600}
+.tile p{color:var(--muted);font-size:14px;margin-top:4px}
+.tile .demo{height:164px;margin-top:14px}
+
+/* Bento 1: 16 LUT 色卡 */
+.b-luts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:236px}
+.b-luts span{height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 10px var(--mono);box-shadow:0 4px 10px -4px rgba(0,0,0,.28);animation:lutpop 6s infinite}
+.b-luts span:nth-child(2){animation-delay:.3s}.b-luts span:nth-child(3){animation-delay:.6s}.b-luts span:nth-child(4){animation-delay:.9s}
+.b-luts span:nth-child(5){animation-delay:1.2s}.b-luts span:nth-child(6){animation-delay:1.5s}.b-luts span:nth-child(7){animation-delay:1.8s}.b-luts span:nth-child(8){animation-delay:2.1s}
+@keyframes lutpop{0%,70%,100%{transform:none}15%{transform:translateY(-4px) scale(1.06)}}
+
+/* Bento 2: 街拍三档分段 */
+.seg3{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:2px;border-radius:9px;background:var(--p-field);font-size:12px;font-weight:600;text-align:center}
+.seg3>span{position:relative;z-index:1;padding:4px 0;color:var(--muted)}
+.seg3 i{position:absolute;top:2px;bottom:2px;left:2px;width:calc((100% - 4px)/3);border-radius:7px;background:var(--p-canvas);box-shadow:0 1px 3px #0000001f;animation:thumb 6s infinite}
+@keyframes thumb{0%,26%{transform:none}33%,59%{transform:translateX(100%)}66%,92%{transform:translateX(200%)}96%,100%{transform:none}}
+.b-street{width:238px;padding:12px;display:grid;gap:11px}
+.b-contrast-bar{height:8px;border-radius:999px;background:var(--p-field);overflow:hidden}
+.b-contrast-bar i{display:block;height:100%;border-radius:999px;background:var(--ink);transform-origin:left;animation:sbar 6s infinite}
+@keyframes sbar{0%,26%{transform:scaleX(.42)}33%,59%{transform:scaleX(.72)}66%,92%{transform:scaleX(.98)}96%,100%{transform:scaleX(.42)}}
+
+/* Bento 3: 全物理焦段 */
+.b-focal{display:grid;justify-items:center;gap:12px}
+.b-lenses{display:flex;gap:8px;padding:5px;border-radius:999px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line)}
+.b-lenses span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--f);color:var(--muted)}
+.b-lenses span:nth-child(2){animation:l2 6s infinite}
+.b-lenses span:nth-child(3){animation:l3 6s infinite}
+@keyframes l2{0%,44%,94%,100%{background:var(--ink);color:var(--bg);transform:scale(1.06)}50%,88%{background:transparent;color:var(--muted);transform:none}}
+@keyframes l3{0%,44%,94%,100%{background:transparent;color:var(--muted);transform:none}50%,88%{background:var(--ink);color:var(--bg);transform:scale(1.06)}}
+.b-mm{font:600 12px var(--mono);color:var(--muted)}
+
+/* Bento 4: 24MP / 48MP */
+.b-mp{width:236px;padding:13px;display:grid;gap:10px}
+.mp-row{display:flex;justify-content:space-between;align-items:center}
+.mp-pill{padding:4px 10px;border-radius:999px;font:700 12px var(--mono);background:var(--accent-soft);color:var(--accent);animation:mppulse 5s infinite}
+@keyframes mppulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.mp-bars{display:grid;gap:5px}
+.mp-bars i{display:block;height:6px;border-radius:4px;background:var(--p-field)}
+.mp-bars i:first-child{width:100%;background:color-mix(in oklab,var(--accent) 40%,transparent)}
+.mp-bars i:nth-child(2){width:78%;background:color-mix(in oklab,var(--accent) 26%,transparent)}
+
+/* Bento 5: Live 实况 */
+.b-live{display:grid;justify-items:center;gap:10px}
+.live-ring{position:relative;width:54px;height:54px;display:grid;place-items:center;color:#d98b00}
+.live-ring svg{width:42px;height:42px;animation:livepulse 3.6s ease-in-out infinite}
+@keyframes livepulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.live-pill{padding:4px 11px;border-radius:999px;background:var(--p-canvas);box-shadow:0 0 0 .5px var(--p-line);font-size:12px;font-weight:600;color:var(--ink)}
+
+/* Bento 6: 5 种画幅 */
+.b-aspect{display:grid;justify-items:center;gap:10px}
+.aspect-box{width:84px;height:112px;border-radius:10px;border:2px solid var(--accent);background:color-mix(in oklab,var(--accent) 8%,var(--p-canvas));position:relative;animation:aspectmorph 7s ease-in-out infinite}
+.aspect-box::before{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 33%,color-mix(in oklab,var(--accent) 30%,transparent) 33.5%,transparent 34%,transparent 66%,color-mix(in oklab,var(--accent) 30%,transparent) 66.5%,transparent 67%),linear-gradient(to bottom,transparent 33%,color-mix(in oklab,var(--accent) 30%,transparent) 33.5%,transparent 34%,transparent 66%,color-mix(in oklab,var(--accent) 30%,transparent) 66.5%,transparent 67%)}
+@keyframes aspectmorph{0%,20%{width:84px;height:112px}35%,52%{width:96px;height:96px}68%,84%{width:124px;height:93px}100%{width:84px;height:112px}}
+
+/* Bento 7: 批量暗房 */
+.b-cf{position:relative;width:220px;height:110px;display:grid;place-items:center}
+.b-cf span{position:absolute;width:64px;height:86px;border-radius:10px;box-shadow:0 0 0 .5px var(--p-line-strong),0 10px 20px -8px rgba(0,0,0,.25);background:var(--p-canvas)}
+.b-cf .c1{transform:translateX(-54px) scale(.84) rotate(-6deg);background:linear-gradient(145deg,#c9def8,#eaf2fd);animation:cf1 5s ease-in-out infinite}
+.b-cf .c2{transform:translateX(54px) scale(.84) rotate(6deg);background:linear-gradient(145deg,#f6dec6,#fdf3e7);animation:cf2 5s ease-in-out infinite}
+.b-cf .c3{z-index:2;background:linear-gradient(145deg,#1a7cff,#5b8cff);color:#fff;display:grid;place-items:center;font:700 13px var(--mono)}
+@keyframes cf1{0%,100%{transform:translateX(-54px) scale(.84) rotate(-6deg)}50%{transform:translateX(-44px) scale(.88) rotate(-3deg)}}
+@keyframes cf2{0%,100%{transform:translateX(54px) scale(.84) rotate(6deg)}50%{transform:translateX(44px) scale(.88) rotate(3deg)}}
+
+/* Bento 8: 无损复调 */
+.b-nd{width:236px;padding:12px;display:grid;gap:8px}
+.nd-row{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:9px;background:var(--p-card);font-size:12px;font-weight:600}
+.nd-row b{color:var(--green);font-size:11px}
+
+/* Bento 9: 免费与 Pro */
+.b-tier{width:238px;padding:12px;display:grid;gap:7px}
+.tier-r{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:9px;background:var(--p-card);font-size:12px}
+.tier-r strong{font-weight:700;color:var(--ink)}
+.tier-r.pro{background:var(--accent-soft);color:var(--accent)}
+.tier-r.pro strong{color:var(--accent)}
+
+/* ---------- 隐私深色区块 ---------- */
+.privacy{margin-top:56px;border-radius:28px;background:#0b0d12;color:#f2f2f4;padding:56px 40px;position:relative;overflow:hidden;isolation:isolate}
+.privacy::after{content:"";position:absolute;inset:-40% -10% auto;height:120%;z-index:-1;background:radial-gradient(50% 50% at 30% 30%,#1a7cff38,transparent 70%),radial-gradient(40% 40% at 80% 40%,#9b6bff26,transparent 70%);animation:drift 14s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,6%) scale(1.08)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media (width<760px){.stats{grid-template-columns:1fr 1fr}}
+.stat{padding:22px 20px;border-radius:18px;background:#ffffff0a;box-shadow:inset 0 0 0 .5px #ffffff1f;transition:transform .6s var(--spring),background .3s}
+.stat:hover{transform:translateY(-4px);background:#ffffff12}
+.stat .num{font:700 48px/1 var(--f-display);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:24px;margin-left:2px}
+.stat p{color:#a1a1a6;font-size:14px;margin-top:10px}
+.tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.tech>span{padding:6px 12px;border-radius:999px;background:#ffffff0d;box-shadow:inset 0 0 0 .5px #ffffff1f;font-size:13px;color:#c7c7cc}
+.policy-link{display:flex;align-items:center;gap:12px;margin-top:20px;padding:16px 20px;border-radius:16px;background:#ffffff0a;box-shadow:inset 0 0 0 .5px #ffffff1f;color:#f2f2f4;font-weight:600;transition:background .3s,transform .6s var(--spring)}
+.policy-link>span{color:#a1a1a6;font-weight:400;font-size:13px}
+.policy-link b{margin-left:auto;transition:transform .5s var(--spring)}
+.policy-link:hover{background:#ffffff14}.policy-link:hover b{transform:translateX(4px)}
+
+/* ---------- 结尾 ---------- */
+.end{text-align:center;padding:140px 0 0;display:grid;justify-items:center}
+.end img{width:112px;height:112px;border-radius:26px;margin-bottom:20px;box-shadow:0 18px 34px -10px #1a7cff44,0 0 0 .5px var(--p-line);transition:transform .8s var(--spring)}
+.end img:hover{transform:rotate(-6deg) scale(1.08)}
+.end h2{font-size:clamp(32px,4.6vw,48px);letter-spacing:-.03em;line-height:1.1}
+.end>p{color:var(--muted);font-size:17px;margin-top:12px}
+
+@media (prefers-reduced-motion:reduce){
+  .hero .in-seq{opacity:1;transform:none}
+  .m-row{animation:none}
+  .touch-dot{display:none}
+}
+</style>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="zh">跳至正文</span><span data-l="en">Skip to main content</span></a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/yixu-logo-icon.svg" alt="">
+      <span data-l="zh">杭州熠序科技</span><span data-l="en">Yixu Technology</span>
+    </a>
+    <nav class="nav-links" aria-label="主导航">
+      <a href="handyclip.html"><span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span></a>
+      <a href="handylens.html" aria-current="page"><span data-l="zh">趁手相机</span><span data-l="en">HandyLens</span></a>
+      <a href="handylens-privacy.html"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></a>
+      <a href="support.html"><span data-l="zh">支持</span><span data-l="en">Support</span></a>
+      <a href="about.html"><span data-l="zh">关于</span><span data-l="en">About</span></a>
+    </nav>
+    <button class="lang" type="button" aria-label="切换语言 / Switch language"><span class="l-zh">中</span><span class="l-en">EN</span></button>
+    <a class="btn btn-primary btn-sm" href="https://apps.apple.com/us/app/%E8%B6%81%E6%89%8B%E7%9B%B8%E6%9C%BA/id6845515761" target="_blank" rel="noopener"><span data-l="zh">App Store</span><span data-l="en">App Store</span></a>
+    <button class="menu-btn" type="button" popovertarget="mobile-nav" popovertargetaction="toggle" aria-controls="mobile-nav" aria-label="菜单 / Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="mobile-nav" class="mobile-menu" popover="auto" aria-label="移动端导航">
+      <a href="index.html"><span data-l="zh">首页</span><span data-l="en">Home</span></a>
+      <a href="handyclip.html"><span data-l="zh">趁手剪贴板（HandyClip）</span><span data-l="en">HandyClip (macOS)</span></a>
+      <a href="handylens.html" aria-current="page"><span data-l="zh">趁手相机（HandyLens）</span><span data-l="en">HandyLens (iOS)</span></a>
+      <a href="support.html"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="privacy.html"><span data-l="zh">剪贴板隐私政策</span><span data-l="en">HandyClip Privacy</span></a>
+      <a href="handylens-privacy.html"><span data-l="zh">相机隐私政策</span><span data-l="en">HandyLens Privacy</span></a>
+      <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="about.html"><span data-l="zh">关于我们</span><span data-l="en">About Us</span></a>
+      <div class="mobile-menu-org">
+        <span data-l="zh">杭州熠序科技有限公司</span><span data-l="en">Hangzhou Yixu Technology Co., Ltd</span>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <!-- Hero -->
+  <div class="hero wrap">
+    <a class="pill in-seq" href="#how">
+      <b>1.0</b>
+      <span data-l="zh">已登陆 App Store · 60fps 实时胶片取景，先看演示</span>
+      <span data-l="en">Now on the App Store · 60fps live film viewfinder — watch demo</span>
+    </a>
+    <h1 class="in-seq">
+      <span data-l="zh">胶片色彩，<span class="hl">所见即所得。</span></span>
+      <span data-l="en">Film color, <span class="hl">live in the finder.</span></span>
+    </h1>
+    <p class="lede in-seq">
+      <span class="line"><span data-l="zh">16 套自研 3D LUT 胶片配方，60fps 实时取景直出。</span><span data-l="en">16 original 3D LUT film recipes running at 60fps right in your viewfinder.</span></span>
+      <span class="line"><span data-l="zh">支持 48MP 高清直出、十维精修与画廊相框装裱，全部在你的 iPhone 本地完成。</span><span data-l="en">48MP capture, 10-axis custom recipes, batch darkroom, and gallery frames — 100% on-device.</span></span>
+    </p>
+    <div class="cta in-seq" id="download">
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/%E8%B6%81%E6%89%8B%E7%9B%B8%E6%9C%BA/id6845515761" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.12 1.8-3.17-.98-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.44 2.09-1.47 2.55-.38 6.32 1.05 8.39.7 1.01 1.53 2.15 2.62 2.11 1.05-.04 1.45-.68 2.72-.68 1.27 0 1.63.68 2.74.66 1.13-.02 1.85-1.03 2.54-2.05.8-1.17 1.13-2.31 1.15-2.37-.03-.01-2.2-.84-2.22-3.35zM14.3 6.43c.58-.7.97-1.68.86-2.65-.83.03-1.84.55-2.44 1.25-.53.62-1 1.62-.88 2.57.93.07 1.88-.47 2.46-1.17z"/></svg>
+        <span data-l="zh">前往 App Store 下载</span><span data-l="en">Download on the App Store</span>
+      </a>
+      <a class="btn btn-ghost" href="#how"><span data-l="zh">看交互演示</span><span data-l="en">Interactive Demo</span></a>
+    </div>
+    <p class="meta in-seq">
+      <span data-l="zh">版本 1.0 · iOS 18.0 或更高版本 · 仅 iPhone · 免费下载（8 款免费滤镜），Pro 支持年度会员或终身买断</span>
+      <span data-l="en">Version 1.0 · iOS 18.0 or later · iPhone · Free to download (8 free looks), Pro Yearly or Lifetime</span>
+    </p>
+  </div>
+
+  <!-- 跑马灯 -->
+  <div class="marquee" aria-hidden="true">
+    <div class="m-row" id="row1"></div>
+    <div class="m-row rev" id="row2"></div>
+  </div>
+
+  <!-- 主演示舞台 -->
+  <div class="stage-sec wrap" id="how">
+    <div class="stage-controls">
+      <div class="stage-tabs" role="tablist" focusgroup="tablist nomemory" aria-label="演示场景切换 / Demo scenarios">
+        <button type="button" role="tab" id="tab-live" data-scene="live" aria-selected="true" focusgroupstart>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+          <span data-l="zh">胶片实时取景</span><span data-l="en">Live Viewfinder</span>
+        </button>
+        <button type="button" role="tab" id="tab-tune" data-scene="tune" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="17" r="2" fill="currentColor"/></svg>
+          <span data-l="zh">十维精修自创</span><span data-l="en">10-Axis Recipes</span>
+        </button>
+        <button type="button" role="tab" id="tab-darkroom" data-scene="darkroom" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M12 4v16"/></svg>
+          <span data-l="zh">批量暗房与相框</span><span data-l="en">Darkroom &amp; Frames</span>
+        </button>
+      </div>
+      <button type="button" class="stage-pause" id="stagePause">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="stagePauseIcon"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+        <span id="stagePauseLabel"><span data-l="zh">暂停</span><span data-l="en">Pause</span></span>
+      </button>
+    </div>
+
+    <div class="stage-panels rv">
+      <!-- 场景 1：胶片滤镜实时取景 -->
+      <div class="stage-panel" role="tabpanel" id="panel-live" aria-labelledby="tab-live" tabindex="0">
+        <div class="stage-tilt">
+          <div class="stage-wrap" id="stageWrapLive">
+            <div class="stage" id="stageLive" aria-label="趁手相机 60fps 胶片滤镜实时取景演示 / HandyLens 60fps live 3D LUT viewfinder demo" role="img">
+              <div class="iphone">
+                <div class="iphone-screen">
+                  <div class="island"></div>
+                  <div class="sb-ios"><span>09:41</span><div class="sb-r"><span>5G</span><span class="batt"><i></i></span></div></div>
+                  <div class="app-top">
+                    <div style="display:flex;gap:5px">
+                      <span class="g-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+                      <span class="g-pill live-on">◎ LIVE</span>
+                    </div>
+                    <span class="g-pill">3:4 ▾</span>
+                    <div style="display:flex;gap:5px">
+                      <span class="g-pill">48MP</span>
+                    </div>
+                  </div>
+                  <div class="vf-wrap">
+                    <img id="liveVfPhoto" class="vf-photo" src="assets/handylens/photo-river.webp" width="720" height="960" fetchpriority="high" alt="实时取景画面 / Live viewfinder preview">
+                    <div class="vf-grid"></div>
+                    <div class="vf-badge" id="liveVfBadge"><span data-l="zh">原图</span><span data-l="en">Original</span></div>
+                    <div class="vf-flash" id="liveFlash"></div>
+                    <div class="lens-bar" id="liveLensBar">
+                      <span data-lens="0.5">.5</span>
+                      <span data-lens="1" class="on">1×</span>
+                      <span data-lens="2" id="liveLens2">2</span>
+                      <span data-lens="4">4</span>
+                    </div>
+                  </div>
+                  <div class="cam-tools">
+                    <span class="on"><span data-l="zh">滤镜</span><span data-l="en">Looks</span></span>
+                    <span><span data-l="zh">对比</span><span data-l="en">Compare</span></span>
+                    <span><span data-l="zh">相框</span><span data-l="en">Frame</span></span>
+                    <span><span data-l="zh">微调</span><span data-l="en">Tune</span></span>
+                  </div>
+                  <div class="swatches" id="liveSwatches">
+                    <div class="sw on" data-lut="orig"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" alt=""></div><small><span data-l="zh">原图</span><span data-l="en">Orig</span></small></div>
+                    <div class="sw" data-lut="dl250" id="swDl"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:brightness(1.06) contrast(1.06) saturate(1.16) sepia(.12)" alt=""></div><small><span data-l="zh">日光</span><span data-l="en">DL250</span></small></div>
+                    <div class="sw" data-lut="st28" id="swSt"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:contrast(1.24) saturate(.92) brightness(.97)" alt=""></div><small><span data-l="zh">街拍</span><span data-l="en">ST28</span></small></div>
+                    <div class="sw" data-lut="ct23" id="swCt"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)" alt=""></div><small><span data-l="zh">银幕</span><span data-l="en">CT23</span></small></div>
+                  </div>
+                  <div class="shutter-row">
+                    <div class="alb-thumb" id="liveThumb"><img id="liveThumbImg" src="assets/handylens/photo-eaves-film.webp" alt=""></div>
+                    <div class="shutter" id="liveShutter"><i></i></div>
+                    <div class="flip-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8"/><path d="M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"/></svg></div>
+                  </div>
+                  <div class="home-ind"></div>
+                </div>
+              </div>
+
+              <!-- 右侧实时色彩渲染检视卡 -->
+              <div class="side-panel">
+                <div class="sp-head">
+                  <div class="sp-title">
+                    <img src="assets/handylens-icon-256.png" alt="">
+                    <div>
+                      <b><span data-l="zh">Metal 60fps 实时色彩引擎</span><span data-l="en">Metal 60fps Live Color Engine</span></b>
+                      <small><span data-l="zh">所见即所得 · Display P3 直出</span><span data-l="en">WYSIWYG · Display P3 capture</span></small>
+                    </div>
+                  </div>
+                  <span class="sp-tag">3D LUT</span>
+                </div>
+
+                <div class="lut-board">
+                  <div class="lut-top">
+                    <div class="lut-name">
+                      <strong id="liveLutName"><span data-l="zh">原图</span><span data-l="en">Original</span></strong>
+                      <code id="liveLutCode">ORIG</code>
+                    </div>
+                    <span style="font-size:11.5px;color:var(--green);font-weight:600">● 60 fps</span>
+                  </div>
+                  <div class="lut-desc" id="liveLutDesc">
+                    <span data-l="zh">自然原片效果，点选任意胶片配方实时切换观感。</span>
+                    <span data-l="en">Natural original look. Tap any film recipe to preview live at 60fps.</span>
+                  </div>
+                  <div class="lut-palette" id="livePalette">
+                    <i style="background:#5b8ec4"></i><i style="background:#8fb5d9"></i><i style="background:#4b6b58"></i><i style="background:#a39f8e"></i><i style="background:#263638"></i>
+                  </div>
+                  <div class="lut-specs">
+                    <div class="lut-spec"><span><span data-l="zh">物理焦段</span><span data-l="en">Focal Length</span></span><strong id="liveFocalVal">24mm · 1×</strong></div>
+                    <div class="lut-spec"><span><span data-l="zh">分辨率</span><span data-l="en">Resolution</span></span><strong>48MP Fusion</strong></div>
+                    <div class="lut-spec"><span><span data-l="zh">色彩空间</span><span data-l="en">Color Space</span></span><strong>Display P3</strong></div>
+                  </div>
+                </div>
+
+                <div class="capture-tray">
+                  <div class="tray-hd">
+                    <b><span data-l="zh">专属相簿 · 趁手相机</span><span data-l="en">Album · HandyLens</span></b>
+                    <span id="liveCapCount"><span data-l="zh">2 张历史成片</span><span data-l="en">2 recent captures</span></span>
+                  </div>
+                  <div class="tray-row">
+                    <div class="cap-card ready"><img src="assets/handylens/photo-eaves-film.webp" alt=""><em>SK100</em></div>
+                    <div class="cap-card ready"><img src="assets/handylens/photo-lake.webp" alt=""><em>DL250</em></div>
+                    <div class="cap-card" id="liveNewCap"><img src="assets/handylens/photo-river.webp" style="filter:contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)" alt=""><em>CT23 · 48MP</em></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="liveToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已直出 48MP 胶片成片 · 银幕 CT23</span><span data-l="en">Saved 48MP film shot · Cinema CT23</span></div>
+              <div class="touch-dot" id="liveTouch"></div>
+            </div>
+          </div>
+        </div>
+        <div class="caption" id="captionLive">
+          <span data-step="0"><i></i><span data-l="zh">切换 3D LUT 实时预览</span><span data-l="en">Switch 3D LUT live</span></span>
+          <span data-step="1"><i></i><span data-l="zh">直连全物理焦段</span><span data-l="en">Switch optical lenses</span></span>
+          <span data-step="2"><i></i><span data-l="zh">48MP 胶片直出入册</span><span data-l="en">Capture 48MP film shot</span></span>
+        </div>
+      </div>
+
+      <!-- 场景 2：十维参数精修与自创配方 -->
+      <div class="stage-panel" role="tabpanel" id="panel-tune" aria-labelledby="tab-tune" hidden="until-found">
+        <div class="stage-tilt">
+          <div class="stage-wrap" id="stageWrapTune">
+            <div class="stage" id="stageTune" aria-label="趁手相机十维参数微调与自创配方演示 / HandyLens 10-axis tuning and custom recipe demo" role="img">
+              <div class="iphone">
+                <div class="iphone-screen">
+                  <div class="island"></div>
+                  <div class="sb-ios"><span>09:42</span><div class="sb-r"><span>5G</span><span class="batt"><i></i></span></div></div>
+                  <div class="app-top">
+                    <span class="g-pill"><span data-l="zh">十维微调</span><span data-l="en">10-Axis</span></span>
+                    <span class="g-pill">3:4</span>
+                  </div>
+                  <div class="vf-wrap compact">
+                    <img id="tunePhoto" class="vf-photo" src="assets/handylens/photo-street.webp" width="720" height="960" fetchpriority="low" loading="lazy" alt="十维精修预览 / 10-axis tuning preview">
+                    <div class="vf-bloom" id="tuneBloom"></div>
+                    <div class="vf-grain" id="tuneGrain"></div>
+                    <div class="vf-badge" id="tuneBadge"><span data-l="zh">银幕 · 微调中</span><span data-l="en">Cinema 23 · Tuning</span></div>
+                  </div>
+                  <div class="tune-sheet">
+                    <div class="ts-hd">
+                      <b><span data-l="zh">银幕</span><span data-l="en">Cinema 23</span></b>
+                      <span class="ts-save" id="tuneSaveBtn"><span data-l="zh">+ 存为滤镜</span><span data-l="en">+ Save Look</span></span>
+                    </div>
+                    <div class="ts-seg">
+                      <span class="on" id="tsTabColor"><span data-l="zh">光影色彩</span><span data-l="en">Color &amp; Light</span></span>
+                      <span id="tsTabOptic"><span data-l="zh">胶片光学</span><span data-l="en">Film Optics</span></span>
+                    </div>
+                    <div class="ts-grid" id="tsGridColor">
+                      <div class="ts-cell"><span><span data-l="zh">浓度</span><span data-l="en">Mix</span></span><b>100%</b></div>
+                      <div class="ts-cell"><span><span data-l="zh">曝光</span><span data-l="en">Exp</span></span><b>+0.05</b></div>
+                      <div class="ts-cell on" id="tsCellTemp"><span><span data-l="zh">色温</span><span data-l="en">Temp</span></span><b id="tsValTemp">0</b></div>
+                      <div class="ts-cell"><span><span data-l="zh">高光</span><span data-l="en">Hi</span></span><b>+12</b></div>
+                      <div class="ts-cell"><span><span data-l="zh">灰雾</span><span data-l="en">Fade</span></span><b>8</b></div>
+                      <div class="ts-cell"><span><span data-l="zh">油润</span><span data-l="en">Rich</span></span><b>+6</b></div>
+                    </div>
+                    <div class="ts-grid" id="tsGridOptic" hidden>
+                      <div class="ts-cell on" id="tsCellBloom"><span><span data-l="zh">柔光</span><span data-l="en">Bloom</span></span><b id="tsValBloom">0</b></div>
+                      <div class="ts-cell" id="tsCellHalo"><span><span data-l="zh">红晕</span><span data-l="en">Halation</span></span><b id="tsValHalo">0</b></div>
+                      <div class="ts-cell"><span><span data-l="zh">颗粒</span><span data-l="en">Grain</span></span><b id="tsValGrain">18</b></div>
+                      <div class="ts-cell"><span><span data-l="zh">暗角</span><span data-l="en">Vig</span></span><b>14</b></div>
+                    </div>
+                    <div class="ts-slider">
+                      <span class="ts-nudge">−</span>
+                      <div class="ts-track" id="tsTrack"><div class="ts-fill" id="tsFill"></div><div class="ts-thumb" id="tsThumb"></div></div>
+                      <span class="ts-nudge">+</span>
+                    </div>
+                  </div>
+                  <div class="home-ind"></div>
+                </div>
+              </div>
+
+              <!-- 右侧十维配方构造器 -->
+              <div class="side-panel">
+                <div class="sp-head">
+                  <div class="sp-title">
+                    <img src="assets/handylens-icon-256.png" alt="">
+                    <div>
+                      <b><span data-l="zh">十维色彩与胶片光学参数</span><span data-l="en">10-Axis Color &amp; Film Optics</span></b>
+                      <small><span data-l="zh">6 项光影色彩 + 4 项物理光学质感</span><span data-l="en">6 tone axes + 4 optical film textures</span></small>
+                    </div>
+                  </div>
+                  <span class="sp-tag">CUSTOM LUT</span>
+                </div>
+
+                <div class="axis-list">
+                  <div class="axis-row" id="axTemp">
+                    <div class="axis-top"><span><span data-l="zh">色温</span><span data-l="en">Temperature</span></span><code id="axTempVal">0</code></div>
+                    <div class="axis-bar"><i id="axTempBar" style="width:48%"></i></div>
+                  </div>
+                  <div class="axis-row">
+                    <div class="axis-top"><span><span data-l="zh">油润 / 灰雾</span><span data-l="en">Richness / Fade</span></span><code>+6 / 8</code></div>
+                    <div class="axis-bar"><i style="width:62%"></i></div>
+                  </div>
+                  <div class="axis-row" id="axBloom">
+                    <div class="axis-top"><span><span data-l="zh">柔光 Bloom</span><span data-l="en">Highlight Bloom</span></span><code id="axBloomVal">0</code></div>
+                    <div class="axis-bar"><i id="axBloomBar" style="width:12%"></i></div>
+                  </div>
+                  <div class="axis-row" id="axHalo">
+                    <div class="axis-top"><span><span data-l="zh">红晕 Halation</span><span data-l="en">Film Halation</span></span><code id="axHaloVal">0</code></div>
+                    <div class="axis-bar"><i id="axHaloBar" style="width:10%"></i></div>
+                  </div>
+                </div>
+
+                <div class="recipe-shelf">
+                  <div class="tray-hd">
+                    <b><span data-l="zh">我的自创配方库</span><span data-l="en">My Custom Recipes</span></b>
+                    <span><span data-l="zh">置顶于取景滤镜条</span><span data-l="en">Pinned in viewfinder</span></span>
+                  </div>
+                  <div class="recipe-row new-rec" id="newRecipeCard">
+                    <span class="recipe-dot" style="background:linear-gradient(135deg,#e28a48,#2d6d82)">★</span>
+                    <div>
+                      <b><span data-l="zh">晚风霓虹 · 自创配方</span><span data-l="en">Evening Glow · Custom</span></b>
+                      <small><span data-l="zh">基于 银幕 · 色温 +14 · 柔光 38 · 红晕 26</span><span data-l="en">From Cinema 23 · Temp +14 · Bloom 38 · Halation 26</span></small>
+                    </div>
+                    <span class="recipe-pin"><span data-l="zh">已置顶</span><span data-l="en">Pinned</span></span>
+                  </div>
+                  <div class="recipe-row">
+                    <span class="recipe-dot" style="background:linear-gradient(135deg,#f1b56e,#d8874e)">1</span>
+                    <div>
+                      <b><span data-l="zh">午后暖阳</span><span data-l="en">Warm Afternoon</span></b>
+                      <small><span data-l="zh">基于 日光 DL250 · 灰雾 12 · 颗粒 16</span><span data-l="en">From DL250 · Fade 12 · Grain 16</span></small>
+                    </div>
+                  </div>
+                  <div class="recipe-row">
+                    <span class="recipe-dot" style="background:linear-gradient(135deg,#4f5b66,#1f2329)">2</span>
+                    <div>
+                      <b><span data-l="zh">雨夜纪实</span><span data-l="en">Rainy Street</span></b>
+                      <small><span data-l="zh">基于 街拍 ST28 · 暗角 22 · 颗粒 24</span><span data-l="en">From ST28 · Vignette 22 · Grain 24</span></small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="tuneToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已存为个人配方「晚风霓虹」并置顶</span><span data-l="en">Saved custom recipe "Evening Glow" &amp; pinned</span></div>
+              <div class="touch-dot" id="tuneTouch"></div>
+            </div>
+          </div>
+        </div>
+        <div class="caption" id="captionTune">
+          <span data-step="0"><i></i><span data-l="zh">调节光影色彩</span><span data-l="en">Dial tone &amp; color</span></span>
+          <span data-step="1"><i></i><span data-l="zh">叠加柔光与红晕</span><span data-l="en">Add bloom &amp; halation</span></span>
+          <span data-step="2"><i></i><span data-l="zh">保存置顶为个人配方</span><span data-l="en">Save &amp; pin recipe</span></span>
+        </div>
+      </div>
+
+      <!-- 场景 3：批量暗房与画廊相框 -->
+      <div class="stage-panel" role="tabpanel" id="panel-darkroom" aria-labelledby="tab-darkroom" hidden="until-found">
+        <div class="stage-tilt">
+          <div class="stage-wrap" id="stageWrapDarkroom">
+            <div class="stage" id="stageDarkroom" aria-label="趁手相机批量暗房分屏对比与画廊相框演示 / HandyLens batch darkroom split compare and gallery frame demo" role="img">
+              <div class="iphone">
+                <div class="iphone-screen">
+                  <div class="island"></div>
+                  <div class="sb-ios"><span>09:45</span><div class="sb-r"><span>5G</span><span class="batt"><i></i></span></div></div>
+                  <div class="app-top">
+                    <span class="g-pill">‹ 1 / 7</span>
+                    <span class="g-pill"><span data-l="zh">批量暗房</span><span data-l="en">Darkroom</span></span>
+                    <span class="g-pill dark" id="dkExportBtn"><span data-l="zh">导出</span><span data-l="en">Export</span></span>
+                  </div>
+                  <div class="dk-stage" id="dkStage">
+                    <div class="dk-frame-box">
+                      <div class="dk-photo-area">
+                        <img src="assets/handylens/photo-eaves.webp" width="720" height="960" fetchpriority="low" loading="lazy" alt="原图 / Original">
+                        <img id="dkAfter" class="dk-after" src="assets/handylens/photo-eaves-film.webp" width="720" height="960" fetchpriority="low" loading="lazy" alt="晴空调色 / Clear Sky LUT">
+                        <div class="dk-divider" id="dkDivider"><div class="dk-handle" id="dkHandle">‹›</div></div>
+                        <span class="dk-tag-l"><span data-l="zh">原图</span><span data-l="en">Orig</span></span>
+                        <span class="dk-tag-r"><span data-l="zh">晴空</span><span data-l="en">SK100</span></span>
+                      </div>
+                      <div class="dk-inscr">
+                        <b>HandyLens · <span data-l="zh">晴空</span><span data-l="en">Clear Sky</span></b>
+                        <span>3:4 · 24mm · 2026.12.11</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="dk-bottom">
+                    <div class="dk-strip">
+                      <div class="dk-mini"><img src="assets/handylens/photo-lake.webp" alt=""></div>
+                      <div class="dk-mini on"><img src="assets/handylens/photo-eaves-film.webp" alt=""></div>
+                      <div class="dk-mini"><img src="assets/handylens/photo-river.webp" alt=""></div>
+                      <div class="dk-mini"><img src="assets/handylens/photo-street.webp" alt=""></div>
+                    </div>
+                    <div class="dk-actions">
+                      <span class="dk-btn" id="dkSyncBtn">✦ <span data-l="zh">同步 7 张</span><span data-l="en">Sync 7</span></span>
+                      <span class="dk-btn primary" id="dkFrameBtn"><span data-l="zh">画廊相框</span><span data-l="en">Frame</span></span>
+                    </div>
+                  </div>
+                  <div class="home-ind"></div>
+                </div>
+              </div>
+
+              <!-- 右侧批量同步与画廊装裱面板 -->
+              <div class="side-panel">
+                <div class="sp-head">
+                  <div class="sp-title">
+                    <img src="assets/handylens-icon-256.png" alt="">
+                    <div>
+                      <b><span data-l="zh">批量暗房 &amp; 画廊装裱</span><span data-l="en">Batch Darkroom &amp; Gallery Framing</span></b>
+                      <small><span data-l="zh">单次最多 50 张 · 原图保留无损复调</span><span data-l="en">Up to 50 photos · Non-destructive edits</span></small>
+                    </div>
+                  </div>
+                  <span class="sp-tag">BATCH 7/50</span>
+                </div>
+
+                <div class="lut-board">
+                  <div class="tray-hd">
+                    <b><span data-l="zh">批量队列同步状态</span><span data-l="en">Batch Sync Queue</span></b>
+                    <span id="dkSyncStatus"><span data-l="zh">已应用 1 / 7 张</span><span data-l="en">1 / 7 graded</span></span>
+                  </div>
+                  <div class="batch-grid" id="dkBatchGrid">
+                    <div class="b-slot synced"><img src="assets/handylens/photo-eaves-film.webp" alt=""><span class="b-chk">✓</span></div>
+                    <div class="b-slot"><img src="assets/handylens/photo-river.webp" alt=""><span class="b-chk">✓</span></div>
+                    <div class="b-slot"><img src="assets/handylens/photo-lake.webp" alt=""><span class="b-chk">✓</span></div>
+                    <div class="b-slot"><img src="assets/handylens/photo-street.webp" alt=""><span class="b-chk">✓</span></div>
+                    <div class="b-slot"><img src="assets/handylens/photo-eaves.webp" alt=""><span class="b-chk">✓</span></div>
+                    <div class="b-slot"><img src="assets/handylens/photo-river.webp" alt=""><span class="b-chk">✓</span></div>
+                    <div class="b-slot"><img src="assets/handylens/photo-lake.webp" alt=""><span class="b-chk">✓</span></div>
+                  </div>
+                </div>
+
+                <div class="lut-board" style="margin-top:auto">
+                  <div class="tray-hd">
+                    <b><span data-l="zh">画廊纸质相框与 EXIF 铭文</span><span data-l="en">Museum Paper &amp; EXIF Inscription</span></b>
+                    <span>Display P3 HEIC</span>
+                  </div>
+                  <div class="paper-row">
+                    <div class="paper-opt" id="paperWhite"><span class="paper-swatch" style="background:#ffffff"></span><span data-l="zh">画廊白</span><span data-l="en">Gallery White</span></div>
+                    <div class="paper-opt" id="paperDark"><span class="paper-swatch" style="background:#1c1d20"></span><span data-l="zh">暗夜黑</span><span data-l="en">Night Black</span></div>
+                    <div class="paper-opt" id="paperCream"><span class="paper-swatch" style="background:#f3ede0"></span><span data-l="zh">暖米纸</span><span data-l="en">Warm Cream</span></div>
+                  </div>
+                  <div class="exif-chips" id="dkExifChips">
+                    <span class="exif-chip"><span data-l="zh">软件名 HandyLens</span><span data-l="en">Brand HandyLens</span></span>
+                    <span class="exif-chip"><span data-l="zh">滤镜名 SK100</span><span data-l="en">Look SK100</span></span>
+                    <span class="exif-chip"><span data-l="zh">镜头 24mm</span><span data-l="en">Lens 24mm</span></span>
+                    <span class="exif-chip"><span data-l="zh">日期 EXIF</span><span data-l="en">Date EXIF</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="toast" id="dkToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已无损导出 7 张暖米纸画廊成片</span><span data-l="en">Exported 7 framed photos losslessly</span></div>
+              <div class="touch-dot" id="dkTouch"></div>
+            </div>
+          </div>
+        </div>
+        <div class="caption" id="captionDarkroom">
+          <span data-step="0"><i></i><span data-l="zh">分屏实时对比</span><span data-l="en">Live split compare</span></span>
+          <span data-step="1"><i></i><span data-l="zh">一键同步批量</span><span data-l="en">Sync whole batch</span></span>
+          <span data-step="2"><i></i><span data-l="zh">画廊相框装裱导出</span><span data-l="en">Frame &amp; export</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心能力 -->
+  <section class="wrap" id="features">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span data-l="zh">从取景到装裱</span><span data-l="en">From finder to frame</span></div>
+      <h2>
+        <span data-l="zh">胶片色彩、光学质感，<br>一按快门就到位。</span>
+        <span data-l="en">Film color and optics,<br>nailed in one shutter press.</span>
+      </h2>
+      <p>
+        <span data-l="zh">从空白基准自研的 16 套 3D LUT、十维精修到画廊相框与实况装裱，全程基于 Metal 实时渲染引擎原生打造。</span>
+        <span data-l="en">16 handcrafted 3D LUTs, 10-axis fine tuning, and gallery framing — engineered natively with Metal live rendering.</span>
+      </p>
+    </div>
+
+    <div class="duo">
+      <article class="card rv">
+        <div class="txt">
+          <div class="eyebrow"><span data-l="zh">实时分屏对比</span><span data-l="en">Live split compare</span></div>
+          <h3><span data-l="zh">原图与胶片色，一划立见高下。</span><span data-l="en">Original vs. film look, revealed in one drag.</span></h3>
+          <p><span data-l="zh">实时取景与批量暗房均支持分屏对比帘和长按原图预览，细微的高光卷落与肤色过渡一目了然。</span><span data-l="en">Split-screen curtain and press-to-compare work in both the live viewfinder and batch darkroom so subtle roll-off is always clear.</span></p>
+        </div>
+        <div class="demo">
+          <div class="ui split-demo">
+            <div class="split-box">
+              <img src="assets/handylens/photo-eaves.webp" width="720" height="960" loading="lazy" alt="原图 / Original">
+              <img class="split-graded" src="assets/handylens/photo-eaves-film.webp" width="720" height="960" loading="lazy" alt="晴空胶片 / Clear Sky Film">
+              <div class="split-line"></div>
+              <span class="split-pill l"><span data-l="zh">原图</span><span data-l="en">Original</span></span>
+              <span class="split-pill r"><span data-l="zh">晴空 SK100</span><span data-l="en">Clear Sky</span></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card rv d1">
+        <div class="txt">
+          <div class="eyebrow"><span data-l="zh">十维精修与自创配方</span><span data-l="en">10-axis tuning &amp; recipes</span></div>
+          <h3><span data-l="zh">光影与光学质感，调出你的签名色。</span><span data-l="en">Sculpt light and film optics into your own look.</span></h3>
+          <p><span data-l="zh">6 项光影色彩（浓度、曝光、色温、高光、灰雾、油润）叠加 4 项胶片光学（柔光、红晕、颗粒、暗角），一键存为个人置顶配方。</span><span data-l="en">Combine 6 tone controls with 4 optical film textures (bloom, halation, grain, vignette) and pin custom recipes right to the camera bar.</span></p>
+        </div>
+        <div class="demo">
+          <div class="ui tune-demo">
+            <div class="td-head"><b><span data-l="zh">晚风霓虹 · 光学配方</span><span data-l="en">Evening Glow · Recipe</span></b><span>10-Axis</span></div>
+            <div class="td-bars">
+              <div class="td-row"><span><span data-l="zh">色温</span><span data-l="en">Temp</span></span><div class="td-track"><i class="td-b1"></i></div><code>+14</code></div>
+              <div class="td-row"><span><span data-l="zh">柔光</span><span data-l="en">Bloom</span></span><div class="td-track"><i class="td-b2"></i></div><code>38</code></div>
+              <div class="td-row"><span><span data-l="zh">红晕</span><span data-l="en">Halo</span></span><div class="td-track"><i class="td-b3"></i></div><code>26</code></div>
+              <div class="td-row"><span><span data-l="zh">颗粒</span><span data-l="en">Grain</span></span><div class="td-track"><i class="td-b4"></i></div><code>18</code></div>
+            </div>
+            <span class="badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5 9-10"/></svg><span data-l="zh">已保存为置顶配方</span><span data-l="en">Saved &amp; pinned to finder</span></span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <article class="card card-wide rv">
+      <div class="txt">
+        <div class="eyebrow"><span class="pro-tag">Pro</span><span data-l="zh">画廊装裱 · 实况与 HDR 高光增强</span><span data-l="en">Gallery Frames · Live &amp; Darkroom HDR</span></div>
+        <h3><span data-l="zh">画廊白、暗夜黑、暖米纸，<br>连实况照片也能精致装裱。</span><span data-l="en">Gallery White, Night Black, Warm Cream —<br>even for Live Photos.</span></h3>
+        <p><span data-l="zh">自动读取 iPhone 相机型号、焦段与 EXIF 铭文，自由调整留白比例、构图偏移与立体投影；Pro 更解锁暗夜黑与暖米纸、HEVC Display P3 实况调色编码及暗房 HDR 高光增强导出。</span><span data-l="en">Reads camera EXIF automatically with customizable margins, offsets, and subtle drop shadows. Pro unlocks Night Black &amp; Warm Cream paper, HEVC Display P3 Live Photos, and Darkroom HDR highlight boost.</span></p>
+      </div>
+      <div class="demo">
+        <div class="ui frame-wide">
+          <div class="fw-gallery">
+            <div class="fw-mat">
+              <img src="assets/handylens/photo-eaves-film.webp" width="720" height="960" loading="lazy" alt="画廊相框预览 / Gallery frame preview">
+              <small>HandyLens · 24mm</small>
+            </div>
+            <div class="fw-specs">
+              <div style="font-weight:700;font-size:13px"><span data-l="zh">三套美术馆纸质边框</span><span data-l="en">3 Museum Paper Finishes</span></div>
+              <div class="fw-chips">
+                <span class="fw-chip"><span data-l="zh">画廊白</span><span data-l="en">White</span></span>
+                <span class="fw-chip"><span data-l="zh">暗夜黑</span><span data-l="en">Night</span></span>
+                <span class="fw-chip"><span data-l="zh">暖米纸</span><span data-l="en">Cream</span></span>
+              </div>
+              <div class="fw-chips">
+                <span class="fw-chip out">Display P3 HEIC</span>
+                <span class="fw-chip out">Live HEVC</span>
+                <span class="fw-chip">HDR</span>
+              </div>
+            </div>
+          </div>
+          <div class="fw-direct">
+            <span><span data-l="zh">全链路本地无损编码</span><span data-l="en">Local lossless encoding</span></span>
+            <b><span data-l="zh">✓ 保留原片 EXIF 信息</span><span data-l="en">✓ Preserves full EXIF</span></b>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="sec-head rv" style="margin-top:140px">
+      <div class="eyebrow"><span data-l="zh">顺手拍，慢慢调</span><span data-l="en">Effortless to shoot</span></div>
+      <h2>
+        <span data-l="zh">细节藏在快门里，<br>每次按下都趁手。</span>
+        <span data-l="en">Craft in every detail,<br>ready at the shutter.</span>
+      </h2>
+      <p><span data-l="zh">专为 iPhone 原生相机硬件与摄影手感打磨，轻快不打扰构图。</span><span data-l="en">Tuned for iPhone optics and tactile photography, keeping your frame uncluttered.</span></p>
+    </div>
+
+    <div class="bento">
+      <div class="tile rv">
+        <h4><span data-l="zh">16 套原创 3D LUT</span><span data-l="en">16 original 3D LUTs</span></h4>
+        <p><span data-l="zh">覆盖轻明日常、暖调阳光、纪实负片、电影暗夜与银盐黑白。</span><span data-l="en">Daylight, warm sun, editorial negative, tungsten night, and silver mono.</span></p>
+        <div class="demo"><div class="b-luts">
+          <span style="background:linear-gradient(135deg,#e7b269,#d48948)">DL250</span>
+          <span style="background:linear-gradient(135deg,#3e8ed0,#2563a8)">SK100</span>
+          <span style="background:linear-gradient(135deg,#7aa69b,#4f7a73)">MM400</span>
+          <span style="background:linear-gradient(135deg,#d97c93,#9c5b78)">CD04</span>
+          <span style="background:linear-gradient(135deg,#2f3542,#161920)">ST28</span>
+          <span style="background:linear-gradient(135deg,#d28538,#9e5120)">AM200</span>
+          <span style="background:linear-gradient(135deg,#2b6b78,#193b47)">CT23</span>
+          <span style="background:linear-gradient(135deg,#5a5d62,#232426)">BW28</span>
+        </div></div>
+      </div>
+
+      <div class="tile rv d1">
+        <h4><span data-l="zh">街拍轻 / 中 / 浓三档</span><span data-l="en">3-tier street contrast</span></h4>
+        <p><span data-l="zh">同系色彩科学三档反差切换，晴天、阴天与强光街拍无缝衔接。</span><span data-l="en">Soft, Mid, and Bold contrast tiers tuned on one unified street color curve.</span></p>
+        <div class="demo"><div class="ui b-street">
+          <div class="seg3"><i></i><span><span data-l="zh">轻 OP50</span><span data-l="en">Soft</span></span><span><span data-l="zh">中 ST28</span><span data-l="en">Mid</span></span><span><span data-l="zh">浓 CS50</span><span data-l="en">Bold</span></span></div>
+          <div class="b-contrast-bar"><i></i></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span><span data-l="zh">阴影反差</span><span data-l="en">Shadow punch</span></span><b>Street 28</b></div>
+        </div></div>
+      </div>
+
+      <div class="tile rv d2">
+        <h4><span data-l="zh">全物理焦段直连</span><span data-l="en">Full optical lenses</span></h4>
+        <p><span data-l="zh">直连超广角、主摄、原生 2× 传感器裁切及长焦物理镜头。</span><span data-l="en">Direct access to ultra-wide, main, native 2× sensor crop, and telephoto.</span></p>
+        <div class="demo"><div class="b-focal">
+          <div class="b-lenses"><span>.5</span><span>1×</span><span>2</span><span>4</span></div>
+          <span class="b-mm">13mm · 24mm · 48mm · 100mm</span>
+        </div></div>
+      </div>
+
+      <div class="tile rv">
+        <h4><span data-l="zh">24MP / 48MP 融合直出</span><span data-l="en">24MP / 48MP capture</span></h4>
+        <p><span data-l="zh">日常 24MP 融合高画质兼顾实况，1× 主摄可一键切 48MP 细节直出。</span><span data-l="en">24MP Fusion with Live Photos by default, or switch 1× main lens to 48MP.</span></p>
+        <div class="demo"><div class="ui b-mp">
+          <div class="mp-row"><span style="font-size:12.5px;font-weight:700"><span data-l="zh">解析力模式</span><span data-l="en">Resolution</span></span><span class="mp-pill">48MP HEIC</span></div>
+          <div class="mp-bars"><i></i><i></i></div>
+          <div style="font-size:11.5px;color:var(--muted)"><span data-l="zh">Display P3 广色域直出</span><span data-l="en">Display P3 wide color</span></div>
+        </div></div>
+      </div>
+
+      <div class="tile rv d1">
+        <h4><span data-l="zh">Live 实况同步调色</span><span data-l="en">Graded Live Photos</span></h4>
+        <p><span data-l="zh">静态画面与动态实况帧同步叠加胶片色彩，保留现场声音与瞬间。</span><span data-l="en">Grades both the still frame and motion video with ambient audio intact.</span></p>
+        <div class="demo"><div class="b-live">
+          <div class="live-ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="2.6" fill="currentColor"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="2.4 2.4"/></svg></div>
+          <span class="live-pill"><span data-l="zh">实况 + 滤镜 + 画廊白框</span><span data-l="en">Live + LUT + Frame</span></span>
+        </div></div>
+      </div>
+
+      <div class="tile rv d2">
+        <h4><span data-l="zh">5 种画幅与九宫格</span><span data-l="en">5 aspect ratios &amp; grid</span></h4>
+        <p><span data-l="zh">支持 9:16、3:4、4:5、1:1、4:3 构图画幅与三分辅助线。</span><span data-l="en">9:16, 3:4, 4:5, 1:1, and 4:3 framing with rule-of-thirds guides.</span></p>
+        <div class="demo"><div class="b-aspect">
+          <div class="aspect-box"></div>
+          <span style="font:600 11.5px var(--mono);color:var(--muted)">3:4 · 4:5 · 1:1 · 4:3 · 9:16</span>
+        </div></div>
+      </div>
+
+      <div class="tile rv">
+        <h4><span data-l="zh">批量暗房横向快览</span><span data-l="en">Batch Darkroom</span></h4>
+        <p><span data-l="zh">单次导入最多 50 张照片，一键同步参数或单张独立微调。</span><span data-l="en">Import up to 50 photos at once; sync settings globally or override per shot.</span></p>
+        <div class="demo"><div class="b-cf"><span class="c1"></span><span class="c2"></span><span class="c3">×50</span></div></div>
+      </div>
+
+      <div class="tile rv d1">
+        <h4><span data-l="zh">原图保留 · 无损复调</span><span data-l="en">Non-destructive edits</span></h4>
+        <p><span data-l="zh">调色配方独立保存，随时回到暗房二次微调，或在系统相册一键还原原图。</span><span data-l="en">Your recipe stays editable separately—re-tune in the darkroom or revert to the original in Photos anytime.</span></p>
+        <div class="demo"><div class="ui b-nd">
+          <div class="nd-row"><span>IMG_4719.HEIC</span><b><span data-l="zh">原图保留</span><span data-l="en">Original safe</span></b></div>
+          <div class="nd-row"><span><span data-l="zh">已保存配方</span><span data-l="en">Saved recipe</span></span><b style="color:var(--accent)"><span data-l="zh">随时复调</span><span data-l="en">Reversible</span></b></div>
+        </div></div>
+      </div>
+
+      <div class="tile rv d2">
+        <h4><span data-l="zh">免费畅拍，Pro 随心选</span><span data-l="en">Generous free tier</span></h4>
+        <p><span data-l="zh">8 款基础滤镜与画廊白免费无限用，Pro 提供年度会员或终身买断。</span><span data-l="en">8 core looks and Gallery White free forever. Unlock Pro yearly or lifetime.</span></p>
+        <div class="demo"><div class="ui b-tier">
+          <div class="tier-r"><span><span data-l="zh">免费版</span><span data-l="en">Free</span></span><strong><span data-l="zh">8 款滤镜无限拍</span><span data-l="en">8 looks unlimited</span></strong></div>
+          <div class="tier-r pro"><span>HandyLens Pro</span><strong><span data-l="zh">年度 / 终身买断</span><span data-l="en">Yearly / Lifetime</span></strong></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 隐私 -->
+  <section class="wrap" id="privacy">
+    <div class="sec-head rv">
+      <div class="eyebrow"><span data-l="zh">隐私</span><span data-l="en">Privacy</span></div>
+      <h2>
+        <span data-l="zh">你拍下的每一张，<br>只留在你的 iPhone 上。</span>
+        <span data-l="en">Every photo you shoot<br>stays on your iPhone.</span>
+      </h2>
+      <p>
+        <span data-l="zh">取景调色、实况编码、画廊装裱与配方保存全部在设备本地离线完成，断网飞行模式照常畅拍。</span>
+        <span data-l="en">Live grading, Live Photo encoding, gallery framing, and custom recipes run strictly offline on-device.</span>
+      </p>
+    </div>
+    <div class="privacy rv">
+      <div class="stats">
+        <div class="stat"><div class="num" data-to="0">0</div><p><span data-l="zh">用户账号</span><span data-l="en">Accounts</span></p></div>
+        <div class="stat"><div class="num" data-to="0">0</div><p><span data-l="zh">照片上传</span><span data-l="en">Photo uploads</span></p></div>
+        <div class="stat"><div class="num" data-to="0">0</div><p><span data-l="zh">第三方追踪 SDK</span><span data-l="en">Tracking SDKs</span></p></div>
+        <div class="stat"><div class="num" data-to="100" data-suffix="%">100<small>%</small></div><p><span data-l="zh">本地处理</span><span data-l="en">On-device</span></p></div>
+      </div>
+      <div class="tech">
+        <span><span data-l="zh">Metal 60fps 实时渲染</span><span data-l="en">Metal 60fps rendering</span></span>
+        <span><span data-l="zh">3D LUT 本地实时渲染</span><span data-l="en">Native 3D LUT rendering</span></span>
+        <span><span data-l="zh">无损复调可还原</span><span data-l="en">Non-destructive edits</span></span>
+        <span><span data-l="zh">App 隐私标签：未收集数据</span><span data-l="en">App Privacy: Data Not Collected</span></span>
+      </div>
+      <a class="policy-link" href="handylens-privacy.html">
+        <span data-l="zh">阅读趁手相机完整隐私政策</span><span data-l="en">Read the full HandyLens Privacy Policy</span>
+        <span><span data-l="zh">纯设备本地零上传</span><span data-l="en">100% local on-device</span></span>
+        <b>→</b>
+      </a>
+    </div>
+  </section>
+
+  <!-- 结尾 -->
+  <div class="end wrap rv">
+    <img src="assets/handylens-icon-512.png" width="112" height="112" loading="lazy" alt="趁手相机图标 / HandyLens icon">
+    <h2><span data-l="zh">让每一次快门都趁手。</span><span data-l="en">Shoot film color, the handy way.</span></h2>
+    <p><span data-l="zh">iOS 18.0 或更高版本 · iPhone · 免费下载 · Pro 年度会员或终身买断</span><span data-l="en">iOS 18.0 or later · iPhone · Free to download · Pro Yearly or Lifetime</span></p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://apps.apple.com/us/app/%E8%B6%81%E6%89%8B%E7%9B%B8%E6%9C%BA/id6845515761" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.1 1.72-3.12 1.8-3.17-.98-1.43-2.5-1.63-3.05-1.65-1.3-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.44 2.09-1.47 2.55-.38 6.32 1.05 8.39.7 1.01 1.53 2.15 2.62 2.11 1.05-.04 1.45-.68 2.72-.68 1.27 0 1.63.68 2.74.66 1.13-.02 1.85-1.03 2.54-2.05.8-1.17 1.13-2.31 1.15-2.37-.03-.01-2.2-.84-2.22-3.35zM14.3 6.43c.58-.7.97-1.68.86-2.65-.83.03-1.84.55-2.44 1.25-.53.62-1 1.62-.88 2.57.93.07 1.88-.47 2.46-1.17z"/></svg>
+        <span data-l="zh">前往 App Store 下载</span><span data-l="en">Download on the App Store</span>
+      </a>
+      <a class="btn btn-ghost" href="mailto:support@eeeexv.cn"><span data-l="zh">联系我们</span><span data-l="en">Contact us</span></a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-legal">
+      <span><span data-l="zh">© 2026 杭州熠序科技有限公司</span><span data-l="en">© 2026 Hangzhou Yixu Technology Co., Ltd</span></span>
+      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">浙ICP备2026034521号-1</a>
+    </div>
+    <nav>
+      <a href="index.html"><span data-l="zh">首页</span><span data-l="en">Home</span></a>
+      <a href="handyclip.html"><span data-l="zh">趁手剪贴板</span><span data-l="en">HandyClip</span></a>
+      <a href="handylens.html" aria-current="page"><span data-l="zh">趁手相机</span><span data-l="en">HandyLens</span></a>
+      <a href="support.html"><span data-l="zh">技术支持</span><span data-l="en">Support</span></a>
+      <a href="privacy.html"><span data-l="zh">剪贴板隐私</span><span data-l="en">HandyClip Privacy</span></a>
+      <a href="handylens-privacy.html"><span data-l="zh">相机隐私</span><span data-l="en">HandyLens Privacy</span></a>
+      <a href="terms.html"><span data-l="zh">使用条款</span><span data-l="en">Terms of Use</span></a>
+      <a href="about.html"><span data-l="zh">关于我们</span><span data-l="en">About</span></a>
+      <a href="mailto:support@eeeexv.cn"><span data-l="zh">联系我们</span><span data-l="en">Contact</span></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const bi = (zh, en) => `<span data-l="zh">${zh}</span><span data-l="en">${en}</span>`;
+
+/* 双排跑马灯：16 套原创 LUT × 核心功能 */
+const fIcon = {
+  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="6" width="18" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.5"/></svg>',
+  tune:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/></svg>',
+  frame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="7.5" y="7.5" width="9" height="7" rx="1"/></svg>',
+  live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2.4" fill="currentColor"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="2.4 2.4"/></svg>',
+  batch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="6" y="6" width="14" height="14" rx="2.5"/><path d="M4 16V6a2 2 0 0 1 2-2h10"/></svg>',
+  hd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 12h4M7 9v6M11 9v6M14 15V9h2a2.5 2.5 0 0 1 0 5h-2"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
+};
+const luts = [
+  ['linear-gradient(135deg,#e7b269,#d48948)','DL250',['日光 · Daylight 250','Daylight 250'],['清透明亮日常负片 · 免费','Clean bright everyday film · Free']],
+  ['linear-gradient(135deg,#3e8ed0,#2563a8)','SK100',['晴空 · Clear Sky','Clear Sky 100'],['通透日系蓝天肤色 · 免费','Crisp blue skies & natural skin · Free']],
+  ['linear-gradient(135deg,#d97c93,#9c5b78)','CD04',['千禧 · CCD 04','CCD 04'],['轻柔千禧闪光氛围 · 免费','Nostalgic Y2K flash charm · Free']],
+  ['linear-gradient(135deg,#eab996,#cc8d68)','CP400',['奶杏 · Cream 400','Cream 400'],['柔和低反差人像暖调 · 免费','Soft creamy portrait warmth · Free']],
+  ['linear-gradient(135deg,#2f3542,#161920)','ST28',['街拍（中）· Street 28','Street 28 (Mid)'],['高反差轻/中/浓三档同系','3-tier high-contrast street look']],
+  ['linear-gradient(135deg,#d28538,#9e5120)','AM200',['琥珀 · Amber 200','Amber 200'],['黄昏金色暖调高光 · Pro','Golden-hour amber warmth · Pro']],
+  ['linear-gradient(135deg,#2b6b78,#193b47)','CT23',['银幕 · Cinema 23','Cinema 23'],['电影青橙暗部层次 · Pro','Cinematic teal & tungsten tone · Pro']],
+  ['linear-gradient(135deg,#3e499e,#1f2354)','NT800',['夜幕 · Neon Night','Neon Night 800'],['800T 霓虹夜景胶片 · Pro','800T tungsten night film · Pro']],
+  ['linear-gradient(135deg,#5a5d62,#232426)','BW28',['银盐 · Silver Mono','Silver Mono 28'],['经典银盐黑白反差 · 免费','Classic panchromatic monochrome · Free']]
+];
+const feats = [
+  [fIcon.cam,['60fps 实时取景','60fps Live Finder'],['Metal 零延迟实时预览','Zero-lag Metal viewfinder']],
+  [fIcon.hd,['24MP / 48MP 直出','24MP / 48MP Capture'],['全物理焦段融合高画质','Full optical lens resolution']],
+  [fIcon.live,['Live 实况调色','Graded Live Photos'],['动态帧与声音同步保留','Motion + audio graded live']],
+  [fIcon.tune,['十维精修自创','10-Axis Recipes'],['6 项色彩 + 4 项胶片光学','6 tone + 4 film optics axes']],
+  [fIcon.batch,['批量暗房 50 张','Batch Darkroom'],['横向快览批量同步','Sync up to 50 photos at once']],
+  [fIcon.frame,['画廊相框装裱','Gallery Frames'],['画廊白 / 暗夜黑 / 暖米纸','White, Night Black & Warm Cream']],
+  [fIcon.lock,['100% 本地处理','100% On-Device'],['零账号、零照片上传','No accounts, zero uploads']]
+];
+const lutCard = c => `<div class="m-card"><span class="lut-chip" style="background:${c[0]}">${c[1]}</span><div><b>${bi(c[2][0],c[2][1])}</b><small>${bi(c[3][0],c[3][1])}</small></div></div>`;
+const featCard = f => `<div class="m-card feat"><span class="feat-ic">${f[0]}</span><div><b>${bi(f[1][0],f[1][1])}</b><small>${bi(f[2][0],f[2][1])}</small></div></div>`;
+function mix(a,b,fa,fb){const o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(fa(a[i]));if(b[i])o.push(fb(b[i]));}return o.join('');}
+const r1 = mix(luts,feats,lutCard,featCard);
+const r2 = mix(feats.slice(3).concat(feats.slice(0,3)),luts.slice(4).concat(luts.slice(0,4)),featCard,lutCard);
+document.getElementById('row1').innerHTML = r1 + r1;
+document.getElementById('row2').innerHTML = r2 + r2;
+
+/* 数字滚动 */
+function countUp(el){
+  const to = +el.dataset.to, suf = el.dataset.suffix ? `<small>${el.dataset.suffix}</small>` : '';
+  if (reduce || to === 0) { el.innerHTML = to + suf; return; }
+  const t0 = performance.now(), d = 1400;
+  (function f(t){ const p = Math.min(1,(t-t0)/d), e = 1-Math.pow(1-p,4); el.innerHTML = Math.round(to*e) + suf; if (p<1) requestAnimationFrame(f); })(t0);
+}
+const privBox = document.querySelector('.privacy');
+const runStats = () => privBox.querySelectorAll('.num[data-to]').forEach(countUp);
+privBox.addEventListener('reveal', runStats, {once:true});
+if (privBox.classList.contains('in')) runStats();
+
+/* 舞台缩放 + 3D 指针倾斜 + 3 场景切换 */
+const $ = id => document.getElementById(id);
+const panelsRoot = document.querySelector('.stage-panels');
+const stageConfigs = {
+  live:     { tab: $('tab-live'),     panel: $('panel-live'),     wrap: $('stageWrapLive'),     stage: $('stageLive') },
+  tune:     { tab: $('tab-tune'),     panel: $('panel-tune'),     wrap: $('stageWrapTune'),     stage: $('stageTune') },
+  darkroom: { tab: $('tab-darkroom'), panel: $('panel-darkroom'), wrap: $('stageWrapDarkroom'), stage: $('stageDarkroom') }
+};
+function syncScale(cfg){
+  const w = cfg.wrap.getBoundingClientRect().width;
+  if (w > 0) cfg.stage.style.setProperty('--s', w / 1000);
+}
+Object.values(stageConfigs).forEach(cfg => {
+  new ResizeObserver(([e]) => { if (e.contentRect.width > 0) cfg.stage.style.setProperty('--s', e.contentRect.width / 1000); }).observe(cfg.wrap);
+  syncScale(cfg);
+});
+
+let activeScene = 'live';
+if (!reduce && matchMedia('(pointer:fine)').matches) {
+  let tx=0, ty=0, x=0, y=0, vx=0, vy=0;
+  document.querySelectorAll('.stage-tilt').forEach(tilt => {
+    tilt.addEventListener('pointermove', e => { const r = tilt.getBoundingClientRect(); tx = ((e.clientX-r.left)/r.width - .5); ty = ((e.clientY-r.top)/r.height - .5); });
+    tilt.addEventListener('pointerleave', () => { tx = 0; ty = 0; });
+  });
+  (function loop(){
+    vx = (vx + (tx - x) * .06) * .82; vy = (vy + (ty - y) * .06) * .82; x += vx; y += vy;
+    stageConfigs[activeScene].wrap.style.transform = `rotateY(${x*5}deg) rotateX(${-y*4}deg)`;
+    requestAnimationFrame(loop);
+  })();
+}
+
+let visible = false, paused = false, runToken = 0, wakeResolvers = [];
+new IntersectionObserver(([e]) => {
+  visible = e.isIntersecting;
+  if (visible && !paused) flushWake();
+}, { threshold: .2 }).observe(panelsRoot);
+function flushWake(){ wakeResolvers.splice(0).forEach(r => r()); }
+function waitPlayable(token){
+  if (token !== runToken) return Promise.resolve(false);
+  if (visible && !paused) return Promise.resolve(true);
+  return new Promise(r => wakeResolvers.push(() => r(token === runToken)));
+}
+async function sleep(ms, token){
+  await new Promise(r => setTimeout(r, ms));
+  return waitPlayable(token);
+}
+function pos(el, root){
+  let x=0, y=0;
+  for (let n=el; n && n!==root; n=n.offsetParent){ x+=n.offsetLeft; y+=n.offsetTop; }
+  return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+}
+function moveTouch(dot, el, root, ox=.5, oy=.5){
+  const p = pos(el, root);
+  dot.style.transform = `translate(${p.x + p.w*ox}px, ${p.y + p.h*oy}px)`;
+}
+async function tapTouch(dot, token){
+  dot.classList.remove('tap'); void dot.offsetWidth; dot.classList.add('tap');
+  const ok = await sleep(220, token);
+  dot.classList.remove('tap');
+  return ok;
+}
+
+/* ---------- 场景 1：胶片实时取景 ---------- */
+const stageLive = $('stageLive'), liveTouch = $('liveTouch'), liveVfPhoto = $('liveVfPhoto'), liveVfBadge = $('liveVfBadge');
+const liveFlash = $('liveFlash'), liveShutter = $('liveShutter'), liveThumb = $('liveThumb'), liveThumbImg = $('liveThumbImg');
+const liveLutName = $('liveLutName'), liveLutCode = $('liveLutCode'), liveLutDesc = $('liveLutDesc'), livePalette = $('livePalette');
+const liveFocalVal = $('liveFocalVal'), liveNewCap = $('liveNewCap'), liveCapCount = $('liveCapCount'), liveToast = $('liveToast');
+const captionLive = [...document.querySelectorAll('#captionLive > span')];
+const liveLutMeta = {
+  orig:  { filter:'none', zh:'原图', en:'Original', code:'ORIG', badge:['原图','Original'], desc:['自然原片效果，点选任意胶片配方实时切换观感。','Natural original look. Tap any film recipe to preview live at 60fps.'], pal:['#5b8ec4','#8fb5d9','#4b6b58','#a39f8e','#263638'] },
+  dl250: { filter:'brightness(1.07) contrast(1.06) saturate(1.18) sepia(.13)', zh:'日光', en:'Daylight 250', code:'DL250', badge:['日光','DL250'], desc:['清透明亮的日常暖调负片，皮肤干净通透，免费无限拍。','Clean warm everyday negative with airy highlights. Free unlimited.'], pal:['#e7b269','#f3d5a5','#6fa6d6','#5b7d5e','#3b352c'] },
+  st28:  { filter:'contrast(1.24) saturate(.92) brightness(.96)', zh:'街拍（中）', en:'Street 28 (Mid)', code:'ST28', badge:['街拍（中）','ST28'], desc:['高反差厚重阴影，搭配轻/中/浓三档，一秒出街拍张力。','Crisp shadows and street punch, available in Soft, Mid, and Bold.'], pal:['#2f3542','#657485','#a5b1bd','#877d6b','#14161a'] },
+  ct23:  { filter:'contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)', zh:'银幕', en:'Cinema 23', code:'CT23', badge:['银幕','CT23'], desc:['电影青绿暗部与微暖高光层次，自然呈现银幕质感。','Cinematic teal shadows with gently warmed highlights.'], pal:['#2b6b78','#4e9aa8','#d4a872','#7b8e85','#142a30'] }
+};
+const setLiveStep = i => captionLive.forEach((c,k) => c.classList.toggle('on', k===i));
+function applyLiveLut(key){
+  const m = liveLutMeta[key];
+  stageLive.querySelectorAll('.sw').forEach(el => el.classList.toggle('on', el.dataset.lut === key));
+  liveVfPhoto.style.filter = m.filter;
+  liveVfBadge.innerHTML = bi(m.badge[0], m.badge[1]);
+  liveVfBadge.classList.add('pop'); setTimeout(() => liveVfBadge.classList.remove('pop'), 260);
+  liveLutName.innerHTML = bi(m.zh, m.en);
+  liveLutCode.textContent = m.code;
+  liveLutDesc.innerHTML = bi(m.desc[0], m.desc[1]);
+  [...livePalette.children].forEach((dot, i) => dot.style.background = m.pal[i]);
+}
+function setLiveLens(v){
+  stageLive.querySelectorAll('#liveLensBar span').forEach(s => s.classList.toggle('on', s.dataset.lens === v));
+  liveVfPhoto.style.transform = v === '2' ? 'scale(1.26)' : 'scale(1)';
+  liveFocalVal.textContent = v === '2' ? '48mm · 2×' : '24mm · 1×';
+}
+function resetLive(){
+  applyLiveLut('orig'); setLiveLens('1');
+  liveFlash.classList.remove('on'); liveShutter.classList.remove('press');
+  liveThumb.classList.remove('pop'); liveThumbImg.src = 'assets/handylens/photo-eaves-film.webp'; liveThumbImg.style.filter = 'none';
+  liveNewCap.classList.remove('fresh');
+  liveCapCount.innerHTML = bi('2 张历史成片', '2 recent captures');
+  liveToast.classList.remove('on');
+}
+function liveFinalState(){
+  resetLive(); applyLiveLut('ct23'); setLiveLens('2'); setLiveStep(2);
+  liveThumbImg.src = 'assets/handylens/photo-river.webp'; liveThumbImg.style.filter = liveLutMeta.ct23.filter;
+  liveNewCap.classList.add('fresh');
+  liveCapCount.innerHTML = bi('3 张成片 · 刚保存 1 张', '3 captures · 1 just saved');
+  liveToast.classList.add('on');
+}
+async function runLive(token){
+  liveTouch.style.transform = 'translate(188px, 470px)';
+  while (token === runToken){
+    resetLive(); setLiveStep(0);
+    if (!await sleep(750, token)) return;
+    for (const [id, key] of [['swDl','dl250'],['swSt','st28'],['swCt','ct23']]){
+      const sw = $(id);
+      moveTouch(liveTouch, sw, stageLive);
+      if (!await sleep(660, token)) return;
+      sw.classList.add('press');
+      if (!await tapTouch(liveTouch, token)) return;
+      sw.classList.remove('press');
+      applyLiveLut(key);
+      if (!await sleep(720, token)) return;
+    }
+    setLiveStep(1);
+    moveTouch(liveTouch, $('liveLens2'), stageLive);
+    if (!await sleep(660, token)) return;
+    if (!await tapTouch(liveTouch, token)) return;
+    setLiveLens('2');
+    if (!await sleep(820, token)) return;
+
+    setLiveStep(2);
+    moveTouch(liveTouch, liveShutter, stageLive);
+    if (!await sleep(680, token)) return;
+    liveShutter.classList.add('press');
+    if (!await tapTouch(liveTouch, token)) return;
+    liveShutter.classList.remove('press');
+    liveFlash.classList.add('on');
+    if (!await sleep(140, token)) return;
+    liveFlash.classList.remove('on');
+    liveThumbImg.src = 'assets/handylens/photo-river.webp'; liveThumbImg.style.filter = liveLutMeta.ct23.filter;
+    liveThumb.classList.add('pop');
+    liveNewCap.classList.add('fresh');
+    liveCapCount.innerHTML = bi('3 张成片 · 刚保存 1 张', '3 captures · 1 just saved');
+    liveToast.classList.add('on');
+    if (!await sleep(2400, token)) return;
+    liveToast.classList.remove('on');
+    if (!await sleep(450, token)) return;
+  }
+}
+
+/* ---------- 场景 2：十维参数精修与自创配方 ---------- */
+const stageTune = $('stageTune'), tuneTouch = $('tuneTouch'), tunePhoto = $('tunePhoto'), tuneBloom = $('tuneBloom'), tuneGrain = $('tuneGrain');
+const tsTabColor = $('tsTabColor'), tsTabOptic = $('tsTabOptic'), tsGridColor = $('tsGridColor'), tsGridOptic = $('tsGridOptic');
+const tsFill = $('tsFill'), tsThumb = $('tsThumb'), tsTrack = $('tsTrack'), tuneSaveBtn = $('tuneSaveBtn'), newRecipeCard = $('newRecipeCard'), tuneToast = $('tuneToast');
+const captionTune = [...document.querySelectorAll('#captionTune > span')];
+const setTuneStep = i => captionTune.forEach((c,k) => c.classList.toggle('on', k===i));
+function setSlider(pct){ tsFill.style.width = pct + '%'; tsThumb.style.left = pct + '%'; }
+function resetTune(){
+  tsTabColor.classList.add('on'); tsTabOptic.classList.remove('on');
+  tsGridColor.hidden = false; tsGridOptic.hidden = true;
+  $('tsValTemp').textContent = '0'; $('tsValBloom').textContent = '0'; $('tsValHalo').textContent = '0';
+  $('axTempVal').textContent = '0'; $('axTempBar').style.width = '48%';
+  $('axBloomVal').textContent = '0'; $('axBloomBar').style.width = '10%';
+  $('axHaloVal').textContent = '0'; $('axHaloBar').style.width = '8%';
+  ['axTemp','axBloom','axHalo'].forEach(id => $(id).classList.remove('hi'));
+  $('tsCellBloom').classList.add('on'); $('tsCellHalo').classList.remove('on');
+  tunePhoto.style.filter = 'contrast(1.06) saturate(1.05)';
+  tuneBloom.style.opacity = '0'; tuneGrain.style.opacity = '0';
+  setSlider(50);
+  tuneSaveBtn.classList.remove('press','saved');
+  tuneSaveBtn.innerHTML = bi('+ 存为滤镜', '+ Save Look');
+  newRecipeCard.classList.remove('on');
+  tuneToast.classList.remove('on');
+}
+function tuneFinalState(){
+  resetTune(); setTuneStep(2);
+  tsTabColor.classList.remove('on'); tsTabOptic.classList.add('on');
+  tsGridColor.hidden = true; tsGridOptic.hidden = false;
+  $('tsValTemp').textContent = '+14'; $('axTempVal').textContent = '+14'; $('axTempBar').style.width = '78%';
+  $('tsValBloom').textContent = '38'; $('axBloomVal').textContent = '38'; $('axBloomBar').style.width = '72%';
+  $('tsValHalo').textContent = '26'; $('axHaloVal').textContent = '26'; $('axHaloBar').style.width = '64%';
+  tunePhoto.style.filter = 'contrast(1.12) saturate(1.24) sepia(.16) brightness(1.04)';
+  tuneBloom.style.opacity = '.85'; tuneGrain.style.opacity = '.45';
+  setSlider(74);
+  tuneSaveBtn.classList.add('saved'); tuneSaveBtn.innerHTML = bi('✓ 已保存', '✓ Saved');
+  newRecipeCard.classList.add('on'); tuneToast.classList.add('on');
+}
+async function runTune(token){
+  tuneTouch.style.transform = 'translate(188px, 470px)';
+  while (token === runToken){
+    resetTune(); setTuneStep(0);
+    if (!await sleep(750, token)) return;
+    $('axTemp').classList.add('hi');
+    moveTouch(tuneTouch, tsTrack, stageTune, .5, .5);
+    if (!await sleep(620, token)) return;
+    if (!await tapTouch(tuneTouch, token)) return;
+    moveTouch(tuneTouch, tsTrack, stageTune, .78, .5);
+    setSlider(78);
+    $('tsValTemp').textContent = '+14'; $('axTempVal').textContent = '+14'; $('axTempBar').style.width = '78%';
+    tunePhoto.style.filter = 'contrast(1.1) saturate(1.18) sepia(.16) brightness(1.03)';
+    if (!await sleep(850, token)) return;
+
+    setTuneStep(1);
+    $('axTemp').classList.remove('hi');
+    moveTouch(tuneTouch, tsTabOptic, stageTune);
+    if (!await sleep(620, token)) return;
+    if (!await tapTouch(tuneTouch, token)) return;
+    tsTabColor.classList.remove('on'); tsTabOptic.classList.add('on');
+    tsGridColor.hidden = true; tsGridOptic.hidden = false;
+    setSlider(22);
+    if (!await sleep(360, token)) return;
+
+    $('axBloom').classList.add('hi');
+    moveTouch(tuneTouch, tsTrack, stageTune, .72, .5);
+    setSlider(72);
+    $('tsValBloom').textContent = '38'; $('axBloomVal').textContent = '38'; $('axBloomBar').style.width = '72%';
+    tuneBloom.style.opacity = '.65'; tuneGrain.style.opacity = '.42';
+    if (!await sleep(720, token)) return;
+
+    $('axBloom').classList.remove('hi'); $('axHalo').classList.add('hi');
+    moveTouch(tuneTouch, $('tsCellHalo'), stageTune);
+    if (!await sleep(560, token)) return;
+    if (!await tapTouch(tuneTouch, token)) return;
+    $('tsCellBloom').classList.remove('on'); $('tsCellHalo').classList.add('on');
+    setSlider(64);
+    $('tsValHalo').textContent = '26'; $('axHaloVal').textContent = '26'; $('axHaloBar').style.width = '64%';
+    tunePhoto.style.filter = 'contrast(1.12) saturate(1.24) sepia(.16) brightness(1.04)';
+    tuneBloom.style.opacity = '.85';
+    if (!await sleep(760, token)) return;
+
+    setTuneStep(2);
+    $('axHalo').classList.remove('hi');
+    moveTouch(tuneTouch, tuneSaveBtn, stageTune);
+    if (!await sleep(660, token)) return;
+    tuneSaveBtn.classList.add('press');
+    if (!await tapTouch(tuneTouch, token)) return;
+    tuneSaveBtn.classList.remove('press'); tuneSaveBtn.classList.add('saved');
+    tuneSaveBtn.innerHTML = bi('✓ 已保存', '✓ Saved');
+    newRecipeCard.classList.add('on');
+    tuneToast.classList.add('on');
+    if (!await sleep(2400, token)) return;
+    tuneToast.classList.remove('on');
+    if (!await sleep(450, token)) return;
+  }
+}
+
+/* ---------- 场景 3：批量暗房分屏对比与画廊相框 ---------- */
+const stageDarkroom = $('stageDarkroom'), dkTouch = $('dkTouch'), dkStage = $('dkStage'), dkAfter = $('dkAfter'), dkDivider = $('dkDivider'), dkHandle = $('dkHandle');
+const dkSyncBtn = $('dkSyncBtn'), dkFrameBtn = $('dkFrameBtn'), dkExportBtn = $('dkExportBtn'), dkSyncStatus = $('dkSyncStatus'), dkToast = $('dkToast');
+const dkSlots = [...document.querySelectorAll('#dkBatchGrid .b-slot')];
+const dkExifChips = [...document.querySelectorAll('#dkExifChips .exif-chip')];
+const captionDarkroom = [...document.querySelectorAll('#captionDarkroom > span')];
+const setDkStep = i => captionDarkroom.forEach((c,k) => c.classList.toggle('on', k===i));
+function setSplit(pct){ dkAfter.style.clipPath = `inset(0 0 0 ${pct}%)`; dkDivider.style.left = pct + '%'; }
+function resetDarkroom(){
+  dkStage.classList.remove('framed');
+  setSplit(50);
+  dkSlots.forEach((s,i) => s.classList.toggle('synced', i === 0));
+  dkSyncStatus.innerHTML = bi('已应用 1 / 7 张', '1 / 7 graded');
+  ['paperWhite','paperDark','paperCream'].forEach(id => $(id).classList.remove('on'));
+  dkExifChips.forEach(c => c.classList.remove('on'));
+  dkSyncBtn.classList.remove('press'); dkFrameBtn.classList.remove('press');
+  dkToast.classList.remove('on');
+}
+function darkroomFinalState(){
+  resetDarkroom(); setDkStep(2);
+  setSplit(0); dkStage.classList.add('framed');
+  dkSlots.forEach(s => s.classList.add('synced'));
+  dkSyncStatus.innerHTML = bi('已同步全部 7 张', 'Synced all 7 photos');
+  $('paperCream').classList.add('on');
+  dkExifChips.forEach(c => c.classList.add('on'));
+  dkToast.classList.add('on');
+}
+async function runDarkroom(token){
+  dkTouch.style.transform = 'translate(188px, 320px)';
+  while (token === runToken){
+    resetDarkroom(); setDkStep(0);
+    if (!await sleep(700, token)) return;
+    moveTouch(dkTouch, dkHandle, stageDarkroom);
+    if (!await sleep(600, token)) return;
+    if (!await tapTouch(dkTouch, token)) return;
+    setSplit(16);
+    dkTouch.style.transform = 'translate(104px, 260px)';
+    if (!await sleep(820, token)) return;
+    setSplit(78);
+    dkTouch.style.transform = 'translate(264px, 260px)';
+    if (!await sleep(820, token)) return;
+    setSplit(0);
+    if (!await sleep(480, token)) return;
+
+    setDkStep(1);
+    moveTouch(dkTouch, dkSyncBtn, stageDarkroom);
+    if (!await sleep(640, token)) return;
+    dkSyncBtn.classList.add('press');
+    if (!await tapTouch(dkTouch, token)) return;
+    dkSyncBtn.classList.remove('press');
+    for (let i = 1; i < dkSlots.length; i++){
+      dkSlots[i].classList.add('synced');
+      if (!await sleep(110, token)) return;
+    }
+    dkSyncStatus.innerHTML = bi('已同步全部 7 张', 'Synced all 7 photos');
+    if (!await sleep(620, token)) return;
+
+    setDkStep(2);
+    moveTouch(dkTouch, dkFrameBtn, stageDarkroom);
+    if (!await sleep(620, token)) return;
+    dkFrameBtn.classList.add('press');
+    if (!await tapTouch(dkTouch, token)) return;
+    dkFrameBtn.classList.remove('press');
+    dkStage.classList.add('framed');
+    $('paperCream').classList.add('on');
+    dkExifChips.forEach(c => c.classList.add('on'));
+    if (!await sleep(760, token)) return;
+
+    moveTouch(dkTouch, dkExportBtn, stageDarkroom);
+    if (!await sleep(600, token)) return;
+    if (!await tapTouch(dkTouch, token)) return;
+    dkToast.classList.add('on');
+    if (!await sleep(2400, token)) return;
+    dkToast.classList.remove('on');
+    if (!await sleep(450, token)) return;
+  }
+}
+
+/* ---------- Tab 切换与暂停控制（遵循 WAI-ARIA + focusgroup + beforematch） ---------- */
+const tabButtons = [stageConfigs.live.tab, stageConfigs.tune.tab, stageConfigs.darkroom.tab];
+const pauseBtn = $('stagePause'), pauseLabel = $('stagePauseLabel'), pauseIcon = $('stagePauseIcon');
+function updatePauseButton(){
+  pauseIcon.innerHTML = paused
+    ? '<path d="M7 5.5v13l11-6.5z"/>'
+    : '<rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/>';
+  pauseLabel.innerHTML = paused ? bi('继续', 'Play') : bi('暂停', 'Pause');
+}
+function selectScene(name, { focus = false } = {}){
+  if (!stageConfigs[name]) return;
+  activeScene = name;
+  Object.entries(stageConfigs).forEach(([key, cfg]) => {
+    const on = key === name;
+    cfg.tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    cfg.tab.toggleAttribute('focusgroupstart', on);
+    cfg.tab.tabIndex = on ? 0 : -1;
+    if (on) {
+      cfg.panel.removeAttribute('hidden');
+      cfg.panel.tabIndex = 0;
+    } else {
+      cfg.panel.setAttribute('hidden', 'until-found');
+      cfg.panel.removeAttribute('tabindex');
+    }
+  });
+  stageConfigs[name].tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (focus) stageConfigs[name].tab.focus();
+  requestAnimationFrame(() => syncScale(stageConfigs[name]));
+
+  if (reduce) {
+    if (name === 'live') liveFinalState();
+    else if (name === 'tune') tuneFinalState();
+    else darkroomFinalState();
+    return;
+  }
+  runToken += 1;
+  flushWake();
+  const token = runToken;
+  if (name === 'live') runLive(token);
+  else if (name === 'tune') runTune(token);
+  else runDarkroom(token);
+}
+tabButtons.forEach(btn => {
+  btn.addEventListener('click', () => { if (btn.dataset.scene !== activeScene) selectScene(btn.dataset.scene); });
+  btn.addEventListener('keydown', e => {
+    const idx = tabButtons.indexOf(btn);
+    let next = -1;
+    if (e.key === 'ArrowRight') next = (idx + 1) % tabButtons.length;
+    else if (e.key === 'ArrowLeft') next = (idx - 1 + tabButtons.length) % tabButtons.length;
+    else if (e.key === 'Home') next = 0;
+    else if (e.key === 'End') next = tabButtons.length - 1;
+    if (next >= 0) { e.preventDefault(); selectScene(tabButtons[next].dataset.scene, { focus: true }); }
+  });
+});
+Object.entries(stageConfigs).forEach(([key, cfg]) => {
+  cfg.panel.addEventListener('beforematch', () => { if (activeScene !== key) selectScene(key); });
+});
+pauseBtn.addEventListener('click', () => {
+  paused = !paused;
+  updatePauseButton();
+  if (!paused && visible) flushWake();
+});
+updatePauseButton();
+if (reduce) {
+  pauseBtn.hidden = true;
+  liveFinalState();
+} else {
+  runToken += 1;
+  runLive(runToken);
+}
+</script>
+</body>
+</html>
