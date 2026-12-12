@@ -45,7 +45,7 @@
 .m-card small{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .m-card>div{min-width:0}
 .m-card.feat{background:var(--soft);box-shadow:none}
-.lut-chip{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 10px/1 var(--mono);letter-spacing:-.02em;box-shadow:inset 0 1px 0 #ffffff40,0 2px 6px #00000018}
+.lut-chip{flex:none;width:46px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 10px/1 var(--f);letter-spacing:-.02em;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff40,0 2px 6px #00000018}
 .feat-ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
 .feat-ic svg{width:18px;height:18px}
 
@@ -147,7 +147,6 @@
 .lut-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .lut-name{display:flex;align-items:baseline;gap:8px}
 .lut-name strong{font-size:20px;font-weight:700;letter-spacing:-.02em}
-.lut-name code{font:600 11px var(--mono);padding:2px 7px;border-radius:6px;background:var(--p-field);color:var(--muted)}
 .lut-desc{font-size:12.5px;color:var(--muted)}
 .lut-palette{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;height:14px}
 .lut-palette i{display:block;border-radius:999px;transition:background-color .45s var(--ease)}
@@ -164,7 +163,7 @@
 .cap-card.ready{opacity:1;transform:none}
 .cap-card.fresh{opacity:1;transform:none;box-shadow:0 0 0 1.8px var(--accent),0 10px 22px -8px color-mix(in oklab,var(--accent) 45%,transparent)}
 .cap-card img{width:100%;height:100%;object-fit:cover}
-.cap-card em{position:absolute;left:6px;bottom:6px;font-style:normal;padding:2px 6px;border-radius:6px;background:rgba(14,15,18,.72);color:#fff;font:600 9.5px var(--mono)}
+.cap-card em{position:absolute;left:6px;bottom:6px;font-style:normal;padding:2px 6px;border-radius:6px;background:rgba(14,15,18,.72);color:#fff;font:600 9.5px var(--f);white-space:nowrap}
 
 /* ---------- 场景 2：十维微调面板（iPhone 内 Light Liquid Glass） ---------- */
 .vf-wrap.compact{height:230px}
@@ -356,9 +355,9 @@
 
 /* Bento 1: 16 LUT 色卡 */
 .b-luts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;width:236px}
-.b-luts span{height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 10px var(--mono);box-shadow:0 4px 10px -4px rgba(0,0,0,.28);animation:lutpop 6s infinite}
-.b-luts span:nth-child(2){animation-delay:.3s}.b-luts span:nth-child(3){animation-delay:.6s}.b-luts span:nth-child(4){animation-delay:.9s}
-.b-luts span:nth-child(5){animation-delay:1.2s}.b-luts span:nth-child(6){animation-delay:1.5s}.b-luts span:nth-child(7){animation-delay:1.8s}.b-luts span:nth-child(8){animation-delay:2.1s}
+.b-luts>span{height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font:700 10px/1 var(--f);white-space:nowrap;box-shadow:0 4px 10px -4px rgba(0,0,0,.28);animation:lutpop 6s infinite}
+.b-luts>span:nth-child(2){animation-delay:.3s}.b-luts>span:nth-child(3){animation-delay:.6s}.b-luts>span:nth-child(4){animation-delay:.9s}
+.b-luts>span:nth-child(5){animation-delay:1.2s}.b-luts>span:nth-child(6){animation-delay:1.5s}.b-luts>span:nth-child(7){animation-delay:1.8s}.b-luts>span:nth-child(8){animation-delay:2.1s}
 @keyframes lutpop{0%,70%,100%{transform:none}15%{transform:translateY(-4px) scale(1.06)}}
 
 /* Bento 2: 街拍三档分段 */
@@ -577,7 +576,7 @@
                   <div class="vf-wrap">
                     <img id="liveVfPhoto" class="vf-photo" src="assets/handylens/photo-river.webp" width="720" height="960" fetchpriority="high" alt="实时取景画面 / Live viewfinder preview">
                     <div class="vf-grid"></div>
-                    <div class="vf-badge" id="liveVfBadge"><span data-l="zh">原图</span><span data-l="en">Original</span></div>
+                    <div class="vf-badge" id="liveVfBadge"><span data-l="zh">原图</span><span data-l="en">Orig</span></div>
                     <div class="vf-flash" id="liveFlash"></div>
                     <div class="lens-bar" id="liveLensBar">
                       <span data-lens="0.5">.5</span>
@@ -594,9 +593,9 @@
                   </div>
                   <div class="swatches" id="liveSwatches">
                     <div class="sw on" data-lut="orig"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" alt=""></div><small><span data-l="zh">原图</span><span data-l="en">Orig</span></small></div>
-                    <div class="sw" data-lut="dl250" id="swDl"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:brightness(1.06) contrast(1.06) saturate(1.16) sepia(.12)" alt=""></div><small><span data-l="zh">日光</span><span data-l="en">DL250</span></small></div>
-                    <div class="sw" data-lut="st28" id="swSt"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:contrast(1.24) saturate(.92) brightness(.97)" alt=""></div><small><span data-l="zh">街拍</span><span data-l="en">ST28</span></small></div>
-                    <div class="sw" data-lut="ct23" id="swCt"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)" alt=""></div><small><span data-l="zh">银幕</span><span data-l="en">CT23</span></small></div>
+                    <div class="sw" data-lut="dl250" id="swDl"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:brightness(1.06) contrast(1.06) saturate(1.16) sepia(.12)" alt=""></div><small><span data-l="zh">日光</span><span data-l="en">Day</span></small></div>
+                    <div class="sw" data-lut="st28" id="swSt"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:contrast(1.24) saturate(.92) brightness(.97)" alt=""></div><small><span data-l="zh">街拍</span><span data-l="en">Street</span></small></div>
+                    <div class="sw" data-lut="ct23" id="swCt"><div class="sw-box"><img src="assets/handylens/swatch-base.webp" style="filter:contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)" alt=""></div><small><span data-l="zh">银幕</span><span data-l="en">Cinema</span></small></div>
                   </div>
                   <div class="shutter-row">
                     <div class="alb-thumb" id="liveThumb"><img id="liveThumbImg" src="assets/handylens/photo-eaves-film.webp" alt=""></div>
@@ -624,7 +623,6 @@
                   <div class="lut-top">
                     <div class="lut-name">
                       <strong id="liveLutName"><span data-l="zh">原图</span><span data-l="en">Original</span></strong>
-                      <code id="liveLutCode">ORIG</code>
                     </div>
                     <span style="font-size:11.5px;color:var(--green);font-weight:600">● 60 fps</span>
                   </div>
@@ -648,14 +646,14 @@
                     <span id="liveCapCount"><span data-l="zh">2 张历史成片</span><span data-l="en">2 recent captures</span></span>
                   </div>
                   <div class="tray-row">
-                    <div class="cap-card ready"><img src="assets/handylens/photo-eaves-film.webp" alt=""><em>SK100</em></div>
-                    <div class="cap-card ready"><img src="assets/handylens/photo-lake.webp" alt=""><em>DL250</em></div>
-                    <div class="cap-card" id="liveNewCap"><img src="assets/handylens/photo-river.webp" style="filter:contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)" alt=""><em>CT23 · 48MP</em></div>
+                    <div class="cap-card ready"><img src="assets/handylens/photo-eaves-film.webp" alt=""><em><span data-l="zh">晴空</span><span data-l="en">Sky</span></em></div>
+                    <div class="cap-card ready"><img src="assets/handylens/photo-lake.webp" alt=""><em><span data-l="zh">日光</span><span data-l="en">Day</span></em></div>
+                    <div class="cap-card" id="liveNewCap"><img src="assets/handylens/photo-river.webp" style="filter:contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)" alt=""><em><span data-l="zh">银幕 · 48MP</span><span data-l="en">Cinema · 48MP</span></em></div>
                   </div>
                 </div>
               </div>
 
-              <div class="toast" id="liveToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已直出 48MP 胶片成片 · 银幕 CT23</span><span data-l="en">Saved 48MP film shot · Cinema CT23</span></div>
+              <div class="toast" id="liveToast"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4"><path d="m5 12 5 5 9-10"/></svg></i><span data-l="zh">已直出 48MP 胶片成片 · 银幕</span><span data-l="en">Saved 48MP film shot · Cinema 23</span></div>
               <div class="touch-dot" id="liveTouch"></div>
             </div>
           </div>
@@ -768,14 +766,14 @@
                     <span class="recipe-dot" style="background:linear-gradient(135deg,#f1b56e,#d8874e)">1</span>
                     <div>
                       <b><span data-l="zh">午后暖阳</span><span data-l="en">Warm Afternoon</span></b>
-                      <small><span data-l="zh">基于 日光 DL250 · 灰雾 12 · 颗粒 16</span><span data-l="en">From DL250 · Fade 12 · Grain 16</span></small>
+                      <small><span data-l="zh">基于 日光 · 灰雾 12 · 颗粒 16</span><span data-l="en">From Daylight 250 · Fade 12 · Grain 16</span></small>
                     </div>
                   </div>
                   <div class="recipe-row">
                     <span class="recipe-dot" style="background:linear-gradient(135deg,#4f5b66,#1f2329)">2</span>
                     <div>
                       <b><span data-l="zh">雨夜纪实</span><span data-l="en">Rainy Street</span></b>
-                      <small><span data-l="zh">基于 街拍 ST28 · 暗角 22 · 颗粒 24</span><span data-l="en">From ST28 · Vignette 22 · Grain 24</span></small>
+                      <small><span data-l="zh">基于 街拍 · 暗角 22 · 颗粒 24</span><span data-l="en">From Street 28 · Vignette 22 · Grain 24</span></small>
                     </div>
                   </div>
                 </div>
@@ -814,7 +812,7 @@
                         <img id="dkAfter" class="dk-after" src="assets/handylens/photo-eaves-film.webp" width="720" height="960" fetchpriority="low" loading="lazy" alt="晴空调色 / Clear Sky LUT">
                         <div class="dk-divider" id="dkDivider"><div class="dk-handle" id="dkHandle">‹›</div></div>
                         <span class="dk-tag-l"><span data-l="zh">原图</span><span data-l="en">Orig</span></span>
-                        <span class="dk-tag-r"><span data-l="zh">晴空</span><span data-l="en">SK100</span></span>
+                        <span class="dk-tag-r"><span data-l="zh">晴空</span><span data-l="en">Sky</span></span>
                       </div>
                       <div class="dk-inscr">
                         <b>HandyLens · <span data-l="zh">晴空</span><span data-l="en">Clear Sky</span></b>
@@ -879,7 +877,7 @@
                   </div>
                   <div class="exif-chips" id="dkExifChips">
                     <span class="exif-chip"><span data-l="zh">软件名 HandyLens</span><span data-l="en">Brand HandyLens</span></span>
-                    <span class="exif-chip"><span data-l="zh">滤镜名 SK100</span><span data-l="en">Look SK100</span></span>
+                    <span class="exif-chip"><span data-l="zh">滤镜名 晴空</span><span data-l="en">Look Clear Sky</span></span>
                     <span class="exif-chip"><span data-l="zh">镜头 24mm</span><span data-l="en">Lens 24mm</span></span>
                     <span class="exif-chip"><span data-l="zh">日期 EXIF</span><span data-l="en">Date EXIF</span></span>
                   </div>
@@ -928,7 +926,7 @@
               <img class="split-graded" src="assets/handylens/photo-eaves-film.webp" width="720" height="960" loading="lazy" alt="晴空胶片 / Clear Sky Film">
               <div class="split-line"></div>
               <span class="split-pill l"><span data-l="zh">原图</span><span data-l="en">Original</span></span>
-              <span class="split-pill r"><span data-l="zh">晴空 SK100</span><span data-l="en">Clear Sky</span></span>
+              <span class="split-pill r"><span data-l="zh">晴空</span><span data-l="en">Clear Sky</span></span>
             </div>
           </div>
         </div>
@@ -1004,14 +1002,14 @@
         <h4><span data-l="zh">16 套原创 3D LUT</span><span data-l="en">16 original 3D LUTs</span></h4>
         <p><span data-l="zh">覆盖轻明日常、暖调阳光、纪实负片、电影暗夜与银盐黑白。</span><span data-l="en">Daylight, warm sun, editorial negative, tungsten night, and silver mono.</span></p>
         <div class="demo"><div class="b-luts">
-          <span style="background:linear-gradient(135deg,#e7b269,#d48948)">DL250</span>
-          <span style="background:linear-gradient(135deg,#3e8ed0,#2563a8)">SK100</span>
-          <span style="background:linear-gradient(135deg,#7aa69b,#4f7a73)">MM400</span>
-          <span style="background:linear-gradient(135deg,#d97c93,#9c5b78)">CD04</span>
-          <span style="background:linear-gradient(135deg,#2f3542,#161920)">ST28</span>
-          <span style="background:linear-gradient(135deg,#d28538,#9e5120)">AM200</span>
-          <span style="background:linear-gradient(135deg,#2b6b78,#193b47)">CT23</span>
-          <span style="background:linear-gradient(135deg,#5a5d62,#232426)">BW28</span>
+          <span style="background:linear-gradient(135deg,#e7b269,#d48948)"><span data-l="zh">日光</span><span data-l="en">Day</span></span>
+          <span style="background:linear-gradient(135deg,#3e8ed0,#2563a8)"><span data-l="zh">晴空</span><span data-l="en">Sky</span></span>
+          <span style="background:linear-gradient(135deg,#7aa69b,#4f7a73)"><span data-l="zh">微雨</span><span data-l="en">Mist</span></span>
+          <span style="background:linear-gradient(135deg,#d97c93,#9c5b78)"><span data-l="zh">千禧</span><span data-l="en">CCD</span></span>
+          <span style="background:linear-gradient(135deg,#2f3542,#161920)"><span data-l="zh">街拍</span><span data-l="en">Street</span></span>
+          <span style="background:linear-gradient(135deg,#d28538,#9e5120)"><span data-l="zh">琥珀</span><span data-l="en">Amber</span></span>
+          <span style="background:linear-gradient(135deg,#2b6b78,#193b47)"><span data-l="zh">银幕</span><span data-l="en">Cinema</span></span>
+          <span style="background:linear-gradient(135deg,#5a5d62,#232426)"><span data-l="zh">银盐</span><span data-l="en">Mono</span></span>
         </div></div>
       </div>
 
@@ -1019,7 +1017,7 @@
         <h4><span data-l="zh">街拍轻 / 中 / 浓三档</span><span data-l="en">3-tier street contrast</span></h4>
         <p><span data-l="zh">同系色彩科学三档反差切换，晴天、阴天与强光街拍无缝衔接。</span><span data-l="en">Soft, Mid, and Bold contrast tiers tuned on one unified street color curve.</span></p>
         <div class="demo"><div class="ui b-street">
-          <div class="seg3"><i></i><span><span data-l="zh">轻 OP50</span><span data-l="en">Soft</span></span><span><span data-l="zh">中 ST28</span><span data-l="en">Mid</span></span><span><span data-l="zh">浓 CS50</span><span data-l="en">Bold</span></span></div>
+          <div class="seg3"><i></i><span><span data-l="zh">轻</span><span data-l="en">Soft</span></span><span><span data-l="zh">中</span><span data-l="en">Mid</span></span><span><span data-l="zh">浓</span><span data-l="en">Bold</span></span></div>
           <div class="b-contrast-bar"><i></i></div>
           <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span><span data-l="zh">阴影反差</span><span data-l="en">Shadow punch</span></span><b>Street 28</b></div>
         </div></div>
@@ -1173,15 +1171,15 @@ const fIcon = {
   lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 };
 const luts = [
-  ['linear-gradient(135deg,#e7b269,#d48948)','DL250',['日光 · Daylight 250','Daylight 250'],['清透明亮日常负片 · 免费','Clean bright everyday film · Free']],
-  ['linear-gradient(135deg,#3e8ed0,#2563a8)','SK100',['晴空 · Clear Sky','Clear Sky 100'],['通透日系蓝天肤色 · 免费','Crisp blue skies & natural skin · Free']],
-  ['linear-gradient(135deg,#d97c93,#9c5b78)','CD04',['千禧 · CCD 04','CCD 04'],['轻柔千禧闪光氛围 · 免费','Nostalgic Y2K flash charm · Free']],
-  ['linear-gradient(135deg,#eab996,#cc8d68)','CP400',['奶杏 · Cream 400','Cream 400'],['柔和低反差人像暖调 · 免费','Soft creamy portrait warmth · Free']],
-  ['linear-gradient(135deg,#2f3542,#161920)','ST28',['街拍（中）· Street 28','Street 28 (Mid)'],['高反差轻/中/浓三档同系','3-tier high-contrast street look']],
-  ['linear-gradient(135deg,#d28538,#9e5120)','AM200',['琥珀 · Amber 200','Amber 200'],['黄昏金色暖调高光 · Pro','Golden-hour amber warmth · Pro']],
-  ['linear-gradient(135deg,#2b6b78,#193b47)','CT23',['银幕 · Cinema 23','Cinema 23'],['电影青橙暗部层次 · Pro','Cinematic teal & tungsten tone · Pro']],
-  ['linear-gradient(135deg,#3e499e,#1f2354)','NT800',['夜幕 · Neon Night','Neon Night 800'],['800T 霓虹夜景胶片 · Pro','800T tungsten night film · Pro']],
-  ['linear-gradient(135deg,#5a5d62,#232426)','BW28',['银盐 · Silver Mono','Silver Mono 28'],['经典银盐黑白反差 · 免费','Classic panchromatic monochrome · Free']]
+  ['linear-gradient(135deg,#e7b269,#d48948)',['日光','Day'],['日光 · Daylight 250','Daylight 250'],['清透明亮日常负片 · 免费','Clean bright everyday film · Free']],
+  ['linear-gradient(135deg,#3e8ed0,#2563a8)',['晴空','Sky'],['晴空 · Clear Sky','Clear Sky'],['通透日系蓝天肤色 · 免费','Crisp blue skies & natural skin · Free']],
+  ['linear-gradient(135deg,#d97c93,#9c5b78)',['千禧','CCD'],['千禧 · CCD 04','CCD 04'],['轻柔千禧闪光氛围 · 免费','Nostalgic Y2K flash charm · Free']],
+  ['linear-gradient(135deg,#eab996,#cc8d68)',['奶杏','Cream'],['奶杏 · Cream 400','Cream 400'],['柔和低反差人像暖调 · 免费','Soft creamy portrait warmth · Free']],
+  ['linear-gradient(135deg,#2f3542,#161920)',['街拍','Street'],['街拍（中）· Street 28','Street 28 (Mid)'],['高反差轻/中/浓三档同系','3-tier high-contrast street look']],
+  ['linear-gradient(135deg,#d28538,#9e5120)',['琥珀','Amber'],['琥珀 · Amber 200','Amber 200'],['黄昏金色暖调高光 · Pro','Golden-hour amber warmth · Pro']],
+  ['linear-gradient(135deg,#2b6b78,#193b47)',['银幕','Cinema'],['银幕 · Cinema 23','Cinema 23'],['电影青橙暗部层次 · Pro','Cinematic teal & tungsten tone · Pro']],
+  ['linear-gradient(135deg,#3e499e,#1f2354)',['夜幕','Neon'],['夜幕 · Neon Night','Neon Night'],['冷青霓虹夜景胶片 · Pro','Cool twilight neon night look · Pro']],
+  ['linear-gradient(135deg,#5a5d62,#232426)',['银盐','Mono'],['银盐 · Silver Mono 28','Silver Mono 28'],['经典银盐黑白反差 · 免费','Classic panchromatic monochrome · Free']]
 ];
 const feats = [
   [fIcon.cam,['60fps 实时取景','60fps Live Finder'],['Metal 零延迟实时预览','Zero-lag Metal viewfinder']],
@@ -1192,7 +1190,7 @@ const feats = [
   [fIcon.frame,['画廊相框装裱','Gallery Frames'],['画廊白 / 暗夜黑 / 暖米纸','White, Night Black & Warm Cream']],
   [fIcon.lock,['100% 本地处理','100% On-Device'],['零账号、零照片上传','No accounts, zero uploads']]
 ];
-const lutCard = c => `<div class="m-card"><span class="lut-chip" style="background:${c[0]}">${c[1]}</span><div><b>${bi(c[2][0],c[2][1])}</b><small>${bi(c[3][0],c[3][1])}</small></div></div>`;
+const lutCard = c => `<div class="m-card"><span class="lut-chip" style="background:${c[0]}">${bi(c[1][0],c[1][1])}</span><div><b>${bi(c[2][0],c[2][1])}</b><small>${bi(c[3][0],c[3][1])}</small></div></div>`;
 const featCard = f => `<div class="m-card feat"><span class="feat-ic">${f[0]}</span><div><b>${bi(f[1][0],f[1][1])}</b><small>${bi(f[2][0],f[2][1])}</small></div></div>`;
 function mix(a,b,fa,fb){const o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(fa(a[i]));if(b[i])o.push(fb(b[i]));}return o.join('');}
 const r1 = mix(luts,feats,lutCard,featCard);
@@ -1277,14 +1275,14 @@ async function tapTouch(dot, token){
 /* ---------- 场景 1：胶片实时取景 ---------- */
 const stageLive = $('stageLive'), liveTouch = $('liveTouch'), liveVfPhoto = $('liveVfPhoto'), liveVfBadge = $('liveVfBadge');
 const liveFlash = $('liveFlash'), liveShutter = $('liveShutter'), liveThumb = $('liveThumb'), liveThumbImg = $('liveThumbImg');
-const liveLutName = $('liveLutName'), liveLutCode = $('liveLutCode'), liveLutDesc = $('liveLutDesc'), livePalette = $('livePalette');
+const liveLutName = $('liveLutName'), liveLutDesc = $('liveLutDesc'), livePalette = $('livePalette');
 const liveFocalVal = $('liveFocalVal'), liveNewCap = $('liveNewCap'), liveCapCount = $('liveCapCount'), liveToast = $('liveToast');
 const captionLive = [...document.querySelectorAll('#captionLive > span')];
 const liveLutMeta = {
-  orig:  { filter:'none', zh:'原图', en:'Original', code:'ORIG', badge:['原图','Original'], desc:['自然原片效果，点选任意胶片配方实时切换观感。','Natural original look. Tap any film recipe to preview live at 60fps.'], pal:['#5b8ec4','#8fb5d9','#4b6b58','#a39f8e','#263638'] },
-  dl250: { filter:'brightness(1.07) contrast(1.06) saturate(1.18) sepia(.13)', zh:'日光', en:'Daylight 250', code:'DL250', badge:['日光','DL250'], desc:['清透明亮的日常暖调负片，皮肤干净通透，免费无限拍。','Clean warm everyday negative with airy highlights. Free unlimited.'], pal:['#e7b269','#f3d5a5','#6fa6d6','#5b7d5e','#3b352c'] },
-  st28:  { filter:'contrast(1.24) saturate(.92) brightness(.96)', zh:'街拍（中）', en:'Street 28 (Mid)', code:'ST28', badge:['街拍（中）','ST28'], desc:['高反差厚重阴影，搭配轻/中/浓三档，一秒出街拍张力。','Crisp shadows and street punch, available in Soft, Mid, and Bold.'], pal:['#2f3542','#657485','#a5b1bd','#877d6b','#14161a'] },
-  ct23:  { filter:'contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)', zh:'银幕', en:'Cinema 23', code:'CT23', badge:['银幕','CT23'], desc:['电影青绿暗部与微暖高光层次，自然呈现银幕质感。','Cinematic teal shadows with gently warmed highlights.'], pal:['#2b6b78','#4e9aa8','#d4a872','#7b8e85','#142a30'] }
+  orig:  { filter:'none', zh:'原图', en:'Original', badge:['原图','Orig'], desc:['自然原片效果，点选任意胶片配方实时切换观感。','Natural original look. Tap any film recipe to preview live at 60fps.'], pal:['#5b8ec4','#8fb5d9','#4b6b58','#a39f8e','#263638'] },
+  dl250: { filter:'brightness(1.07) contrast(1.06) saturate(1.18) sepia(.13)', zh:'日光', en:'Daylight 250', badge:['日光','Day'], desc:['清透明亮的日常暖调负片，皮肤干净通透，免费无限拍。','Clean warm everyday negative with airy highlights. Free unlimited.'], pal:['#e7b269','#f3d5a5','#6fa6d6','#5b7d5e','#3b352c'] },
+  st28:  { filter:'contrast(1.24) saturate(.92) brightness(.96)', zh:'街拍（中）', en:'Street 28 (Mid)', badge:['街拍（中）','Street'], desc:['高反差厚重阴影，搭配轻/中/浓三档，一秒出街拍张力。','Crisp shadows and street punch, available in Soft, Mid, and Bold.'], pal:['#2f3542','#657485','#a5b1bd','#877d6b','#14161a'] },
+  ct23:  { filter:'contrast(1.16) saturate(1.22) hue-rotate(-14deg) brightness(.96)', zh:'银幕', en:'Cinema 23', badge:['银幕','Cinema'], desc:['电影青绿暗部与微暖高光层次，自然呈现银幕质感。','Cinematic teal shadows with gently warmed highlights.'], pal:['#2b6b78','#4e9aa8','#d4a872','#7b8e85','#142a30'] }
 };
 const setLiveStep = i => captionLive.forEach((c,k) => c.classList.toggle('on', k===i));
 function applyLiveLut(key){
@@ -1294,7 +1292,6 @@ function applyLiveLut(key){
   liveVfBadge.innerHTML = bi(m.badge[0], m.badge[1]);
   liveVfBadge.classList.add('pop'); setTimeout(() => liveVfBadge.classList.remove('pop'), 260);
   liveLutName.innerHTML = bi(m.zh, m.en);
-  liveLutCode.textContent = m.code;
   liveLutDesc.innerHTML = bi(m.desc[0], m.desc[1]);
   [...livePalette.children].forEach((dot, i) => dot.style.background = m.pal[i]);
 }
