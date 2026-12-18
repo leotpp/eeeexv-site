@@ -24,6 +24,9 @@ if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
     const lang = l === 'en' ? 'en' : 'zh';
     root.lang = lang === 'en' ? 'en' : 'zh-CN';
     if (titles[lang]) document.title = titles[lang];
+    document.querySelectorAll('a[data-href-zh][data-href-en]').forEach(a => {
+      a.href = lang === 'en' ? a.dataset.hrefEn : a.dataset.hrefZh;
+    });
     if (save) {
       try {
         localStorage.setItem('hc-lang', lang);
